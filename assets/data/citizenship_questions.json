@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "category": "Principles of American Democracy",
+    "question": "What is the supreme law of the land?",
+    "answers": ["The Constitution"],
+    "stateSpecific": false
+  },
+  {
+    "id": 2,
+    "category": "Principles of American Democracy",
+    "question": "What does the Constitution do?",
+    "answers": [
+      "Sets up the government",
+      "Defines the government",
+      "Protects basic rights of Americans"
+    ],
+    "stateSpecific": false
+  },
+  {
+    "id": 3,
+    "category": "Principles of American Democracy",
+    "question": "The idea of self-government is in the first three words of the Constitution. What are these words?",
+    "answers": ["We the People"],
+    "stateSpecific": false
+  },
+  {
+    "id": 43,
+    "category": "Rights and Responsibilities",
+    "question": "Who is the Governor of your state now?",
+    "answers": ["Your state's governor"],
+    "stateSpecific": true,
+    "stateKey": "governor"
+  }
+]
