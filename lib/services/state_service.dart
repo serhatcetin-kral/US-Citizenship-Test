@@ -6,7 +6,7 @@ import '../models/state_info.dart';
 class StateService {
   static Future<List<StateInfo>> loadStates() async {
     final String data = await rootBundle.loadString(
-      'assets/data/state_information.json',
+      'assets/data/state.json',
     );
 
     final List jsonResult = json.decode(data);

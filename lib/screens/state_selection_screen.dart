@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/language_model.dart';
 import 'home_screen.dart';
 
 class StateSelectionScreen extends StatefulWidget {
@@ -13,6 +14,27 @@ class StateSelectionScreen extends StatefulWidget {
 
 class _StateSelectionScreenState
     extends State<StateSelectionScreen> {
+
+  final List<LanguageModel> languages = const [
+
+    LanguageModel(
+      code: 'en',
+      name: 'English',
+      flag: '🇺🇸',
+    ),
+
+    LanguageModel(
+      code: 'es',
+      name: 'Español',
+      flag: '🇪🇸',
+    ),
+
+    LanguageModel(
+      code: 'tr',
+      name: 'Türkçe',
+      flag: '🇹🇷',
+    ),
+  ];
 
   final List<String> states = [
     'Alabama',
@@ -67,13 +89,21 @@ class _StateSelectionScreenState
     'Wyoming',
   ];
 
+  LanguageModel? selectedLanguage;
   String? selectedState;
 
-  Future<void> saveState() async {
-    final prefs = await SharedPreferences.getInstance();
+  Future<void> continueApp() async {
+
+    final prefs =
+    await SharedPreferences.getInstance();
 
     await prefs.setString(
-      'selected_state',
+      'language',
+      selectedLanguage!.code,
+    );
+
+    await prefs.setString(
+      'state',
       selectedState!,
     );
 
@@ -82,58 +112,122 @@ class _StateSelectionScreenState
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (_) => const HomeScreen(),
+        builder: (_) =>
+        const HomeScreen(),
       ),
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    selectedLanguage =
+        languages.first;
   }
 
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
+
       appBar: AppBar(
         centerTitle: true,
         title: const Text(
-          'Select Your State',
+          'Welcome',
         ),
       ),
 
       body: Padding(
-        padding: const EdgeInsets.all(20),
+
+        padding:
+        const EdgeInsets.all(20),
 
         child: Column(
+
           children: [
 
             const SizedBox(height: 20),
 
             const Text(
               '🇺🇸',
-              style: TextStyle(fontSize: 70),
+              style: TextStyle(
+                fontSize: 70,
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            const Text(
+              'US Citizenship Test',
+              style: TextStyle(
+                fontSize: 26,
+                fontWeight:
+                FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            const Text(
+              'Prepare for your Naturalization Interview',
+              textAlign:
+              TextAlign.center,
+            ),
+
+            const SizedBox(height: 35),
+
+            DropdownButtonFormField<LanguageModel>(
+
+              value: selectedLanguage,
+
+              decoration:
+              const InputDecoration(
+                labelText:
+                'Language',
+                border:
+                OutlineInputBorder(),
+              ),
+
+              items: languages.map((e) {
+
+                return DropdownMenuItem(
+                  value: e,
+                  child: Text(
+                    '${e.flag} ${e.name}',
+                  ),
+                );
+
+              }).toList(),
+
+              onChanged: (value) {
+
+                setState(() {
+
+                  selectedLanguage =
+                      value;
+
+                });
+
+              },
             ),
 
             const SizedBox(height: 20),
 
-            const Text(
-              'Choose your current state.',
-              style: TextStyle(
-                fontSize: 20,
-              ),
-            ),
-
-            const SizedBox(height: 40),
-
             DropdownButtonFormField<String>(
+
               value: selectedState,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius:
-                  BorderRadius.circular(15),
-                ),
+
+              decoration:
+              const InputDecoration(
+                labelText:
+                'State',
+                border:
+                OutlineInputBorder(),
               ),
-              hint: const Text(
-                'Select State',
-              ),
-              items: states.map((state) {
+
+              items:
+              states.map((state) {
 
                 return DropdownMenuItem(
                   value: state,
@@ -145,7 +239,10 @@ class _StateSelectionScreenState
               onChanged: (value) {
 
                 setState(() {
-                  selectedState = value;
+
+                  selectedState =
+                      value;
+
                 });
 
               },
@@ -154,27 +251,35 @@ class _StateSelectionScreenState
             const Spacer(),
 
             SizedBox(
-              width: double.infinity,
 
-              child: ElevatedButton(
+              width:
+              double.infinity,
 
-                onPressed: selectedState == null
+              child:
+              ElevatedButton(
+
+                onPressed:
+
+                selectedState == null
                     ? null
-                    : saveState,
+                    : continueApp,
 
-                style: ElevatedButton.styleFrom(
-                  minimumSize:
-                  const Size(
-                    double.infinity,
-                    55,
+                child: const Padding(
+
+                  padding:
+                  EdgeInsets.all(15),
+
+                  child: Text(
+                    'Start Learning',
+                    style: TextStyle(
+                      fontSize: 18,
+                    ),
                   ),
-                ),
-
-                child: const Text(
-                  'Continue',
                 ),
               ),
             ),
+
+            const SizedBox(height: 20),
           ],
         ),
       ),

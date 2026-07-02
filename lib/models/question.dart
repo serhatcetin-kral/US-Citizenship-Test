@@ -1,26 +1,32 @@
 class Question {
   final int id;
-  final String category;
+  final int uscisNumber;
+  final int category;
   final String question;
   final List<String> answers;
+  final bool multipleAnswers;
   final bool stateSpecific;
   final String? stateKey;
 
-  Question({
+  const Question({
     required this.id,
+    required this.uscisNumber,
     required this.category,
     required this.question,
     required this.answers,
-    this.stateSpecific = false,
+    required this.multipleAnswers,
+    required this.stateSpecific,
     this.stateKey,
   });
 
   factory Question.fromJson(Map<String, dynamic> json) {
     return Question(
-      id: json['id'],
-      category: json['category'] ?? '',
+      id: json['id'] ?? 0,
+      uscisNumber: json['uscisNumber'] ?? 0,
+      category: json['category'] ?? 0,
       question: json['question'] ?? '',
       answers: List<String>.from(json['answers'] ?? []),
+      multipleAnswers: json['multipleAnswers'] ?? false,
       stateSpecific: json['stateSpecific'] ?? false,
       stateKey: json['stateKey'],
     );

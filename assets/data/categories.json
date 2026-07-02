@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "key": "principles_of_american_democracy",
+    "icon": "gavel",
+    "color": "#1565C0"
+  },
+  {
+    "id": 2,
+    "key": "system_of_government",
+    "icon": "account_balance",
+    "color": "#2E7D32"
+  },
+  {
+    "id": 3,
+    "key": "rights_and_responsibilities",
+    "icon": "how_to_vote",
+    "color": "#EF6C00"
+  },
+  {
+    "id": 4,
+    "key": "american_history",
+    "icon": "history_edu",
+    "color": "#8E24AA"
+  },
+  {
+    "id": 5,
+    "key": "integrated_civics",
+    "icon": "public",
+    "color": "#00838F"
+  }
+]

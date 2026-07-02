@@ -1,0 +1,34 @@
+{
+  "app_name": "Examen de Ciudadanía de EE. UU.",
+
+  "study": "Estudiar",
+  "practice_test": "Examen de Práctica",
+  "flashcards": "Tarjetas",
+  "favorites": "Favoritos",
+  "statistics": "Estadísticas",
+  "settings": "Configuración",
+
+  "next": "Siguiente",
+  "previous": "Anterior",
+  "finish": "Finalizar",
+  "start": "Comenzar",
+  "continue": "Continuar",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "close": "Cerrar",
+  "back": "Atrás",
+
+  "select_language": "Seleccionar Idioma",
+  "select_state": "Seleccionar Estado",
+
+  "correct": "Correcto",
+  "incorrect": "Incorrecto",
+
+  "search": "Buscar",
+
+  "principles_of_american_democracy": "Principios de la Democracia Estadounidense",
+  "system_of_government": "Sistema de Gobierno",
+  "rights_and_responsibilities": "Derechos y Responsabilidades",
+  "american_history": "Historia de los Estados Unidos",
+  "integrated_civics": "Educación Cívica Integrada"
+}

@@ -1,0 +1,34 @@
+{
+  "app_name": "US Citizenship Test",
+
+  "study": "Study",
+  "practice_test": "Practice Test",
+  "flashcards": "Flashcards",
+  "favorites": "Favorites",
+  "statistics": "Statistics",
+  "settings": "Settings",
+
+  "next": "Next",
+  "previous": "Previous",
+  "finish": "Finish",
+  "start": "Start",
+  "continue": "Continue",
+  "cancel": "Cancel",
+  "save": "Save",
+  "close": "Close",
+  "back": "Back",
+
+  "select_language": "Select Language",
+  "select_state": "Select State",
+
+  "correct": "Correct",
+  "incorrect": "Incorrect",
+
+  "search": "Search",
+
+  "principles_of_american_democracy": "Principles of American Democracy",
+  "system_of_government": "System of Government",
+  "rights_and_responsibilities": "Rights and Responsibilities",
+  "american_history": "American History",
+  "integrated_civics": "Integrated Civics"
+}

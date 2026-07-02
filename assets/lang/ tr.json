@@ -1,0 +1,34 @@
+{
+  "app_name": "ABD Vatandaşlık Testi",
+
+  "study": "Çalış",
+  "practice_test": "Deneme Sınavı",
+  "flashcards": "Bilgi Kartları",
+  "favorites": "Favoriler",
+  "statistics": "İstatistikler",
+  "settings": "Ayarlar",
+
+  "next": "İleri",
+  "previous": "Geri",
+  "finish": "Bitir",
+  "start": "Başla",
+  "continue": "Devam Et",
+  "cancel": "İptal",
+  "save": "Kaydet",
+  "close": "Kapat",
+  "back": "Geri",
+
+  "select_language": "Dil Seç",
+  "select_state": "Eyalet Seç",
+
+  "correct": "Doğru",
+  "incorrect": "Yanlış",
+
+  "search": "Ara",
+
+  "principles_of_american_democracy": "Amerikan Demokrasisinin İlkeleri",
+  "system_of_government": "Hükümet Sistemi",
+  "rights_and_responsibilities": "Haklar ve Sorumluluklar",
+  "american_history": "Amerikan Tarihi",
+  "integrated_civics": "Entegre Vatandaşlık Bilgisi"
+}

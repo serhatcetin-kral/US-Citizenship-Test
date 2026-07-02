@@ -1,0 +1,411 @@
+{
+  "president": "",
+  "vicePresident": "",
+  "speakerOfHouse": "",
+  "chiefJustice": "",
+  "supremeCourtJustices": 9,
+  "presidentParty": "",
+
+  "states": {
+    "AL": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "AK": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "AZ": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "AR": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "CA": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "CO": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "CT": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "DE": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "FL": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "GA": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "HI": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "ID": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "IL": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "IN": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "IA": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "KS": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "KY": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "LA": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "ME": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "MD": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "MA": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "MI": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "MN": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "MS": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "MO": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "MT": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "NE": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "NV": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "NH": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "NJ": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "NM": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "NY": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "NC": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "ND": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "OH": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "OK": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "OR": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "PA": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "RI": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "SC": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "SD": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "TN": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "TX": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "UT": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "VT": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "VA": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "WA": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "WV": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "WI": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    },
+    "WY": {
+      "governor": "",
+      "senators": ["", ""],
+      "representative": {
+        "name": "",
+        "district": ""
+      }
+    }
+  }
+}
