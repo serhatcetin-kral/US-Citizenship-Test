@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'screens/home_screen.dart';
 import 'screens/state_selection_screen.dart';
 
 void main() async {
@@ -20,15 +19,14 @@ class AmericanCitizenshipTestApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'US Citizenship Test',
       debugShowCheckedModeBanner: false,
+      title: 'US Citizenship Test',
 
       theme: ThemeData(
         useMaterial3: true,
         colorSchemeSeed: Colors.blue,
       ),
 
-      //  home: const StateSelectionScreen(),
       home: const StateSelectionScreen(),
     );
   }

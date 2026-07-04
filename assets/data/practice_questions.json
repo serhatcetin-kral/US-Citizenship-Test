@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "uscisNumber": 1,
+    "question": "What is the supreme law of the land?",
+    "options": [
+      "The Constitution",
+      "The Declaration of Independence",
+      "The Bill of Rights",
+      "The Articles of Confederation"
+    ],
+    "correctAnswer": "The Constitution",
+    "explanation": "The Constitution is the highest law of the United States. All federal and state laws must follow it."
+  },
+  {
+    "id": 2,
+    "uscisNumber": 2,
+    "question": "What does the Constitution do?",
+    "options": [
+      "Sets up the government",
+      "Declares war",
+      "Elects the President",
+      "Creates political parties"
+    ],
+    "correctAnswer": "Sets up the government",
+    "explanation": "The Constitution establishes the government, defines its powers, and protects the basic rights of the people."
+  },
+  {
+    "id": 3,
+    "uscisNumber": 3,
+    "question": "The idea of self-government is in the first three words of the Constitution. What are these words?",
+    "options": [
+      "We the People",
+      "Life, Liberty, Happiness",
+      "In God We Trust",
+      "United States of America"
+    ],
+    "correctAnswer": "We the People",
+    "explanation": "The Constitution begins with 'We the People,' showing that the government's power comes from the people."
+  },
+  {
+    "id": 4,
+    "uscisNumber": 4,
+    "question": "What is an amendment?",
+    "options": [
+      "A change to the Constitution",
+      "A federal law",
+      "A Supreme Court decision",
+      "A presidential order"
+    ],
+    "correctAnswer": "A change to the Constitution",
+    "explanation": "An amendment is an official change or addition to the Constitution."
+  },
+  {
+    "id": 5,
+    "uscisNumber": 5,
+    "question": "What do we call the first ten amendments to the Constitution?",
+    "options": [
+      "The Bill of Rights",
+      "The Articles of Confederation",
+      "The Federalist Papers",
+      "The Declaration of Independence"
+    ],
+    "correctAnswer": "The Bill of Rights",
+    "explanation": "The first ten amendments are called the Bill of Rights and protect important individual freedoms."
+  }
+]

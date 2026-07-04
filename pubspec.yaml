@@ -26,10 +26,10 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/data/questions.json
-    - assets/data/categories.json
-    - assets/data/officials.json
-    - assets/data/state.json
+    - assets/data/official/questions.json
+    - assets/data/official/categories.json
+    - assets/data/official/officials.json
+    - assets/data/official/state.json
 
 #    - assets/lang/en.json
 #    - assets/lang/es.json

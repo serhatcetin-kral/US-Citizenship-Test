@@ -7,7 +7,7 @@ import '../models/question.dart';
 class QuestionService {
   static Future<List<Question>> loadQuestions() async {
     final String jsonString =
-    await rootBundle.loadString('assets/data/questions.json');
+    await rootBundle.loadString('assets/data/official/questions.json');
 
     final List<dynamic> jsonData = json.decode(jsonString);
 
