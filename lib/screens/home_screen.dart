@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
+import 'flashcard_category_screen.dart';
 import 'study_screen.dart';
 import 'practice_test_screen.dart';
-import 'flashcards_screen.dart';
 import 'favorites_screen.dart';
 import 'statistics_screen.dart';
 import 'settings_screen.dart';
-
+import 'flashcard_category_screen.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -80,8 +80,8 @@ class HomeScreen extends StatelessWidget {
                     buildCard(
                       context,
                       Icons.style,
-                      "Flashcards",
-                      const FlashcardsScreen(),
+                      "Flash Cards",
+                      const FlashCardCategoryScreen(),
                     ),
 
                     buildCard(
