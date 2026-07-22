@@ -6,6 +6,7 @@ class AdHelper {
       return 'ca-app-pub-3940256099942544/6300978111';
     }
 
+    // ad_helper.dart
     if (Platform.isIOS) {
       return 'ca-app-pub-3940256099942544/2435281174';
     }

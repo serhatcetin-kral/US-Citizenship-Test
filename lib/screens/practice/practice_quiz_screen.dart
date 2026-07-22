@@ -5,6 +5,7 @@ import '../../models/question.dart';
 import '../../services/practice_option_service.dart';
 import '../../services/question_service.dart';
 import '../../widgets/banner_ad_widget.dart';
+import '../../services/statistics_service.dart';
 class PracticeQuizScreen extends StatefulWidget {
   final int totalQuestions;
 
@@ -138,10 +139,17 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
     });
   }
 
-  void showResult() {
+  Future<void> showResult() async {
     final percent = questions.isEmpty
         ? 0
         : ((score / questions.length) * 100).round();
+
+    await StatisticsService.saveQuizResult(
+      correctAnswers: score,
+      totalQuestions: questions.length,
+    );
+
+    if (!mounted) return;
 
     showDialog<void>(
       context: context,

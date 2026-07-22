@@ -7,6 +7,7 @@ import 'practice_test_screen.dart';
 import 'favorites_screen.dart';
 import 'statistics_screen.dart';
 import 'settings_screen.dart';
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -87,7 +88,7 @@ class HomeScreen extends StatelessWidget {
                     buildCard(
                       context,
                       Icons.favorite,
-                      "Favorites",
+                      'Favorites',
                       const FavoritesScreen(),
                     ),
 
@@ -96,6 +97,7 @@ class HomeScreen extends StatelessWidget {
                       Icons.bar_chart,
                       "Statistics",
                       const StatisticsScreen(),
+
                     ),
 
                     buildCard(
