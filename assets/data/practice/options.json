@@ -1,0 +1,812 @@
+[
+  {
+    "id": 1,
+    "options": [
+      "The Constitution",
+      "The Declaration of Independence",
+      "The Bill of Rights",
+      "The Federalist Papers"
+    ]
+  },
+  {
+    "id": 2,
+    "options": [
+      "Sets up the government",
+      "Creates state governments",
+      "Elects the President",
+      "Sets tax rates"
+    ]
+  },
+  {
+    "id": 3,
+    "options": [
+      "We the People",
+      "Life and Liberty",
+      "In God We Trust",
+      "E Pluribus Unum"
+    ]
+  },
+  {
+    "id": 4,
+    "options": [
+      "A change to the Constitution",
+      "A federal court decision",
+      "A presidential order",
+      "A state law"
+    ]
+  },
+  {
+    "id": 5,
+    "options": [
+      "The Bill of Rights",
+      "The Articles of Confederation",
+      "The Federalist Papers",
+      "The Declaration of Independence"
+    ]
+  },
+  {
+    "id": 6,
+    "options": [
+      "Speech",
+      "The right to vote",
+      "The right to a trial",
+      "The right to drive"
+    ]
+  },
+  {
+    "id": 7,
+    "options": [
+      "27",
+      "10",
+      "13",
+      "50"
+    ]
+  },
+  {
+    "id": 8,
+    "options": [
+      "Declared our independence from Great Britain",
+      "Created the U.S. Constitution",
+      "Ended the Civil War",
+      "Created the Bill of Rights"
+    ]
+  },
+  {
+    "id": 9,
+    "options": [
+      "Life",
+      "Voting",
+      "Education",
+      "Employment"
+    ]
+  },
+  {
+    "id": 10,
+    "options": [
+      "You can practice any religion, or not practice a religion.",
+      "You must practice one religion.",
+      "Only citizens may practice religion.",
+      "The government chooses your religion."
+    ]
+  },
+  {
+    "id": 11,
+    "options": [
+      "Capitalist economy",
+      "Socialist economy",
+      "Command economy",
+      "Traditional economy"
+    ]
+  },
+  {
+    "id": 12,
+    "options": [
+      "Everyone must follow the law.",
+      "Only citizens must follow the law.",
+      "The President is above the law.",
+      "Judges do not follow federal law."
+    ]
+  },
+  {
+    "id": 13,
+    "options": [
+      "Congress",
+      "The military",
+      "The Cabinet",
+      "The Federal Reserve"
+    ]
+  },
+  {
+    "id": 14,
+    "options": [
+      "Checks and balances",
+      "The President",
+      "The Supreme Court",
+      "Political parties"
+    ]
+  },
+  {
+    "id": 15,
+    "options": [
+      "The President",
+      "The Chief Justice",
+      "The Speaker of the House",
+      "The Vice President"
+    ]
+  },
+  {
+    "id": 16,
+    "options": [
+      "Congress",
+      "The President",
+      "The Supreme Court",
+      "State governors"
+    ]
+  },
+  {
+    "id": 17,
+    "options": [
+      "The Senate",
+      "The President and the Cabinet",
+      "The courts and the military",
+      "The states and territories"
+    ]
+  },
+  {
+    "id": 18,
+    "options": [
+      "100",
+      "50",
+      "435",
+      "538"
+    ]
+  },
+  {
+    "id": 19,
+    "options": [
+      "6",
+      "2",
+      "4",
+      "8"
+    ]
+  },
+  {
+    "id": 21,
+    "options": [
+      "435",
+      "100",
+      "538",
+      "50"
+    ]
+  },
+  {
+    "id": 22,
+    "options": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ]
+  },
+  {
+    "id": 24,
+    "options": [
+      "All people of the state",
+      "Only registered voters",
+      "Only members of their party",
+      "Only people in their district"
+    ]
+  },
+  {
+    "id": 25,
+    "options": [
+      "Because of the state's population",
+      "Because they are larger in land area",
+      "Because they have more senators",
+      "Because they joined the Union earlier"
+    ]
+  },
+  {
+    "id": 26,
+    "options": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ]
+  },
+  {
+    "id": 27,
+    "options": [
+      "November",
+      "January",
+      "July",
+      "December"
+    ]
+  },
+  {
+    "id": 30,
+    "options": [
+      "The Vice President",
+      "The Speaker of the House",
+      "The Chief Justice",
+      "The Secretary of State"
+    ]
+  },
+  {
+    "id": 31,
+    "options": [
+      "The Speaker of the House",
+      "The Chief Justice",
+      "The Secretary of State",
+      "The Senate Majority Leader"
+    ]
+  },
+  {
+    "id": 32,
+    "options": [
+      "The President",
+      "The Secretary of Defense",
+      "The Vice President",
+      "The Chief Justice"
+    ]
+  },
+  {
+    "id": 33,
+    "options": [
+      "The President",
+      "The Speaker of the House",
+      "The Chief Justice",
+      "The Vice President"
+    ]
+  },
+  {
+    "id": 34,
+    "options": [
+      "The President",
+      "Congress",
+      "The Supreme Court",
+      "The Vice President"
+    ]
+  },
+  {
+    "id": 35,
+    "options": [
+      "Advises the President",
+      "Makes federal laws",
+      "Commands the military",
+      "Reviews court cases"
+    ]
+  },
+  {
+    "id": 36,
+    "options": [
+      "Secretary of State",
+      "Chief Justice",
+      "Speaker of the House",
+      "Senate Majority Leader"
+    ]
+  },
+  {
+    "id": 37,
+    "options": [
+      "Reviews laws",
+      "Makes laws",
+      "Prints money",
+      "Commands the military"
+    ]
+  },
+  {
+    "id": 38,
+    "options": [
+      "The Supreme Court",
+      "The Court of Appeals",
+      "The Federal District Court",
+      "The Senate"
+    ]
+  },
+  {
+    "id": 41,
+    "options": [
+      "To print money",
+      "Provide public schools",
+      "Issue driver's licenses",
+      "Approve zoning"
+    ]
+  },
+  {
+    "id": 42,
+    "options": [
+      "Provide schooling and education",
+      "Print money",
+      "Declare war",
+      "Make treaties"
+    ]
+  },
+  {
+    "id": 45,
+    "options": [
+      "Democratic",
+      "Independent and Green",
+      "Federalist and Whig",
+      "Libertarian and Constitution"
+    ]
+  },
+  {
+    "id": 48,
+    "options": [
+      "Citizens eighteen (18) and older can vote.",
+      "Only property owners can vote.",
+      "Citizens must pay a poll tax to vote.",
+      "Only men over 21 can vote."
+    ]
+  },
+  {
+    "id": 49,
+    "options": [
+      "Serve on a jury",
+      "Pay taxes",
+      "Obey the law",
+      "Attend school"
+    ]
+  },
+  {
+    "id": 50,
+    "options": [
+      "Vote in a federal election",
+      "Freedom of speech",
+      "Freedom of religion",
+      "The right to bear arms"
+    ]
+  },
+  {
+    "id": 51,
+    "options": [
+      "Freedom of speech",
+      "The right to hold federal office",
+      "The right to a U.S. passport",
+      "The right to vote in every election"
+    ]
+  },
+  {
+    "id": 52,
+    "options": [
+      "The United States",
+      "The President",
+      "Congress",
+      "The Constitution only"
+    ]
+  },
+  {
+    "id": 53,
+    "options": [
+      "Obey the laws of the United States",
+      "Keep loyalty to every other country",
+      "Never serve the nation",
+      "Ignore federal laws"
+    ]
+  },
+  {
+    "id": 54,
+    "options": [
+      "18",
+      "16",
+      "21",
+      "25"
+    ]
+  },
+  {
+    "id": 55,
+    "options": [
+      "Vote",
+      "Serve on a jury only",
+      "Join the military only",
+      "Work for the government only"
+    ]
+  },
+  {
+    "id": 56,
+    "options": [
+      "April 15",
+      "January 1",
+      "March 15",
+      "July 4"
+    ]
+  },
+  {
+    "id": 57,
+    "options": [
+      "At age 18",
+      "At age 16",
+      "At age 21",
+      "After age 30"
+    ]
+  },
+  {
+    "id": 58,
+    "options": [
+      "Religious freedom",
+      "To avoid voting",
+      "To join the British army",
+      "To find colder weather"
+    ]
+  },
+  {
+    "id": 59,
+    "options": [
+      "American Indians",
+      "Europeans",
+      "Africans",
+      "Australians"
+    ]
+  },
+  {
+    "id": 60,
+    "options": [
+      "Africans",
+      "Europeans",
+      "Asians",
+      "Australians"
+    ]
+  },
+  {
+    "id": 61,
+    "options": [
+      "Because of high taxes (taxation without representation)",
+      "Because Britain gave them too much representation",
+      "Because taxes were too low",
+      "Because they wanted a king"
+    ]
+  },
+  {
+    "id": 62,
+    "options": [
+      "Thomas Jefferson",
+      "George Washington",
+      "Benjamin Franklin",
+      "James Madison"
+    ]
+  },
+  {
+    "id": 63,
+    "options": [
+      "July 4, 1776",
+      "July 4, 1787",
+      "September 17, 1787",
+      "January 1, 1776"
+    ]
+  },
+  {
+    "id": 64,
+    "options": [
+      "New York",
+      "California",
+      "Florida",
+      "Texas"
+    ]
+  },
+  {
+    "id": 65,
+    "options": [
+      "The Constitution was written",
+      "The Declaration of Independence was signed",
+      "The Civil War ended",
+      "The Bill of Rights was repealed"
+    ]
+  },
+  {
+    "id": 66,
+    "options": [
+      "1787",
+      "1776",
+      "1803",
+      "1865"
+    ]
+  },
+  {
+    "id": 67,
+    "options": [
+      "James Madison",
+      "Thomas Jefferson",
+      "Abraham Lincoln",
+      "George Washington"
+    ]
+  },
+  {
+    "id": 68,
+    "options": [
+      "First Postmaster General",
+      "First President",
+      "Writer of the Declaration of Independence",
+      "Commander in the Civil War"
+    ]
+  },
+  {
+    "id": 69,
+    "options": [
+      "George Washington",
+      "Thomas Jefferson",
+      "Benjamin Franklin",
+      "Abraham Lincoln"
+    ]
+  },
+  {
+    "id": 70,
+    "options": [
+      "George Washington",
+      "Thomas Jefferson",
+      "John Adams",
+      "James Madison"
+    ]
+  },
+  {
+    "id": 71,
+    "options": [
+      "The Louisiana Territory",
+      "Alaska",
+      "Florida",
+      "Texas"
+    ]
+  },
+  {
+    "id": 72,
+    "options": [
+      "War of 1812",
+      "World War I",
+      "Korean War",
+      "Vietnam War"
+    ]
+  },
+  {
+    "id": 73,
+    "options": [
+      "The Civil War",
+      "The Revolutionary War",
+      "World War I",
+      "The War of 1812"
+    ]
+  },
+  {
+    "id": 74,
+    "options": [
+      "Slavery",
+      "Religious freedom",
+      "The Louisiana Purchase",
+      "Immigration quotas"
+    ]
+  },
+  {
+    "id": 75,
+    "options": [
+      "Freed the slaves (Emancipation Proclamation)",
+      "Purchased Alaska",
+      "Wrote the Constitution",
+      "Created the Supreme Court"
+    ]
+  },
+  {
+    "id": 76,
+    "options": [
+      "Freed the slaves",
+      "Ended all taxes",
+      "Gave women the vote",
+      "Created the Bill of Rights"
+    ]
+  },
+  {
+    "id": 77,
+    "options": [
+      "Fought for women's rights",
+      "Served as President",
+      "Wrote the Constitution",
+      "Led the U.S. Army"
+    ]
+  },
+  {
+    "id": 78,
+    "options": [
+      "World War II",
+      "Civil War",
+      "Revolutionary War",
+      "War of 1812"
+    ]
+  },
+  {
+    "id": 79,
+    "options": [
+      "Woodrow Wilson",
+      "Abraham Lincoln",
+      "Franklin D. Roosevelt",
+      "Theodore Roosevelt"
+    ]
+  },
+  {
+    "id": 80,
+    "options": [
+      "Franklin D. Roosevelt",
+      "Woodrow Wilson",
+      "Harry Truman",
+      "Dwight Eisenhower"
+    ]
+  },
+  {
+    "id": 81,
+    "options": [
+      "Japan",
+      "Canada",
+      "Mexico",
+      "Spain"
+    ]
+  },
+  {
+    "id": 82,
+    "options": [
+      "World War II",
+      "World War I",
+      "Korean War",
+      "Vietnam War"
+    ]
+  },
+  {
+    "id": 83,
+    "options": [
+      "Communism",
+      "Fascism",
+      "Monarchy",
+      "Colonialism"
+    ]
+  },
+  {
+    "id": 84,
+    "options": [
+      "The Civil Rights Movement",
+      "The Labor Movement",
+      "The Temperance Movement",
+      "The Conservation Movement"
+    ]
+  },
+  {
+    "id": 85,
+    "options": [
+      "Fought for civil rights",
+      "Served as Chief Justice",
+      "Wrote the Constitution",
+      "Led the Continental Army"
+    ]
+  },
+  {
+    "id": 86,
+    "options": [
+      "Terrorists attacked the United States",
+      "The Constitution was signed",
+      "The Civil War began",
+      "The stock market crashed"
+    ]
+  },
+  {
+    "id": 87,
+    "options": [
+      "Cherokee",
+      "Roman",
+      "Viking",
+      "Spartan"
+    ]
+  },
+  {
+    "id": 88,
+    "options": [
+      "Missouri River",
+      "Colorado River",
+      "Hudson River",
+      "Delaware River"
+    ]
+  },
+  {
+    "id": 89,
+    "options": [
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Arctic Ocean"
+    ]
+  },
+  {
+    "id": 90,
+    "options": [
+      "Atlantic Ocean",
+      "Pacific Ocean",
+      "Indian Ocean",
+      "Arctic Ocean"
+    ]
+  },
+  {
+    "id": 91,
+    "options": [
+      "Puerto Rico",
+      "Hawaii",
+      "Florida",
+      "Alaska"
+    ]
+  },
+  {
+    "id": 92,
+    "options": [
+      "New York",
+      "California",
+      "Texas",
+      "Florida"
+    ]
+  },
+  {
+    "id": 93,
+    "options": [
+      "Texas",
+      "Oregon",
+      "Montana",
+      "Louisiana"
+    ]
+  },
+  {
+    "id": 94,
+    "options": [
+      "Washington, D.C.",
+      "New York City",
+      "Philadelphia",
+      "Boston"
+    ]
+  },
+  {
+    "id": 95,
+    "options": [
+      "New York Harbor",
+      "Washington, D.C.",
+      "San Francisco Bay",
+      "Boston Harbor"
+    ]
+  },
+  {
+    "id": 96,
+    "options": [
+      "Because there were 13 original colonies",
+      "Because there are 13 branches of government",
+      "Because there are 13 amendments",
+      "Because there are 13 territories"
+    ]
+  },
+  {
+    "id": 97,
+    "options": [
+      "Because there is one star for each state",
+      "Because there are 50 senators",
+      "Because there were 50 original colonies",
+      "Because there are 50 amendments"
+    ]
+  },
+  {
+    "id": 98,
+    "options": [
+      "The Star-Spangled Banner",
+      "America the Beautiful",
+      "God Bless America",
+      "My Country, 'Tis of Thee"
+    ]
+  },
+  {
+    "id": 99,
+    "options": [
+      "July 4",
+      "June 14",
+      "November 11",
+      "December 25"
+    ]
+  },
+  {
+    "id": 100,
+    "options": [
+      "Independence Day",
+      "Election Day",
+      "Tax Day",
+      "Constitution Day"
+    ]
+  }
+]

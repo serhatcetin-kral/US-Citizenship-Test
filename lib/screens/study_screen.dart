@@ -1,6 +1,6 @@
 import 'package:american_citizenship_test/screens/question_list_screen.dart';
 import 'package:flutter/material.dart';
-
+import '../widgets/banner_ad_widget.dart';
 class StudyScreen extends StatelessWidget {
   const StudyScreen({super.key});
 
@@ -105,15 +105,11 @@ class StudyScreen extends StatelessWidget {
         },
       ),
 
-      bottomNavigationBar: Container(
-        height: 60,
-        color: Colors.grey.shade200,
-        alignment: Alignment.center,
-        child: const Text(
-          "Banner Ad",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
+          child: const BannerAdWidget(),
         ),
       ),
     );

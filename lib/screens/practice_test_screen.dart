@@ -1,52 +1,81 @@
 import 'package:flutter/material.dart';
 
-import 'practice_quiz_screen.dart';
+import '../widgets/banner_ad_widget.dart';
+import 'practice/practice_quiz_screen.dart';
 
 class PracticeTestScreen extends StatelessWidget {
   const PracticeTestScreen({super.key});
+
+  void _openPracticeTest(
+      BuildContext context,
+      int totalQuestions,
+      ) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PracticeQuizScreen(
+          totalQuestions: totalQuestions,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Practice Test"),
+        title: const Text('Practice Test'),
         centerTitle: true,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
+      body: SafeArea(
         child: Column(
           children: [
-
-            buildCard(
-              context,
-              "Quick Test",
-              "10 Questions",
-              10,
-              Icons.flash_on,
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  _testCard(
+                    icon: Icons.bolt,
+                    title: 'Quick Test',
+                    subtitle: '10 Questions',
+                    onTap: () {
+                      _openPracticeTest(context, 10);
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  _testCard(
+                    icon: Icons.school,
+                    title: 'Standard Test',
+                    subtitle: '20 Questions',
+                    onTap: () {
+                      _openPracticeTest(context, 20);
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  _testCard(
+                    icon: Icons.emoji_events,
+                    title: 'Challenge Test',
+                    subtitle: '50 Questions',
+                    onTap: () {
+                      _openPracticeTest(context, 50);
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  _testCard(
+                    icon: Icons.flag,
+                    title: 'Full USCIS Test',
+                    subtitle: '100 Questions',
+                    onTap: () {
+                      _openPracticeTest(context, 100);
+                    },
+                  ),
+                ],
+              ),
             ),
 
-            buildCard(
-              context,
-              "Standard Test",
-              "20 Questions",
-              20,
-              Icons.school,
-            ),
-
-            buildCard(
-              context,
-              "Challenge Test",
-              "50 Questions",
-              50,
-              Icons.emoji_events,
-            ),
-
-            buildCard(
-              context,
-              "Full USCIS Test",
-              "100 Questions",
-              100,
-              Icons.flag,
+            // Banner ad stays at the bottom of the screen.
+            const Center(
+              child: BannerAdWidget(),
             ),
           ],
         ),
@@ -54,40 +83,62 @@ class PracticeTestScreen extends StatelessWidget {
     );
   }
 
-  Widget buildCard(
-      BuildContext context,
-      String title,
-      String subtitle,
-      int total,
-      IconData icon,
-      ) {
+  Widget _testCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
     return Card(
       elevation: 4,
-      margin: const EdgeInsets.only(bottom: 18),
-      child: ListTile(
-        leading: Icon(
-          icon,
-          size: 38,
-          color: Colors.blue,
-        ),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 22,
+          ),
+          child: Row(
+            children: [
+              Icon(
+                icon,
+                size: 42,
+                color: Colors.blue,
+              ),
+              const SizedBox(width: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 17,
+                        color: Colors.grey.shade700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right,
+                size: 36,
+              ),
+            ],
           ),
         ),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.arrow_forward_ios),
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => PracticeQuizScreen(
-                totalQuestions: total,
-              ),
-            ),
-          );
-        },
       ),
     );
   }

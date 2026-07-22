@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../widgets/banner_ad_widget.dart';
 import '../models/question.dart';
 import '../services/question_service.dart';
 import '../widgets/flash_card.dart';
@@ -108,26 +108,31 @@ class _FlashCardScreenState extends State<FlashCardScreen> {
               ),
             ),
 
-            const SizedBox(height: 20),
+            // const SizedBox(height: 20),
+            //
+            // Container(
+            //   height: 60,
+            //   width: double.infinity,
+            //   margin: const EdgeInsets.symmetric(vertical: 16),
+            //   decoration: BoxDecoration(
+            //     color: Colors.grey.shade200,
+            //     borderRadius: BorderRadius.circular(12),
+            //   ),
+            //   alignment: Alignment.center,
+            //   child: const Text(
+            //     "Google Banner Ad",
+            //     style: TextStyle(
+            //       fontWeight: FontWeight.bold,
+            //     ),
+            //   ),
+            // ),
 
-            Container(
-              height: 60,
-              width: double.infinity,
-              margin: const EdgeInsets.symmetric(vertical: 16),
-              decoration: BoxDecoration(
-                color: Colors.grey.shade200,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              alignment: Alignment.center,
-              child: const Text(
-                "Google Banner Ad",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
+            // const SizedBox(height: 20),
+            const SizedBox(height: 52),
 
-            const SizedBox(height: 20),
+            const BannerAdWidget(),
+
+            const SizedBox(height: 12),
 
             Row(
               children: [

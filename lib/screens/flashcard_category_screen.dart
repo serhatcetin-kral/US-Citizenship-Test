@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'flashcards_screen.dart';
-import 'flashcards_screen.dart';
 
+import '../widgets/banner_ad_widget.dart';
 class FlashCardCategoryScreen extends StatelessWidget {
   const FlashCardCategoryScreen({super.key});
 
@@ -41,6 +41,7 @@ class FlashCardCategoryScreen extends StatelessWidget {
         title: const Text("Flash Cards"),
         centerTitle: true,
       ),
+
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: categories.length,
@@ -54,15 +55,20 @@ class FlashCardCategoryScreen extends StatelessWidget {
                 category["icon"] as IconData,
                 size: 32,
               ),
-              title: Text(category["name"]),
-              trailing: const Icon(Icons.arrow_forward_ios),
+              title: Text(
+                category["name"] as String,
+              ),
+              trailing: const Icon(
+                Icons.arrow_forward_ios,
+              ),
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (_) => FlashCardScreen(
                       categoryId: category["id"] as int,
-                      categoryName: category["name"] as String,
+                      categoryName:
+                      category["name"] as String,
                     ),
                   ),
                 );
@@ -70,6 +76,19 @@ class FlashCardCategoryScreen extends StatelessWidget {
             ),
           );
         },
+      ),
+
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            12,
+            6,
+            12,
+            8,
+          ),
+          child: const BannerAdWidget(),
+        ),
       ),
     );
   }

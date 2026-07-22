@@ -19,6 +19,8 @@ dependencies:
   intl: ^0.20.2
   shared_preferences: ^2.5.3
 
+  google_mobile_ads: ^9.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -33,6 +35,7 @@ flutter:
     - assets/data/official/categories.json
     - assets/data/official/officials.json
     - assets/data/official/state.json
+    - assets/data/practice/options.json
 
 #    - assets/lang/en.json
 #    - assets/lang/es.json

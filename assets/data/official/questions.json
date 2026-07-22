@@ -129,8 +129,7 @@
     "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
-  }
-,
+  },
   {
     "id": 11,
     "uscisNumber": 11,
@@ -261,8 +260,7 @@
     "multipleAnswers": false,
     "stateSpecific": true,
     "stateKey": "senators"
-  }
-,
+  },
   {
     "id": 21,
     "uscisNumber": 21,
@@ -352,20 +350,26 @@
     "uscisNumber": 28,
     "category": 2,
     "question": "What is the name of the President of the United States now?",
-    "answers": [],
+    "answers": [
+      "Donald Trump",
+      "Donald J. Trump"
+    ],
     "multipleAnswers": false,
-    "stateSpecific": true,
-    "stateKey": "president"
+    "stateSpecific": false,
+    "stateKey": null
   },
   {
     "id": 29,
     "uscisNumber": 29,
     "category": 2,
     "question": "What is the name of the Vice President of the United States now?",
-    "answers": [],
+    "answers": [
+      "JD Vance",
+      "James David Vance"
+    ],
     "multipleAnswers": false,
-    "stateSpecific": true,
-    "stateKey": "vicePresident"
+    "stateSpecific": false,
+    "stateKey": null
   },
   {
     "id": 30,
@@ -378,8 +382,7 @@
     "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
-  }
-,
+  },
   {
     "id": 31,
     "uscisNumber": 31,
@@ -499,22 +502,27 @@
     "uscisNumber": 39,
     "category": 2,
     "question": "How many justices are on the Supreme Court?",
-    "answers": [],
+    "answers": [
+      "9",
+      "Nine"
+    ],
     "multipleAnswers": false,
-    "stateSpecific": true,
-    "stateKey": "supremeCourtJustices"
+    "stateSpecific": false,
+    "stateKey": null
   },
   {
     "id": 40,
     "uscisNumber": 40,
     "category": 2,
     "question": "Who is the Chief Justice of the United States now?",
-    "answers": [],
+    "answers": [
+      "John Roberts",
+      "John G. Roberts, Jr."
+    ],
     "multipleAnswers": false,
-    "stateSpecific": true,
-    "stateKey": "chiefJustice"
-  }
-,
+    "stateSpecific": false,
+    "stateKey": null
+  },
   {
     "id": 41,
     "uscisNumber": 41,
@@ -572,10 +580,9 @@
     "category": 2,
     "question": "What are the two major political parties in the United States?",
     "answers": [
-      "Democratic",
-      "Republican"
+      "Democratic and Republican"
     ],
-    "multipleAnswers": true,
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -584,20 +591,26 @@
     "uscisNumber": 46,
     "category": 2,
     "question": "What is the political party of the President now?",
-    "answers": [],
+    "answers": [
+      "Republican",
+      "Republican Party"
+    ],
     "multipleAnswers": false,
-    "stateSpecific": true,
-    "stateKey": "presidentParty"
+    "stateSpecific": false,
+    "stateKey": null
   },
   {
     "id": 47,
     "uscisNumber": 47,
     "category": 2,
     "question": "What is the name of the Speaker of the House of Representatives now?",
-    "answers": [],
+    "answers": [
+      "Mike Johnson",
+      "James Michael Johnson"
+    ],
     "multipleAnswers": false,
-    "stateSpecific": true,
-    "stateKey": "speakerOfHouse"
+    "stateSpecific": false,
+    "stateKey": null
   },
   {
     "id": 48,
@@ -639,8 +652,7 @@
     "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
-  }
-,
+  },
   {
     "id": 51,
     "uscisNumber": 51,
@@ -789,8 +801,7 @@
     "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
-  }
-,
+  },
   {
     "id": 61,
     "uscisNumber": 61,
@@ -801,6 +812,7 @@
       "Because the British army stayed in their houses (boarding, quartering)",
       "Because they didn't have self-government"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -812,6 +824,7 @@
     "answers": [
       "Thomas Jefferson"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -823,6 +836,7 @@
     "answers": [
       "July 4, 1776"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -846,6 +860,7 @@
       "South Carolina",
       "Georgia"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -858,6 +873,7 @@
       "The Constitution was written",
       "The Founding Fathers wrote the Constitution"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -869,6 +885,7 @@
     "answers": [
       "1787"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -883,6 +900,7 @@
       "John Jay",
       "Publius"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -898,6 +916,7 @@
       "Writer of Poor Richard's Almanac",
       "Started the first free libraries"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -909,6 +928,7 @@
     "answers": [
       "George Washington"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -920,10 +940,10 @@
     "answers": [
       "George Washington"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
-  }
-,
+  },
   {
     "id": 71,
     "uscisNumber": 71,
@@ -933,6 +953,7 @@
       "The Louisiana Territory",
       "Louisiana"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -947,6 +968,7 @@
       "Civil War",
       "Spanish-American War"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -959,6 +981,7 @@
       "The Civil War",
       "The War Between the States"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -972,6 +995,7 @@
       "Economic reasons",
       "States' rights"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -985,6 +1009,7 @@
       "Saved (or preserved) the Union",
       "Led the United States during the Civil War"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -999,6 +1024,7 @@
       "Freed slaves in the Confederate states",
       "Freed slaves in most Southern states"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1011,6 +1037,7 @@
       "Fought for women's rights",
       "Fought for civil rights"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1026,6 +1053,7 @@
       "Vietnam War",
       "Persian Gulf War"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1037,6 +1065,7 @@
     "answers": [
       "Woodrow Wilson"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1050,10 +1079,10 @@
       "Franklin D. Roosevelt",
       "FDR"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
-  }
-,
+  },
   {
     "id": 81,
     "uscisNumber": 81,
@@ -1064,6 +1093,7 @@
       "Germany",
       "Italy"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1075,6 +1105,7 @@
     "answers": [
       "World War II"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1086,6 +1117,7 @@
     "answers": [
       "Communism"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1097,6 +1129,7 @@
     "answers": [
       "The Civil Rights Movement"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1109,6 +1142,7 @@
       "Fought for civil rights",
       "Worked for equality for all Americans"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1120,6 +1154,7 @@
     "answers": [
       "Terrorists attacked the United States"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1152,6 +1187,7 @@
       "Hopi",
       "Inuit"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1164,6 +1200,7 @@
       "Missouri River",
       "Mississippi River"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1175,6 +1212,7 @@
     "answers": [
       "Pacific Ocean"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1186,10 +1224,10 @@
     "answers": [
       "Atlantic Ocean"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
-  }
-,
+  },
   {
     "id": 91,
     "uscisNumber": 91,
@@ -1202,6 +1240,7 @@
       "Northern Mariana Islands",
       "Guam"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1225,6 +1264,7 @@
       "Washington",
       "Alaska"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1239,6 +1279,7 @@
       "New Mexico",
       "Texas"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1250,6 +1291,7 @@
     "answers": [
       "Washington, D.C."
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1262,6 +1304,7 @@
       "New York Harbor",
       "Liberty Island"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1274,6 +1317,7 @@
       "Because there were 13 original colonies",
       "Because the stripes represent the original colonies"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1286,6 +1330,7 @@
       "Because there is one star for each state",
       "Because the stars represent the 50 states"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1297,6 +1342,7 @@
     "answers": [
       "The Star-Spangled Banner"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1308,6 +1354,7 @@
     "answers": [
       "July 4"
     ],
+    "multipleAnswers": false,
     "stateSpecific": false,
     "stateKey": null
   },
@@ -1329,6 +1376,7 @@
       "Thanksgiving",
       "Christmas"
     ],
+    "multipleAnswers": true,
     "stateSpecific": false,
     "stateKey": null
   }

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'home_screen.dart';
-
+import '../widgets/banner_ad_widget.dart';
+import '../services/ad_helper.dart';
 class StateSelectionScreen extends StatefulWidget {
   const StateSelectionScreen({super.key});
 
@@ -13,7 +14,6 @@ class StateSelectionScreen extends StatefulWidget {
 
 class _StateSelectionScreenState
     extends State<StateSelectionScreen> {
-
   final List<String> states = [
     'Alabama',
     'Alaska',
@@ -70,6 +70,8 @@ class _StateSelectionScreenState
   String? selectedState;
 
   Future<void> saveState() async {
+    if (selectedState == null) return;
+
     final prefs = await SharedPreferences.getInstance();
 
     await prefs.setString(
@@ -89,7 +91,6 @@ class _StateSelectionScreenState
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -97,85 +98,79 @@ class _StateSelectionScreenState
           'Select Your State',
         ),
       ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              const SizedBox(height: 20),
 
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-
-        child: Column(
-          children: [
-
-            const SizedBox(height: 20),
-
-            const Text(
-              '🇺🇸',
-              style: TextStyle(fontSize: 70),
-            ),
-
-            const SizedBox(height: 20),
-
-            const Text(
-              'Choose your current state.',
-              style: TextStyle(
-                fontSize: 20,
+              const Text(
+                '🇺🇸',
+                style: TextStyle(fontSize: 70),
               ),
-            ),
 
-            const SizedBox(height: 40),
+              const SizedBox(height: 20),
 
-            DropdownButtonFormField<String>(
-              value: selectedState,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius:
-                  BorderRadius.circular(15),
+              const Text(
+                'Choose your current state.',
+                style: TextStyle(
+                  fontSize: 20,
                 ),
               ),
-              hint: const Text(
-                'Select State',
-              ),
-              items: states.map((state) {
 
-                return DropdownMenuItem(
-                  value: state,
-                  child: Text(state),
-                );
+              const SizedBox(height: 40),
 
-              }).toList(),
-
-              onChanged: (value) {
-
-                setState(() {
-                  selectedState = value;
-                });
-
-              },
-            ),
-
-            const Spacer(),
-
-            SizedBox(
-              width: double.infinity,
-
-              child: ElevatedButton(
-
-                onPressed: selectedState == null
-                    ? null
-                    : saveState,
-
-                style: ElevatedButton.styleFrom(
-                  minimumSize:
-                  const Size(
-                    double.infinity,
-                    55,
+              DropdownButtonFormField<String>(
+                initialValue: selectedState,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(15),
                   ),
                 ),
+                hint: const Text(
+                  'Select State',
+                ),
+                items: states.map((state) {
+                  return DropdownMenuItem(
+                    value: state,
+                    child: Text(state),
+                  );
+                }).toList(),
+                onChanged: (value) {
+                  setState(() {
+                    selectedState = value;
+                  });
+                },
+              ),
 
-                child: const Text(
-                  'Continue',
+              const Spacer(),
+
+              const Center(
+                child: BannerAdWidget(),
+              ),
+
+              const SizedBox(height: 12),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: selectedState == null
+                      ? null
+                      : saveState,
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(
+                      double.infinity,
+                      55,
+                    ),
+                  ),
+                  child: const Text(
+                    'Continue',
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

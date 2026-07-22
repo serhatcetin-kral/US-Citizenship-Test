@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/banner_ad_widget.dart';
 import 'flashcard_category_screen.dart';
 import 'study_screen.dart';
 import 'practice_test_screen.dart';
 import 'favorites_screen.dart';
 import 'statistics_screen.dart';
 import 'settings_screen.dart';
-import 'flashcard_category_screen.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -20,7 +20,7 @@ class HomeScreen extends StatelessWidget {
 
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 90), // Reserve space for banner ad
+          padding: const EdgeInsets.all(16), // Reserve space for banner ad
           child: Column(
             children: [
 
@@ -112,15 +112,11 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
 
-      bottomNavigationBar: Container(
-        height: 60,
-        color: Colors.grey.shade200,
-        alignment: Alignment.center,
-        child: const Text(
-          "Banner Ad",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
+          child: const BannerAdWidget(),
         ),
       ),
     );
