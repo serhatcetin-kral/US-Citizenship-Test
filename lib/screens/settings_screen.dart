@@ -4,8 +4,41 @@ import 'legal/about_app_screen.dart';
 import 'legal/privacy_policy_screen.dart';
 import 'legal/terms_of_use_screen.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
+  Future<void> _contactUs(BuildContext context) async {
+    final emailUri = Uri(
+      scheme: 'mailto',
+      path: 'serhatamerica.sc@gmail.com',
+      queryParameters: {
+        'subject': 'US Citizenship Test App Support',
+        'body': '''
+Hello,
+
+I need help with the US Citizenship Test app.
+
+My message:
+
+''',
+      },
+    );
+
+    final launched = await launchUrl(
+      emailUri,
+      mode: LaunchMode.externalApplication,
+    );
+
+    if (!launched && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'No email application is available on this device.',
+          ),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +148,9 @@ class SettingsScreen extends StatelessWidget {
                   leading: const Icon(Icons.mail_outline),
                   title: const Text("Contact Us"),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () {},
+                  onTap: () {
+                    _contactUs(context);
+                  },
                 ),
               ],
             ),

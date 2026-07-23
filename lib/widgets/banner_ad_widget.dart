@@ -107,11 +107,15 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       );
     }
 
-    return Center(
-      child: SizedBox(
-        width: bannerAd.size.width.toDouble(),
-        height: bannerAd.size.height.toDouble(),
-        child: AdWidget(ad: bannerAd),
+    return SizedBox(
+      width: double.infinity,
+      height: bannerAd.size.height.toDouble(),
+      child: Center(
+        child: SizedBox(
+          width: bannerAd.size.width.toDouble(),
+          height: bannerAd.size.height.toDouble(),
+          child: AdWidget(ad: bannerAd),
+        ),
       ),
     );
   }
