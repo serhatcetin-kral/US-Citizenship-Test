@@ -7,7 +7,7 @@ import 'practice_test_screen.dart';
 import 'favorites_screen.dart';
 import 'statistics_screen.dart';
 import 'settings_screen.dart';
-
+import 'search_questions_screen.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -69,6 +69,12 @@ class HomeScreen extends StatelessWidget {
                       Icons.menu_book,
                       "Study",
                       const StudyScreen(),
+                    ),
+                    buildCard(
+                      context,
+                      Icons.search,
+                      'Search',
+                      const SearchQuestionsScreen(),
                     ),
 
                     buildCard(

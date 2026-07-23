@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:upgrader/upgrader.dart';
 
 import 'screens/state_selection_screen.dart';
 
@@ -28,7 +29,14 @@ class AmericanCitizenshipTestApp extends StatelessWidget {
         useMaterial3: true,
         colorSchemeSeed: Colors.blue,
       ),
-      home: const StateSelectionScreen(),
+      home: UpgradeAlert(
+        upgrader: Upgrader(
+          durationUntilAlertAgain: const Duration(days: 3),
+        ),
+        showIgnore: false,
+        showLater: true,
+        child: const StateSelectionScreen(),
+      ),
     );
   }
 }
