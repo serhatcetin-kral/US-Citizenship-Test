@@ -3,17 +3,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'home_screen.dart';
 import '../widgets/banner_ad_widget.dart';
-import '../services/ad_helper.dart';
+
 class StateSelectionScreen extends StatefulWidget {
-  const StateSelectionScreen({super.key});
+  final bool isChangingState;
+
+  const StateSelectionScreen({
+    super.key,
+    this.isChangingState = false,
+  });
 
   @override
   State<StateSelectionScreen> createState() =>
       _StateSelectionScreenState();
 }
 
-class _StateSelectionScreenState
-    extends State<StateSelectionScreen> {
+class _StateSelectionScreenState extends State<StateSelectionScreen> {
   final List<String> states = [
     'Alabama',
     'Alaska',
@@ -68,6 +72,26 @@ class _StateSelectionScreenState
   ];
 
   String? selectedState;
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCurrentState();
+  }
+
+  Future<void> _loadCurrentState() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final savedState = prefs.getString('selected_state');
+
+    if (!mounted) return;
+
+    setState(() {
+      selectedState = savedState;
+      isLoading = false;
+    });
+  }
 
   Future<void> saveState() async {
     if (selectedState == null) return;
@@ -81,12 +105,16 @@ class _StateSelectionScreenState
 
     if (!mounted) return;
 
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const HomeScreen(),
-      ),
-    );
+    if (widget.isChangingState) {
+      Navigator.pop(context, selectedState);
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const HomeScreen(),
+        ),
+      );
+    }
   }
 
   @override
@@ -94,12 +122,18 @@ class _StateSelectionScreenState
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text(
-          'Select Your State',
+        title: Text(
+          widget.isChangingState
+              ? 'Change State'
+              : 'Select Your State',
         ),
       ),
       body: SafeArea(
-        child: Padding(
+        child: isLoading
+            ? const Center(
+          child: CircularProgressIndicator(),
+        )
+            : Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
@@ -112,9 +146,11 @@ class _StateSelectionScreenState
 
               const SizedBox(height: 20),
 
-              const Text(
-                'Choose your current state.',
-                style: TextStyle(
+              Text(
+                widget.isChangingState
+                    ? 'Choose your new state.'
+                    : 'Choose your current state.',
+                style: const TextStyle(
                   fontSize: 20,
                 ),
               ),
@@ -128,9 +164,7 @@ class _StateSelectionScreenState
                     borderRadius: BorderRadius.circular(15),
                   ),
                 ),
-                hint: const Text(
-                  'Select State',
-                ),
+                hint: const Text('Select State'),
                 items: states.map((state) {
                   return DropdownMenuItem(
                     value: state,
@@ -155,17 +189,18 @@ class _StateSelectionScreenState
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: selectedState == null
-                      ? null
-                      : saveState,
+                  onPressed:
+                  selectedState == null ? null : saveState,
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size(
                       double.infinity,
                       55,
                     ),
                   ),
-                  child: const Text(
-                    'Continue',
+                  child: Text(
+                    widget.isChangingState
+                        ? 'Save State'
+                        : 'Continue',
                   ),
                 ),
               ),

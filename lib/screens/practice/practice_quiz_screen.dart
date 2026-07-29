@@ -4,8 +4,9 @@ import '../../models/practice_option.dart';
 import '../../models/question.dart';
 import '../../services/practice_option_service.dart';
 import '../../services/question_service.dart';
-import '../../widgets/banner_ad_widget.dart';
 import '../../services/statistics_service.dart';
+import '../../widgets/banner_ad_widget.dart';
+import 'practice_result_screen.dart';
 class PracticeQuizScreen extends StatefulWidget {
   final int totalQuestions;
 
@@ -140,10 +141,6 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
   }
 
   Future<void> showResult() async {
-    final percent = questions.isEmpty
-        ? 0
-        : ((score / questions.length) * 100).round();
-
     await StatisticsService.saveQuizResult(
       correctAnswers: score,
       totalQuestions: questions.length,
@@ -151,28 +148,14 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
 
     if (!mounted) return;
 
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text('Practice Complete 🎉'),
-          content: Text(
-            'Score: $score / ${questions.length}\n'
-                'Percent: $percent%',
-            style: const TextStyle(fontSize: 18),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                Navigator.pop(context);
-              },
-              child: const Text('Back'),
-            ),
-          ],
-        );
-      },
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PracticeResultScreen(
+          score: score,
+          totalQuestions: questions.length,
+        ),
+      ),
     );
   }
 

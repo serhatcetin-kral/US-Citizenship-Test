@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 import '../models/question.dart';
 import '../services/favorites_service.dart';
 import '../widgets/banner_ad_widget.dart';
+
 class QuestionDetailScreen extends StatefulWidget {
   final List<Question> questions;
   final int initialIndex;
@@ -22,9 +24,12 @@ class _QuestionDetailScreenState
     extends State<QuestionDetailScreen> {
   late int _currentIndex;
 
+  final FlutterTts _flutterTts = FlutterTts();
+
   bool _showAnswer = false;
   bool _isFavorite = false;
   bool _loadingFavorite = true;
+  bool _isSpeaking = false;
 
   Question get _currentQuestion =>
       widget.questions[_currentIndex];
@@ -34,7 +39,89 @@ class _QuestionDetailScreenState
     super.initState();
 
     _currentIndex = widget.initialIndex;
+
+    _initializeTextToSpeech();
     _loadFavoriteStatus();
+  }
+
+  Future<void> _initializeTextToSpeech() async {
+    await _flutterTts.setLanguage('en-US');
+    await _flutterTts.setSpeechRate(0.45);
+    await _flutterTts.setPitch(1.0);
+    await _flutterTts.setVolume(1.0);
+
+    _flutterTts.setStartHandler(() {
+      if (!mounted) return;
+
+      setState(() {
+        _isSpeaking = true;
+      });
+    });
+
+    _flutterTts.setCompletionHandler(() {
+      if (!mounted) return;
+
+      setState(() {
+        _isSpeaking = false;
+      });
+    });
+
+    _flutterTts.setCancelHandler(() {
+      if (!mounted) return;
+
+      setState(() {
+        _isSpeaking = false;
+      });
+    });
+
+    _flutterTts.setErrorHandler((message) {
+      if (!mounted) return;
+
+      setState(() {
+        _isSpeaking = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Speech could not start: $message',
+          ),
+        ),
+      );
+    });
+  }
+
+  Future<void> _toggleSpeech() async {
+    if (_isSpeaking) {
+      await _stopSpeech();
+      return;
+    }
+
+    final question = _currentQuestion;
+
+    String textToSpeak = question.question;
+
+    if (_showAnswer && question.answers.isNotEmpty) {
+      textToSpeak += '. Answer. ${question.answers.join('. ')}';
+    }
+
+    final result = await _flutterTts.speak(textToSpeak);
+
+    if (result != 1 && mounted) {
+      setState(() {
+        _isSpeaking = false;
+      });
+    }
+  }
+
+  Future<void> _stopSpeech() async {
+    await _flutterTts.stop();
+
+    if (!mounted) return;
+
+    setState(() {
+      _isSpeaking = false;
+    });
   }
 
   Future<void> _loadFavoriteStatus() async {
@@ -74,10 +161,14 @@ class _QuestionDetailScreenState
     );
   }
 
-  void _nextQuestion() {
+  Future<void> _nextQuestion() async {
     if (_currentIndex >= widget.questions.length - 1) {
       return;
     }
+
+    await _stopSpeech();
+
+    if (!mounted) return;
 
     setState(() {
       _currentIndex++;
@@ -88,10 +179,14 @@ class _QuestionDetailScreenState
     _loadFavoriteStatus();
   }
 
-  void _previousQuestion() {
+  Future<void> _previousQuestion() async {
     if (_currentIndex <= 0) {
       return;
     }
+
+    await _stopSpeech();
+
+    if (!mounted) return;
 
     setState(() {
       _currentIndex--;
@@ -100,6 +195,12 @@ class _QuestionDetailScreenState
     });
 
     _loadFavoriteStatus();
+  }
+
+  @override
+  void dispose() {
+    _flutterTts.stop();
+    super.dispose();
   }
 
   @override
@@ -142,17 +243,20 @@ class _QuestionDetailScreenState
                     Card(
                       elevation: 2,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius:
+                        BorderRadius.circular(24),
                       ),
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius:
+                        BorderRadius.circular(24),
                         onTap: () {
                           setState(() {
                             _showAnswer = !_showAnswer;
                           });
                         },
                         child: Padding(
-                          padding: const EdgeInsets.all(24),
+                          padding:
+                          const EdgeInsets.all(24),
                           child: Column(
                             children: [
                               Text(
@@ -162,7 +266,8 @@ class _QuestionDetailScreenState
                                     .textTheme
                                     .headlineSmall
                                     ?.copyWith(
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight:
+                                  FontWeight.bold,
                                 ),
                               ),
                               const SizedBox(height: 20),
@@ -172,36 +277,54 @@ class _QuestionDetailScreenState
                                 ),
                                 child: _showAnswer
                                     ? Column(
-                                  key: const ValueKey('answer'),
+                                  key: const ValueKey(
+                                    'answer',
+                                  ),
                                   children: [
                                     const Divider(),
-                                    const SizedBox(height: 12),
+                                    const SizedBox(
+                                      height: 12,
+                                    ),
                                     ...question.answers.map(
-                                          (answer) => Padding(
-                                        padding: const EdgeInsets.only(
-                                          bottom: 8,
-                                        ),
-                                        child: Text(
-                                          answer,
-                                          textAlign: TextAlign.center,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleLarge
-                                              ?.copyWith(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .primary,
-                                            fontWeight: FontWeight.w700,
+                                          (answer) =>
+                                          Padding(
+                                            padding:
+                                            const EdgeInsets
+                                                .only(
+                                              bottom: 8,
+                                            ),
+                                            child: Text(
+                                              answer,
+                                              textAlign:
+                                              TextAlign
+                                                  .center,
+                                              style: Theme.of(
+                                                context,
+                                              )
+                                                  .textTheme
+                                                  .titleLarge
+                                                  ?.copyWith(
+                                                color: Theme.of(
+                                                  context,
+                                                )
+                                                    .colorScheme
+                                                    .primary,
+                                                fontWeight:
+                                                FontWeight
+                                                    .w700,
+                                              ),
+                                            ),
                                           ),
-                                        ),
-                                      ),
                                     ),
                                   ],
                                 )
                                     : Text(
                                   'Tap the card to show the answer',
-                                  key: const ValueKey('instruction'),
-                                  textAlign: TextAlign.center,
+                                  key: const ValueKey(
+                                    'instruction',
+                                  ),
+                                  textAlign:
+                                  TextAlign.center,
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyLarge,
@@ -210,6 +333,23 @@ class _QuestionDetailScreenState
                             ],
                           ),
                         ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    FilledButton.tonalIcon(
+                      onPressed: _toggleSpeech,
+                      icon: Icon(
+                        _isSpeaking
+                            ? Icons.stop_circle_outlined
+                            : Icons.volume_up_outlined,
+                      ),
+                      label: Text(
+                        _isSpeaking
+                            ? 'Stop'
+                            : _showAnswer
+                            ? 'Listen to Question and Answer'
+                            : 'Listen to Question',
                       ),
                     ),
                   ],
