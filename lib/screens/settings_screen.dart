@@ -1,18 +1,122 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../services/app_store_service.dart';
 import 'legal/about_app_screen.dart';
 import 'legal/privacy_policy_screen.dart';
 import 'legal/terms_of_use_screen.dart';
-import 'package:upgrader/upgrader.dart';
-
 import 'state_selection_screen.dart';
+import 'settings/speech_settings_screen.dart';
+import '../services/favorites_service.dart';
+import '../services/statistics_service.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
-  Future<void> _contactUs(BuildContext context) async {
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  String _selectedState = 'Select State';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSelectedState();
+  }
+  Future<void> _resetStatistics() async {
+    final shouldReset = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          icon: const Icon(
+            Icons.bar_chart_rounded,
+            size: 44,
+            color: Colors.indigo,
+          ),
+          title: const Text(
+            'Reset Statistics?',
+            textAlign: TextAlign.center,
+          ),
+          content: const Text(
+            'This will permanently remove all saved test scores '
+                'and statistics.',
+            textAlign: TextAlign.center,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, false);
+              },
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, true);
+              },
+              child: const Text('Reset'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldReset != true) return;
+
+    await StatisticsService.resetStatistics();
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Statistics have been reset.',
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+  Future<void> _loadSelectedState() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedState = prefs.getString('selected_state');
+
+    if (!mounted) return;
+
+    setState(() {
+      _selectedState = savedState ?? 'Select State';
+    });
+  }
+
+  Future<void> _changeState() async {
+    final changedState = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const StateSelectionScreen(
+          isChangingState: true,
+        ),
+      ),
+    );
+
+    if (changedState == null || !mounted) return;
+
+    setState(() {
+      _selectedState = changedState;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'State changed to $changedState',
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  Future<void> _contactUs() async {
     final emailUri = Uri(
       scheme: 'mailto',
       path: 'serhatamerica.sc@gmail.com',
@@ -34,42 +138,48 @@ My message:
       mode: LaunchMode.externalApplication,
     );
 
-    if (!launched && context.mounted) {
+    if (!launched && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
             'No email application is available on this device.',
           ),
+          behavior: SnackBarBehavior.floating,
         ),
       );
     }
   }
-  Future<void> _checkForUpdates(BuildContext context) async {
+
+  Future<void> _checkForUpdates() async {
     final upgrader = Upgrader.sharedInstance;
 
     try {
-      // Refresh information from the App Store or Google Play.
       await upgrader.initialize();
       await upgrader.updateVersionInfo();
 
-      if (!context.mounted) return;
+      if (!mounted) return;
 
       if (upgrader.isUpdateAvailable()) {
         final storeVersion =
             upgrader.currentAppStoreVersion ?? 'the latest version';
 
-        showDialog<void>(
+        await showDialog<void>(
           context: context,
           builder: (dialogContext) {
             return AlertDialog(
               icon: const Icon(
-                Icons.system_update,
-                size: 42,
+                Icons.system_update_rounded,
+                size: 44,
+                color: Colors.blue,
               ),
-              title: const Text('Update Available'),
+              title: const Text(
+                'Update Available',
+                textAlign: TextAlign.center,
+              ),
               content: Text(
                 'Version $storeVersion is available. '
                     'Would you like to update the app now?',
+                textAlign: TextAlign.center,
               ),
               actions: [
                 TextButton(
@@ -90,17 +200,22 @@ My message:
           },
         );
       } else {
-        showDialog<void>(
+        await showDialog<void>(
           context: context,
           builder: (dialogContext) {
             return AlertDialog(
               icon: const Icon(
-                Icons.check_circle_outline,
-                size: 42,
+                Icons.check_circle_outline_rounded,
+                size: 44,
+                color: Colors.green,
               ),
-              title: const Text("You're Up to Date"),
+              title: const Text(
+                "You're Up to Date",
+                textAlign: TextAlign.center,
+              ),
               content: const Text(
                 'You already have the latest version of the app.',
+                textAlign: TextAlign.center,
               ),
               actions: [
                 FilledButton(
@@ -115,203 +230,374 @@ My message:
         );
       }
     } catch (_) {
-      if (!context.mounted) return;
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Unable to check for updates. Please check your internet connection.',
+            'Unable to check for updates. '
+                'Please check your internet connection.',
           ),
+          behavior: SnackBarBehavior.floating,
         ),
       );
     }
   }
+
+  Widget _sectionTitle(
+      BuildContext context,
+      String title,
+      ) {
+    return Padding(
+      padding: const EdgeInsets.only(
+        left: 20,
+        right: 20,
+        bottom: 8,
+      ),
+      child: Text(
+        title.toUpperCase(),
+        style: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1.1,
+          color: Theme.of(context)
+              .colorScheme
+              .primary,
+        ),
+      ),
+    );
+  }
+
+  Widget _settingsCard({
+    required List<Widget> children,
+  }) {
+    return Card(
+      margin: const EdgeInsets.symmetric(
+        horizontal: 16,
+      ),
+      elevation: 1.5,
+      shadowColor: Colors.black12,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: children,
+      ),
+    );
+  }
+
+  Widget _divider() {
+    return const Divider(
+      height: 1,
+      indent: 78,
+      endIndent: 16,
+    );
+  }
+
+  Widget _settingsTile({
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    String? subtitle,
+    required VoidCallback onTap,
+    bool showArrow = true,
+  }) {
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: 7,
+      ),
+      leading: Container(
+        width: 46,
+        height: 46,
+        decoration: BoxDecoration(
+          color: iconColor.withOpacity(0.12),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Icon(
+          icon,
+          color: iconColor,
+          size: 25,
+        ),
+      ),
+      title: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      subtitle: subtitle == null
+          ? null
+          : Padding(
+        padding: const EdgeInsets.only(top: 3),
+        child: Text(
+          subtitle,
+          style: TextStyle(
+            fontSize: 13.5,
+            color: Colors.grey.shade600,
+          ),
+        ),
+      ),
+      trailing: showArrow
+          ? const Icon(
+        Icons.chevron_right_rounded,
+      )
+          : null,
+      onTap: onTap,
+    );
+  }
+
+  void _showComingSoon(
+      String featureName,
+      ) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '$featureName is coming soon.',
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  Future<void> _resetFavorites() async {
+    final shouldReset = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          icon: const Icon(
+            Icons.favorite_outline_rounded,
+            size: 44,
+            color: Colors.pink,
+          ),
+          title: const Text(
+            'Reset Favorites?',
+            textAlign: TextAlign.center,
+          ),
+          content: const Text(
+            'This will remove all questions from your favorites. '
+                'This action cannot be undone.',
+            textAlign: TextAlign.center,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, false);
+              },
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, true);
+              },
+              child: const Text('Reset'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldReset != true) return;
+
+    await FavoritesService.clearFavorites();
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'All favorites have been removed.',
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final backgroundColor =
+    Theme.of(context).brightness == Brightness.dark
+        ? Theme.of(context).colorScheme.surface
+        : const Color(0xFFF5F7FB);
 
     return Scaffold(
+      backgroundColor: backgroundColor,
       appBar: AppBar(
-        title: const Text("Settings"),
-        centerTitle: true,
-      ),
-      body: ListView(
-        children: [
-          const SizedBox(height: 12),
-
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              "General",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+        title: const Text(
+          'Settings',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
           ),
-
-          const SizedBox(height: 8),
-
-          Card(
-            margin: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 4,
+        ),
+        centerTitle: true,
+        backgroundColor: backgroundColor,
+        surfaceTintColor: Colors.transparent,
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.only(
+            top: 12,
+            bottom: 40,
+          ),
+          children: [
+            _sectionTitle(
+              context,
+              'General',
             ),
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.language),
-                  title: const Text("Language"),
-                  subtitle: const Text("Coming soon"),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {},
-                ),
-                const Divider(height: 1),
 
-                ListTile(
-                  leading: const Icon(Icons.location_on_outlined),
-                  title: const Text("Change State"),
-                  subtitle: const Text(
-                    "Update your state-specific answers",
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () async {
-                    final changedState = await Navigator.push<String>(
+            _settingsCard(
+              children: [
+                _settingsTile(
+                  icon: Icons.location_on_outlined,
+                  iconColor: Colors.red,
+                  title: 'State',
+                  subtitle: _selectedState,
+                  onTap: _changeState,
+                ),
+
+                _divider(),
+
+                _settingsTile(
+                  icon: Icons.language_rounded,
+                  iconColor: Colors.blue,
+                  title: 'Language',
+                  subtitle: 'English • Coming soon',
+                  onTap: () {
+                    _showComingSoon('Language selection');
+                  },
+                ),
+
+                _divider(),
+
+                _settingsTile(
+                  icon: Icons.volume_up_outlined,
+                  iconColor: Colors.deepPurple,
+                  title: 'Speech',
+                  subtitle: 'Voice speed, pitch, and test speech',
+                  onTap: () {
+                    Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const StateSelectionScreen(
-                          isChangingState: true,
-                        ),
+                        builder: (_) =>
+                        const SpeechSettingsScreen(),
                       ),
                     );
-
-                    if (changedState != null && context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            'State changed to $changedState',
-                          ),
-                        ),
-                      );
-                    }
                   },
                 ),
-                const Divider(height: 1),
 
-                ListTile(
-                  leading: const Icon(Icons.dark_mode_outlined),
-                  title: const Text("Theme"),
-                  subtitle: const Text("Coming soon"),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {},
-                ),
-                const Divider(height: 1),
+                _divider(),
 
-                ListTile(
-                  leading: const Icon(Icons.volume_up_outlined),
-                  title: const Text("Speech"),
-                  subtitle: const Text("Coming soon"),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {},
-                ),
-                const Divider(height: 1),
-
-                ListTile(
-                  leading: const Icon(Icons.system_update_outlined),
-                  title: const Text("Check for Updates"),
-                  subtitle: const Text(
-                    "Check for the latest app version",
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () async {
-                    await _checkForUpdates(context);
-                  },
+                _settingsTile(
+                  icon: Icons.system_update_outlined,
+                  iconColor: Colors.green,
+                  title: 'Check for Updates',
+                  subtitle: 'Check for the latest app version',
+                  onTap: _checkForUpdates,
                 ),
               ],
             ),
-          ),
 
-          const SizedBox(height: 18),
+            const SizedBox(height: 24),
 
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              "Support",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+            _sectionTitle(
+              context,
+              'Study',
             ),
-          ),
 
-          const SizedBox(height: 8),
-
-          Card(
-            margin: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 4,
-            ),
-            child: Column(
+            _settingsCard(
               children: [
-                ListTile(
-                  leading: const Icon(Icons.star_rate_outlined),
-                  title: const Text("Rate App"),
-                  trailing: const Icon(Icons.chevron_right),
+                _settingsTile(
+                  icon: Icons.restart_alt_rounded,
+                  iconColor: Colors.orange,
+                  title: 'Reset Study Progress',
+                  subtitle: 'Clear your study progress',
+                  onTap: () {
+                    _showComingSoon(
+                      'Reset study progress',
+                    );
+                  },
+                ),
+
+                _divider(),
+
+                _settingsTile(
+                  icon: Icons.bar_chart_rounded,
+                  iconColor: Colors.indigo,
+                  title: 'Reset Statistics',
+                  subtitle: 'Clear test scores and statistics',
+                  onTap: _resetStatistics,
+                ),
+
+                _divider(),
+
+                _settingsTile(
+                  icon: Icons.favorite_outline_rounded,
+                  iconColor: Colors.pink,
+                  title: 'Reset Favorites',
+                  subtitle: 'Remove all favorite questions',
+                  onTap: _resetFavorites,
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 24),
+
+            _sectionTitle(
+              context,
+              'Support',
+            ),
+
+            _settingsCard(
+              children: [
+                _settingsTile(
+                  icon: Icons.star_outline_rounded,
+                  iconColor: Colors.amber.shade700,
+                  title: 'Rate App',
+                  subtitle: 'Support us with a review',
                   onTap: () async {
                     await AppStoreService.openReviewPage();
                   },
                 ),
-                const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(Icons.share_outlined),
-                  title: const Text("Share App"),
-                  trailing: const Icon(Icons.chevron_right),
+
+                _divider(),
+
+                _settingsTile(
+                  icon: Icons.share_outlined,
+                  iconColor: Colors.teal,
+                  title: 'Share App',
+                  subtitle: 'Share with friends and family',
                   onTap: () async {
                     await AppStoreService.shareApp();
                   },
                 ),
-                const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(Icons.mail_outline),
-                  title: const Text("Contact Us"),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {
-                    _contactUs(context);
-                  },
+
+                _divider(),
+
+                _settingsTile(
+                  icon: Icons.mail_outline_rounded,
+                  iconColor: Colors.cyan.shade700,
+                  title: 'Contact Us',
+                  subtitle: 'Questions, help, or feedback',
+                  onTap: _contactUs,
                 ),
               ],
             ),
-          ),
 
-          const SizedBox(height: 18),
+            const SizedBox(height: 24),
 
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              "Legal",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+            _sectionTitle(
+              context,
+              'Legal',
             ),
-          ),
 
-          const SizedBox(height: 8),
-
-          Card(
-            margin: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 4,
-            ),
-            child: Column(
+            _settingsCard(
               children: [
-                ListTile(
-                  leading: const Icon(
-                    Icons.privacy_tip_outlined,
-                  ),
-                  title: const Text("Privacy Policy"),
-                  trailing: const Icon(
-                    Icons.chevron_right,
-                  ),
+                _settingsTile(
+                  icon: Icons.privacy_tip_outlined,
+                  iconColor: Colors.blueGrey,
+                  title: 'Privacy Policy',
                   onTap: () {
                     Navigator.push(
                       context,
@@ -322,15 +608,13 @@ My message:
                     );
                   },
                 ),
-                const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(
-                    Icons.description_outlined,
-                  ),
-                  title: const Text("Terms of Use"),
-                  trailing: const Icon(
-                    Icons.chevron_right,
-                  ),
+
+                _divider(),
+
+                _settingsTile(
+                  icon: Icons.description_outlined,
+                  iconColor: Colors.brown,
+                  title: 'Terms of Use',
                   onTap: () {
                     Navigator.push(
                       context,
@@ -341,13 +625,14 @@ My message:
                     );
                   },
                 ),
-                const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(Icons.info_outline),
-                  title: const Text("About"),
-                  trailing: const Icon(
-                    Icons.chevron_right,
-                  ),
+
+                _divider(),
+
+                _settingsTile(
+                  icon: Icons.info_outline_rounded,
+                  iconColor: Colors.grey.shade700,
+                  title: 'About App',
+                  subtitle: 'App information and version',
                   onTap: () {
                     Navigator.push(
                       context,
@@ -360,33 +645,38 @@ My message:
                 ),
               ],
             ),
-          ),
 
-          const SizedBox(height: 30),
+            const SizedBox(height: 32),
 
-          const Center(
-            child: Column(
-              children: [
-                Text(
-                  "US Citizenship Prep Master",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey,
+            Center(
+              child: Column(
+                children: [
+                  Icon(
+                    Icons.account_balance_rounded,
+                    size: 32,
+                    color: Colors.grey.shade500,
                   ),
-                ),
-                SizedBox(height: 6),
-                Text(
-                  "Version 1.0.0",
-                  style: TextStyle(
-                    color: Colors.grey,
+                  const SizedBox(height: 10),
+                  Text(
+                    'US Citizenship Prep Master',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: Colors.grey.shade600,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 5),
+                  Text(
+                    'Version 1.0.0',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Colors.grey.shade500,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-
-          const SizedBox(height: 40),
-        ],
+          ],
+        ),
       ),
     );
   }

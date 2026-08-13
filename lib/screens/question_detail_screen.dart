@@ -4,6 +4,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import '../models/question.dart';
 import '../services/favorites_service.dart';
 import '../widgets/banner_ad_widget.dart';
+import '../services/speech_settings_service.dart';
 
 class QuestionDetailScreen extends StatefulWidget {
   final List<Question> questions;
@@ -45,9 +46,15 @@ class _QuestionDetailScreenState
   }
 
   Future<void> _initializeTextToSpeech() async {
+    final speechRate =
+    await SpeechSettingsService.getSpeechRate();
+
+    final speechPitch =
+    await SpeechSettingsService.getSpeechPitch();
+
     await _flutterTts.setLanguage('en-US');
-    await _flutterTts.setSpeechRate(0.45);
-    await _flutterTts.setPitch(1.0);
+    await _flutterTts.setSpeechRate(speechRate);
+    await _flutterTts.setPitch(speechPitch);
     await _flutterTts.setVolume(1.0);
 
     _flutterTts.setStartHandler(() {
@@ -104,7 +111,14 @@ class _QuestionDetailScreenState
     if (_showAnswer && question.answers.isNotEmpty) {
       textToSpeak += '. Answer. ${question.answers.join('. ')}';
     }
+    final speechRate =
+    await SpeechSettingsService.getSpeechRate();
 
+    final speechPitch =
+    await SpeechSettingsService.getSpeechPitch();
+
+    await _flutterTts.setSpeechRate(speechRate);
+    await _flutterTts.setPitch(speechPitch);
     final result = await _flutterTts.speak(textToSpeak);
 
     if (result != 1 && mounted) {

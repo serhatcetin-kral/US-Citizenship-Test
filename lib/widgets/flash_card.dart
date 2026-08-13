@@ -1,18 +1,21 @@
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'flash_card_front.dart';
 import 'flash_card_back.dart';
+import 'flash_card_front.dart';
 
 class FlashCard extends StatefulWidget {
   final String question;
   final List<String> answers;
+  final ValueChanged<bool>? onSideChanged;
 
   const FlashCard({
     super.key,
     required this.question,
     required this.answers,
+    this.onSideChanged,
   });
 
   @override
@@ -21,8 +24,8 @@ class FlashCard extends StatefulWidget {
 
 class _FlashCardState extends State<FlashCard>
     with TickerProviderStateMixin {
-  late AnimationController _flipController;
-  late AnimationController _floatController;
+  late final AnimationController _flipController;
+  late final AnimationController _floatController;
 
   bool _showFront = true;
 
@@ -48,14 +51,11 @@ class _FlashCardState extends State<FlashCard>
     if (oldWidget.question != widget.question) {
       _showFront = true;
       _flipController.value = 0;
-    }
-  }
 
-  @override
-  void dispose() {
-    _flipController.dispose();
-    _floatController.dispose();
-    super.dispose();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        widget.onSideChanged?.call(true);
+      });
+    }
   }
 
   void _flipCard() {
@@ -70,6 +70,15 @@ class _FlashCardState extends State<FlashCard>
     setState(() {
       _showFront = !_showFront;
     });
+
+    widget.onSideChanged?.call(_showFront);
+  }
+
+  @override
+  void dispose() {
+    _flipController.dispose();
+    _floatController.dispose();
+    super.dispose();
   }
 
   @override
