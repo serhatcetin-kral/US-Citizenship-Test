@@ -60,6 +60,10 @@ flutter:
     - assets/data/official/officials.json
     - assets/data/official/state.json
     - assets/data/practice/options.json
+    - assets/images/citizenship_home_header.png
+    - assets/images/
+
+
 
 #    - assets/lang/en.json
 #    - assets/lang/es.json

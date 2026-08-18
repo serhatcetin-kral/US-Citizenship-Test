@@ -11,6 +11,8 @@ import 'state_selection_screen.dart';
 import 'settings/speech_settings_screen.dart';
 import '../services/favorites_service.dart';
 import '../services/statistics_service.dart';
+import '../services/study_progress_service.dart';
+
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -27,6 +29,60 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.initState();
     _loadSelectedState();
   }
+
+  Future<void> _resetStudyProgress() async {
+    final shouldReset = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          icon: const Icon(
+            Icons.restart_alt_rounded,
+            size: 44,
+            color: Colors.orange,
+          ),
+          title: const Text(
+            'Reset Study Progress?',
+            textAlign: TextAlign.center,
+          ),
+          content: const Text(
+            'This will remove all saved study progress. '
+                'Your favorites, statistics, state, and speech settings will not be changed.',
+            textAlign: TextAlign.center,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, false);
+              },
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, true);
+              },
+              child: const Text('Reset'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldReset != true) return;
+
+    await StudyProgressService.resetStudyProgress();
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Study progress has been reset.',
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   Future<void> _resetStatistics() async {
     final shouldReset = await showDialog<bool>(
       context: context,
@@ -513,11 +569,7 @@ My message:
                   iconColor: Colors.orange,
                   title: 'Reset Study Progress',
                   subtitle: 'Clear your study progress',
-                  onTap: () {
-                    _showComingSoon(
-                      'Reset study progress',
-                    );
-                  },
+                  onTap: _resetStudyProgress,
                 ),
 
                 _divider(),

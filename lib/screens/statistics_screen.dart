@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/statistics_service.dart';
+import '../services/study_progress_service.dart';
 import '../widgets/banner_ad_widget.dart';
 
 class StatisticsScreen extends StatefulWidget {
@@ -18,7 +19,7 @@ class _StatisticsScreenState
   int _testsTaken = 0;
   int _totalCorrect = 0;
   int _totalWrong = 0;
-
+  int _studiedQuestions = 0;
   double _bestScore = 0;
   double _averageScore = 0;
 
@@ -32,6 +33,9 @@ class _StatisticsScreenState
     final statistics =
     await StatisticsService.getStatistics();
 
+    final studiedQuestions =
+    await StudyProgressService.getStudiedCount();
+
     if (!mounted) return;
 
     setState(() {
@@ -40,6 +44,9 @@ class _StatisticsScreenState
       _totalWrong = statistics['totalWrong'];
       _bestScore = statistics['bestScore'];
       _averageScore = statistics['averageScore'];
+
+      _studiedQuestions = studiedQuestions;
+
       _loading = false;
     });
   }
@@ -211,6 +218,9 @@ class _StatisticsScreenState
                     totalAnswered,
                   ),
                   const SizedBox(height: 16),
+                  _buildStudyProgressCard(),
+
+                  const SizedBox(height: 16),
                   GridView.count(
                     crossAxisCount: 2,
                     shrinkWrap: true,
@@ -220,6 +230,7 @@ class _StatisticsScreenState
                     mainAxisSpacing: 12,
                     childAspectRatio: 1.25,
                     children: [
+
                       _buildStatisticCard(
                         title:
                         'Practice Tests',
@@ -284,7 +295,104 @@ class _StatisticsScreenState
       ),
     );
   }
+  Widget _buildStudyProgressCard() {
+    const totalQuestions = 100;
 
+    final progress =
+    (_studiedQuestions / totalQuestions)
+        .clamp(0.0, 1.0);
+
+    final percentage =
+    (progress * 100).round();
+
+    final completed =
+        _studiedQuestions >= totalQuestions;
+
+    return Card(
+      elevation: 1,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 27,
+              backgroundColor: Theme.of(context)
+                  .colorScheme
+                  .primaryContainer,
+              child: Icon(
+                completed
+                    ? Icons.check_circle_rounded
+                    : Icons.menu_book_rounded,
+                size: 30,
+                color: completed
+                    ? Colors.green
+                    : Theme.of(context)
+                    .colorScheme
+                    .primary,
+              ),
+            ),
+
+            const SizedBox(width: 16),
+
+            Expanded(
+              child: Column(
+                crossAxisAlignment:
+                CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          'Study Progress',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight:
+                            FontWeight.bold,
+                          ),
+                        ),
+                      ),
+
+                      Text(
+                        '$percentage%',
+                        style: TextStyle(
+                          fontWeight:
+                          FontWeight.bold,
+                          color: completed
+                              ? Colors.green
+                              : Theme.of(context)
+                              .colorScheme
+                              .primary,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 8,
+                    borderRadius:
+                    BorderRadius.circular(20),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Text(
+                    '$_studiedQuestions / '
+                        '$totalQuestions questions studied',
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
   Widget _buildProgressCard({
     required double accuracy,
     required int totalAnswered,

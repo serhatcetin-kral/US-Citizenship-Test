@@ -34,6 +34,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
   String? selectedOption;
   bool answered = false;
   int score = 0;
+  final Map<int, String> userAnswers = {};
 
   @override
   void initState() {
@@ -70,8 +71,15 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
       // Randomize question order.
       availableQuestions.shuffle();
 
+      final requestedQuestions = widget.totalQuestions;
+
+      final actualQuestionCount =
+      requestedQuestions > availableQuestions.length
+          ? availableQuestions.length
+          : requestedQuestions;
+
       final selectedQuestions = availableQuestions
-          .take(widget.totalQuestions)
+          .take(actualQuestionCount)
           .toList();
 
       // Shuffle answer options once for every selected question.
@@ -96,6 +104,10 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
       debugPrint(
         'Practice questions: ${questions.length}',
       );
+      debugPrint(
+        'Requested: ${widget.totalQuestions} | '
+            'Available: ${availableQuestions.length}',
+      );
     } catch (error, stackTrace) {
       debugPrint('Practice loading error: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -118,6 +130,8 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
 
     setState(() {
       answered = true;
+
+      userAnswers[question.id] = selectedOption!;
 
       if (isCorrect) {
         score++;
@@ -154,6 +168,8 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
         builder: (_) => PracticeResultScreen(
           score: score,
           totalQuestions: questions.length,
+          questions: questions,
+          userAnswers: userAnswers,
         ),
       ),
     );

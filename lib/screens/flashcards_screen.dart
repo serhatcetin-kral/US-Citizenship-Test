@@ -6,7 +6,7 @@ import '../services/question_service.dart';
 import '../widgets/banner_ad_widget.dart';
 import '../widgets/flash_card.dart';
 import '../services/speech_settings_service.dart';
-
+import '../services/study_progress_service.dart';
 class FlashCardScreen extends StatefulWidget {
   final int categoryId;
   final String categoryName;
@@ -107,6 +107,11 @@ class _FlashCardScreenState
       _questions = questions;
       _loading = false;
     });
+    if (_questions.isNotEmpty) {
+      await StudyProgressService.markQuestionStudied(
+        _questions[_currentIndex].id,
+      );
+    }
   }
 
   Future<void> _toggleSpeech() async {
@@ -161,6 +166,9 @@ class _FlashCardScreenState
       _currentIndex++;
       _showingQuestion = true;
     });
+    await StudyProgressService.markQuestionStudied(
+      _questions[_currentIndex].id,
+    );
   }
 
   Future<void> _previousQuestion() async {
@@ -176,6 +184,9 @@ class _FlashCardScreenState
       _currentIndex--;
       _showingQuestion = true;
     });
+    await StudyProgressService.markQuestionStudied(
+      _questions[_currentIndex].id,
+    );
   }
 
   void _handleCardSideChanged(bool showingQuestion) {
@@ -238,6 +249,31 @@ class _FlashCardScreenState
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 10),
+
+              ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: LinearProgressIndicator(
+                  value: (_currentIndex + 1) /
+                      _questions.length,
+                  minHeight: 8,
+                ),
+              ),
+
+              const SizedBox(height: 6),
+
+              Text(
+                '${(((_currentIndex + 1) /
+                    _questions.length) *
+                    100).round()}%',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context)
+                      .colorScheme
+                      .primary,
                 ),
               ),
 

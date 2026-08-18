@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 
 import '../../services/app_prompt_service.dart';
+import '../../models/question.dart';
+import 'review_incorrect_screen.dart';
 
 class PracticeResultScreen extends StatefulWidget {
   final int score;
   final int totalQuestions;
 
+  final List<Question> questions;
+  final Map<int, String> userAnswers;
+
   const PracticeResultScreen({
     super.key,
     required this.score,
     required this.totalQuestions,
+    required this.questions,
+    required this.userAnswers,
   });
 
   @override
@@ -29,6 +36,18 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
     });
   }
 
+  List<Question> get _incorrectQuestions {
+    return widget.questions.where((question) {
+      final userAnswer =
+      widget.userAnswers[question.id];
+
+      if (userAnswer == null) {
+        return true;
+      }
+
+      return !question.answers.contains(userAnswer);
+    }).toList();
+  }
   Future<void> _recordCompletedPracticeTest() async {
     if (_testRecorded) {
       return;
@@ -223,8 +242,45 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
                 ],
               ),
 
+
+
               const SizedBox(height: 28),
 
+// REVIEW INCORRECT ANSWERS
+              if (_incorrectQuestions.isNotEmpty) ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.tonalIcon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ReviewIncorrectScreen(
+                            questions: widget.questions,
+                            userAnswers: widget.userAnswers,
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(
+                      Icons.fact_check_outlined,
+                    ),
+                    label: Text(
+                      'Review Incorrect Answers '
+                          '(${_incorrectQuestions.length})',
+                    ),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 15,
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+              ],
+
+// RETURN TO HOME
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
@@ -240,6 +296,11 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
               ),
 
               const SizedBox(height: 12),
+
+// TRY ANOTHER TEST
+
+
+
 
               SizedBox(
                 width: double.infinity,

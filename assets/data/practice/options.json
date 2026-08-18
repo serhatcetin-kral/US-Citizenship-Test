@@ -808,5 +808,59 @@
       "Tax Day",
       "Constitution Day"
     ]
+  },
+  {
+    "id": 28,
+    "options": [
+      "Donald Trump",
+      "Joe Biden",
+      "Barack Obama",
+      "George W. Bush"
+    ]
+  },
+  {
+    "id": 29,
+    "options": [
+      "JD Vance",
+      "Kamala Harris",
+      "Mike Johnson",
+      "Marco Rubio"
+    ]
+  },
+  {
+    "id": 39,
+    "options": [
+      "9",
+      "7",
+      "12",
+      "15"
+    ]
+  },
+  {
+    "id": 40,
+    "options": [
+      "John Roberts",
+      "Clarence Thomas",
+      "Samuel Alito",
+      "Sonia Sotomayor"
+    ]
+  },
+  {
+    "id": 46,
+    "options": [
+      "Republican Party",
+      "Democratic Party",
+      "Independent Party",
+      "Libertarian Party"
+    ]
+  },
+  {
+    "id": 47,
+    "options": [
+      "Mike Johnson",
+      "Hakeem Jeffries",
+      "Chuck Schumer",
+      "John Thune"
+    ]
   }
 ]

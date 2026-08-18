@@ -5,6 +5,8 @@ import '../models/question.dart';
 import '../services/favorites_service.dart';
 import '../widgets/banner_ad_widget.dart';
 import '../services/speech_settings_service.dart';
+import '../services/study_progress_service.dart';
+
 
 class QuestionDetailScreen extends StatefulWidget {
   final List<Question> questions;
@@ -40,6 +42,9 @@ class _QuestionDetailScreenState
     super.initState();
 
     _currentIndex = widget.initialIndex;
+    StudyProgressService.markQuestionStudied(
+      _currentQuestion.id,
+    );
 
     _initializeTextToSpeech();
     _loadFavoriteStatus();
@@ -190,6 +195,10 @@ class _QuestionDetailScreenState
       _loadingFavorite = true;
     });
 
+    await StudyProgressService.markQuestionStudied(
+      _currentQuestion.id,
+    );
+
     _loadFavoriteStatus();
   }
 
@@ -207,6 +216,10 @@ class _QuestionDetailScreenState
       _showAnswer = false;
       _loadingFavorite = true;
     });
+
+    await StudyProgressService.markQuestionStudied(
+      _currentQuestion.id,
+    );
 
     _loadFavoriteStatus();
   }
