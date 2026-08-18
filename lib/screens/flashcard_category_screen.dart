@@ -20,31 +20,31 @@ class _FlashCardCategoryScreenState
     {
       "id": 1,
       "name": "Principles of American Democracy",
-      "icon": Icons.account_balance,
+      "icon": Icons.account_balance_rounded,
       "count": 12,
     },
     {
       "id": 2,
       "name": "System of Government",
-      "icon": Icons.gavel,
+      "icon": Icons.gavel_rounded,
       "count": 35,
     },
     {
       "id": 3,
       "name": "Rights and Responsibilities",
-      "icon": Icons.people,
+      "icon": Icons.groups_rounded,
       "count": 10,
     },
     {
       "id": 4,
       "name": "American History",
-      "icon": Icons.history_edu,
+      "icon": Icons.history_edu_rounded,
       "count": 30,
     },
     {
       "id": 5,
       "name": "Integrated Civics",
-      "icon": Icons.flag,
+      "icon": Icons.flag_rounded,
       "count": 13,
     },
   ];
@@ -85,8 +85,15 @@ class _FlashCardCategoryScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF7F9FC),
+
       appBar: AppBar(
-        title: const Text("Flash Cards"),
+        title: const Text(
+          'Flash Cards',
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         centerTitle: true,
       ),
 
@@ -94,136 +101,351 @@ class _FlashCardCategoryScreenState
           ? const Center(
         child: CircularProgressIndicator(),
       )
-          : ListView.builder(
-        padding: const EdgeInsets.all(16),
-        itemCount: categories.length,
-        itemBuilder: (context, index) {
-          final category = categories[index];
+          : ListView(
+        padding: const EdgeInsets.fromLTRB(
+          16,
+          12,
+          16,
+          20,
+        ),
+        children: [
+          // ==========================
+          // HEADER
+          // ==========================
 
-          final int categoryId =
-          category["id"] as int;
-
-          final int totalQuestions =
-          category["count"] as int;
-
-          final int reviewed =
-              reviewedByCategory[categoryId] ?? 0;
-
-          final double progress =
-          totalQuestions == 0
-              ? 0
-              : reviewed / totalQuestions;
-
-          final int percentage =
-          (progress * 100).round();
-
-          final bool completed =
-              reviewed >= totalQuestions;
-
-          return Card(
-            margin:
-            const EdgeInsets.only(bottom: 12),
-
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: 5,
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFFE97818),
+                  Color(0xFFF39A3C),
+                ],
               ),
-
-              child: ListTile(
-                leading: Icon(
-                  category["icon"] as IconData,
-                  size: 32,
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary,
+              borderRadius: BorderRadius.circular(26),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFFE97818)
+                      .withOpacity(0.18),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
                 ),
-
-                title: Text(
-                  category["name"] as String,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
+              ],
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 66,
+                  height: 66,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.16),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.style_rounded,
+                    size: 36,
+                    color: Colors.white,
                   ),
                 ),
 
-                subtitle: Column(
-                  crossAxisAlignment:
-                  CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 6),
+                const SizedBox(width: 16),
 
-                    Text(
-                      '$reviewed / '
-                          '$totalQuestions reviewed',
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    Row(
-                      children: [
-                        Expanded(
-                          child:
-                          LinearProgressIndicator(
-                            value: progress.clamp(
-                              0.0,
-                              1.0,
-                            ),
-                            minHeight: 7,
-                            borderRadius:
-                            BorderRadius.circular(
-                              20,
-                            ),
-                          ),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment:
+                    CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Choose a Category',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800,
                         ),
+                      ),
 
-                        const SizedBox(width: 10),
+                      SizedBox(height: 5),
 
-                        Text(
-                          '$percentage%',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight:
-                            FontWeight.w600,
-                            color: completed
-                                ? Colors.green
-                                : Theme.of(context)
-                                .colorScheme
-                                .primary,
-                          ),
+                      Text(
+                        'Flip cards, review answers, and track your progress.',
+                        style: TextStyle(
+                          color: Color(0xFFFFF0E5),
+                          fontSize: 13.5,
+                          height: 1.4,
                         ),
-                      ],
-                    ),
-                  ],
+                      ),
+                    ],
+                  ),
                 ),
-
-                trailing: completed
-                    ? const Icon(
-                  Icons.check_circle_rounded,
-                  color: Colors.green,
-                )
-                    : const Icon(
-                  Icons.arrow_forward_ios,
-                ),
-
-                onTap: () async {
-                  await Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          FlashCardScreen(
-                            categoryId: categoryId,
-                            categoryName:
-                            category["name"]
-                            as String,
-                          ),
-                    ),
-                  );
-
-                  await _loadProgress();
-                },
-              ),
+              ],
             ),
-          );
-        },
+          ),
+
+          const SizedBox(height: 24),
+
+          const Text(
+            'Categories',
+            style: TextStyle(
+              fontSize: 21,
+              fontWeight: FontWeight.w800,
+              color: Color(0xFF172B4D),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          ...List.generate(
+            categories.length,
+                (index) {
+              final category = categories[index];
+
+              final int categoryId =
+              category["id"] as int;
+
+              final int totalQuestions =
+              category["count"] as int;
+
+              final int reviewed =
+                  reviewedByCategory[categoryId] ?? 0;
+
+              final double progress =
+              totalQuestions == 0
+                  ? 0
+                  : reviewed / totalQuestions;
+
+              final int percentage =
+              (progress * 100).round();
+
+              final bool completed =
+                  reviewed >= totalQuestions;
+
+              return Padding(
+                padding:
+                const EdgeInsets.only(bottom: 12),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius:
+                    BorderRadius.circular(22),
+                    onTap: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              FlashCardScreen(
+                                categoryId: categoryId,
+                                categoryName:
+                                category["name"]
+                                as String,
+                              ),
+                        ),
+                      );
+
+                      await _loadProgress();
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: completed
+                            ? const Color(0xFFE9F8EF)
+                            : Colors.white,
+                        borderRadius:
+                        BorderRadius.circular(22),
+                        border: Border.all(
+                          color: completed
+                              ? const Color(0xFFB8E3C9)
+                              : const Color(0xFFE3E8EF),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black
+                                .withOpacity(0.035),
+                            blurRadius: 10,
+                            offset:
+                            const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        crossAxisAlignment:
+                        CrossAxisAlignment.center,
+                        children: [
+                          // ICON
+
+                          Container(
+                            width: 58,
+                            height: 58,
+                            decoration: BoxDecoration(
+                              color: completed
+                                  ? const Color(
+                                0xFFDFF5E8,
+                              )
+                                  : const Color(
+                                0xFFFFF1E6,
+                              ),
+                              borderRadius:
+                              BorderRadius.circular(
+                                17,
+                              ),
+                            ),
+                            child: Icon(
+                              category["icon"]
+                              as IconData,
+                              size: 30,
+                              color: completed
+                                  ? const Color(
+                                0xFF15945A,
+                              )
+                                  : const Color(
+                                0xFFE97818,
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(width: 14),
+
+                          // TEXT + PROGRESS
+
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  category["name"]
+                                  as String,
+                                  style:
+                                  const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight:
+                                    FontWeight.w800,
+                                    color: Color(
+                                      0xFF263445,
+                                    ),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 6),
+
+                                Text(
+                                  '$reviewed / $totalQuestions reviewed',
+                                  style:
+                                  const TextStyle(
+                                    fontSize: 12.5,
+                                    color: Color(
+                                      0xFF6B7685,
+                                    ),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 8),
+
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child:
+                                      ClipRRect(
+                                        borderRadius:
+                                        BorderRadius
+                                            .circular(
+                                          20,
+                                        ),
+                                        child:
+                                        LinearProgressIndicator(
+                                          value: progress
+                                              .clamp(
+                                            0.0,
+                                            1.0,
+                                          ),
+                                          minHeight: 7,
+                                          backgroundColor:
+                                          const Color(
+                                            0xFFE9EDF2,
+                                          ),
+                                          valueColor:
+                                          AlwaysStoppedAnimation<
+                                              Color>(
+                                            completed
+                                                ? const Color(
+                                              0xFF15945A,
+                                            )
+                                                : const Color(
+                                              0xFFE97818,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+
+                                    const SizedBox(width: 10),
+
+                                    Text(
+                                      '$percentage%',
+                                      style:
+                                      TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight:
+                                        FontWeight.w800,
+                                        color: completed
+                                            ? const Color(
+                                          0xFF15945A,
+                                        )
+                                            : const Color(
+                                          0xFFE97818,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          const SizedBox(width: 10),
+
+                          // TRAILING
+
+                          Container(
+                            width: 34,
+                            height: 34,
+                            decoration: BoxDecoration(
+                              color: completed
+                                  ? const Color(
+                                0xFFDFF5E8,
+                              )
+                                  : const Color(
+                                0xFFFFF1E6,
+                              ),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              completed
+                                  ? Icons
+                                  .check_rounded
+                                  : Icons
+                                  .chevron_right_rounded,
+                              color: completed
+                                  ? const Color(
+                                0xFF15945A,
+                              )
+                                  : const Color(
+                                0xFFE97818,
+                              ),
+                              size: 23,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
       ),
 
       bottomNavigationBar: const SafeArea(

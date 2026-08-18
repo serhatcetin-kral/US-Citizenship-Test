@@ -25,155 +25,455 @@ class ReviewIncorrectScreen extends StatelessWidget {
     }).toList();
 
     return Scaffold(
+      backgroundColor: const Color(0xFFF7F9FC),
+
       appBar: AppBar(
-        title: const Text('Review Incorrect Answers'),
+        title: const Text(
+          'Review Incorrect Answers',
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         centerTitle: true,
       ),
-      body: ListView.separated(
-        padding: const EdgeInsets.all(16),
-        itemCount: incorrectQuestions.length,
-        separatorBuilder: (_, __) =>
-        const SizedBox(height: 14),
-        itemBuilder: (context, index) {
-          final question = incorrectQuestions[index];
 
-          final userAnswer =
-              userAnswers[question.id] ?? 'No answer';
+      body: SafeArea(
+        child: incorrectQuestions.isEmpty
+            ? const Center(
+          child: Text(
+            'No incorrect answers to review.',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        )
+            : ListView.separated(
+          padding: const EdgeInsets.fromLTRB(
+            16,
+            12,
+            16,
+            24,
+          ),
+          itemCount: incorrectQuestions.length,
+          separatorBuilder: (_, __) =>
+          const SizedBox(height: 14),
+          itemBuilder: (context, index) {
+            final question =
+            incorrectQuestions[index];
 
-          return Card(
-            elevation: 2,
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment:
-                CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${index + 1} of ${incorrectQuestions.length}',
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelMedium
-                        ?.copyWith(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .primary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+            final userAnswer =
+                userAnswers[question.id] ??
+                    'No answer';
 
-                  const SizedBox(height: 6),
-                  Text(
-                    'Question ${question.uscisNumber}',
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelLarge
-                        ?.copyWith(
-                      fontWeight:
-                      FontWeight.bold,
-                    ),
-                  ),
-
-                  const SizedBox(height: 8),
-
-                  Text(
-                    question.question,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleLarge
-                        ?.copyWith(
-                      fontWeight:
-                      FontWeight.bold,
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  const Row(
-                    children: [
-                      Icon(
-                        Icons.cancel,
-                        color: Colors.red,
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                        'Your Answer',
-                        style: TextStyle(
-                          fontWeight:
-                          FontWeight.bold,
-                          color: Colors.red,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 6),
-
-                  Text(
-                    userAnswer,
-                    style: const TextStyle(
-                      fontSize: 17,
-                    ),
-                  ),
-
-                  const SizedBox(height: 18),
-
-                  const Row(
-                    children: [
-                      Icon(
-                        Icons.check_circle,
-                        color: Colors.green,
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                        'Correct Answer',
-                        style: TextStyle(
-                          fontWeight:
-                          FontWeight.bold,
-                          color: Colors.green,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 6),
-
-                  ...question.answers.map(
-                        (answer) => Padding(
-                      padding:
-                      const EdgeInsets.only(
-                        bottom: 4,
-                      ),
-                      child: Text(
-                        answer,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight:
-                          FontWeight.w600,
-                        ),
-                      ),
-                    ),
+            return Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius:
+                BorderRadius.circular(22),
+                border: Border.all(
+                  color:
+                  const Color(0xFFE5EAF0),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black
+                        .withOpacity(0.045),
+                    blurRadius: 14,
+                    offset:
+                    const Offset(0, 5),
                   ),
                 ],
               ),
-            ),
-          );
-        },
+              child: Padding(
+                padding:
+                const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment:
+                  CrossAxisAlignment.start,
+                  children: [
+                    // ==========================
+                    // QUESTION HEADER
+                    // ==========================
+
+                    Row(
+                      children: [
+                        Container(
+                          padding:
+                          const EdgeInsets
+                              .symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration:
+                          BoxDecoration(
+                            color:
+                            const Color(
+                              0xFFEAF3FF,
+                            ),
+                            borderRadius:
+                            BorderRadius
+                                .circular(
+                              20,
+                            ),
+                          ),
+                          child: Text(
+                            '${index + 1} of ${incorrectQuestions.length}',
+                            style:
+                            const TextStyle(
+                              color: Color(
+                                0xFF1565C0,
+                              ),
+                              fontSize: 12,
+                              fontWeight:
+                              FontWeight
+                                  .w700,
+                            ),
+                          ),
+                        ),
+
+                        const Spacer(),
+
+                        Text(
+                          'USCIS #${question.uscisNumber}',
+                          style:
+                          const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight:
+                            FontWeight
+                                .w700,
+                            color: Color(
+                              0xFF7B8794,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(
+                      height: 14,
+                    ),
+
+                    // ==========================
+                    // QUESTION
+                    // ==========================
+
+                    Text(
+                      question.question,
+                      style:
+                      const TextStyle(
+                        fontSize: 20,
+                        height: 1.35,
+                        fontWeight:
+                        FontWeight.w800,
+                        color: Color(
+                          0xFF172B4D,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 20,
+                    ),
+
+                    // ==========================
+                    // USER ANSWER
+                    // ==========================
+
+                    _AnswerReviewBox(
+                      icon:
+                      Icons.cancel_rounded,
+                      title: 'Your Answer',
+                      text: userAnswer,
+                      color:
+                      const Color(
+                        0xFFE5394F,
+                      ),
+                      backgroundColor:
+                      const Color(
+                        0xFFFFECEF,
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 12,
+                    ),
+
+                    // ==========================
+                    // CORRECT ANSWERS
+                    // ==========================
+
+                    Container(
+                      width: double.infinity,
+                      padding:
+                      const EdgeInsets
+                          .all(
+                        14,
+                      ),
+                      decoration:
+                      BoxDecoration(
+                        color:
+                        const Color(
+                          0xFFE9F8EF,
+                        ),
+                        borderRadius:
+                        BorderRadius
+                            .circular(
+                          16,
+                        ),
+                        border:
+                        Border.all(
+                          color:
+                          const Color(
+                            0xFF15945A,
+                          ).withOpacity(
+                            0.18,
+                          ),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment:
+                        CrossAxisAlignment
+                            .start,
+                        children: [
+                          const Row(
+                            children: [
+                              Icon(
+                                Icons
+                                    .check_circle_rounded,
+                                color:
+                                Color(
+                                  0xFF15945A,
+                                ),
+                                size: 22,
+                              ),
+                              SizedBox(
+                                width: 8,
+                              ),
+                              Text(
+                                'Correct Answer',
+                                style:
+                                TextStyle(
+                                  color:
+                                  Color(
+                                    0xFF117443,
+                                  ),
+                                  fontSize:
+                                  14,
+                                  fontWeight:
+                                  FontWeight
+                                      .w800,
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(
+                            height: 10,
+                          ),
+
+                          ...question.answers
+                              .map(
+                                (answer) =>
+                                Padding(
+                                  padding:
+                                  const EdgeInsets
+                                      .only(
+                                    bottom: 6,
+                                  ),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment
+                                        .start,
+                                    children: [
+                                      const Padding(
+                                        padding:
+                                        EdgeInsets.only(
+                                          top: 6,
+                                        ),
+                                        child:
+                                        Icon(
+                                          Icons
+                                              .circle,
+                                          size:
+                                          7,
+                                          color:
+                                          Color(
+                                            0xFF15945A,
+                                          ),
+                                        ),
+                                      ),
+
+                                      const SizedBox(
+                                        width: 9,
+                                      ),
+
+                                      Expanded(
+                                        child:
+                                        Text(
+                                          answer,
+                                          style:
+                                          const TextStyle(
+                                            fontSize:
+                                            15.5,
+                                            height:
+                                            1.35,
+                                            fontWeight:
+                                            FontWeight
+                                                .w600,
+                                            color:
+                                            Color(
+                                              0xFF263445,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
       ),
+
+      // ==========================================
+      // BOTTOM BUTTON
+      // ==========================================
+
       bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: FilledButton.icon(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: const Icon(
-              Icons.arrow_back,
+        top: false,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(
+            16,
+            10,
+            16,
+            12,
+          ),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(
+              top: BorderSide(
+                color: Color(0xFFE8EDF2),
+              ),
             ),
-            label: const Text(
-              'Back to Results',
+          ),
+          child: SizedBox(
+            width: double.infinity,
+            height: 56,
+            child: FilledButton.icon(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              icon: const Icon(
+                Icons.arrow_back_rounded,
+              ),
+              label: const Text(
+                'Back to Results',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight:
+                  FontWeight.w700,
+                ),
+              ),
+              style: FilledButton.styleFrom(
+                backgroundColor:
+                const Color(
+                  0xFF1565C0,
+                ),
+                foregroundColor:
+                Colors.white,
+                shape:
+                RoundedRectangleBorder(
+                  borderRadius:
+                  BorderRadius.circular(
+                    18,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _AnswerReviewBox extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String text;
+  final Color color;
+  final Color backgroundColor;
+
+  const _AnswerReviewBox({
+    required this.icon,
+    required this.title,
+    required this.text,
+    required this.color,
+    required this.backgroundColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius:
+        BorderRadius.circular(16),
+        border: Border.all(
+          color: color.withOpacity(0.18),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment:
+        CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                icon,
+                color: color,
+                size: 22,
+              ),
+
+              const SizedBox(width: 8),
+
+              Text(
+                title,
+                style: TextStyle(
+                  color: color,
+                  fontSize: 14,
+                  fontWeight:
+                  FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 9),
+
+          Text(
+            text,
+            style: const TextStyle(
+              fontSize: 15.5,
+              height: 1.35,
+              fontWeight:
+              FontWeight.w600,
+              color: Color(
+                0xFF263445,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

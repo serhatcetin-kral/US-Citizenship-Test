@@ -7,6 +7,7 @@ import '../../services/question_service.dart';
 import '../../services/statistics_service.dart';
 import '../../widgets/banner_ad_widget.dart';
 import 'practice_result_screen.dart';
+
 class PracticeQuizScreen extends StatefulWidget {
   final int totalQuestions;
 
@@ -20,20 +21,20 @@ class PracticeQuizScreen extends StatefulWidget {
       _PracticeQuizScreenState();
 }
 
-class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
+class _PracticeQuizScreenState
+    extends State<PracticeQuizScreen> {
   bool loading = true;
 
   List<Question> questions = [];
   Map<int, PracticeOption> optionMap = {};
 
-  // Stores shuffled options for each question.
-  // This prevents options from reshuffling every time setState runs.
   final Map<int, List<String>> shuffledOptionMap = {};
 
   int currentIndex = 0;
   String? selectedOption;
   bool answered = false;
   int score = 0;
+
   final Map<int, String> userAnswers = {};
 
   @override
@@ -45,6 +46,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
   Future<void> loadPracticeData() async {
     try {
       debugPrint('Loading questions...');
+
       final allQuestions =
       await QuestionService.loadQuestions();
 
@@ -53,6 +55,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
       );
 
       debugPrint('Loading options...');
+
       final loadedOptions =
       await PracticeOptionService.loadOptions();
 
@@ -60,7 +63,6 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
         'Options loaded: ${loadedOptions.length}',
       );
 
-      // Only use questions that have practice options.
       final availableQuestions = allQuestions
           .where(
             (question) =>
@@ -68,10 +70,10 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
       )
           .toList();
 
-      // Randomize question order.
       availableQuestions.shuffle();
 
-      final requestedQuestions = widget.totalQuestions;
+      final requestedQuestions =
+          widget.totalQuestions;
 
       final actualQuestionCount =
       requestedQuestions > availableQuestions.length
@@ -82,7 +84,6 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
           .take(actualQuestionCount)
           .toList();
 
-      // Shuffle answer options once for every selected question.
       for (final question in selectedQuestions) {
         final options = List<String>.from(
           loadedOptions[question.id]?.options ?? [],
@@ -104,13 +105,19 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
       debugPrint(
         'Practice questions: ${questions.length}',
       );
+
       debugPrint(
         'Requested: ${widget.totalQuestions} | '
             'Available: ${availableQuestions.length}',
       );
     } catch (error, stackTrace) {
-      debugPrint('Practice loading error: $error');
-      debugPrintStack(stackTrace: stackTrace);
+      debugPrint(
+        'Practice loading error: $error',
+      );
+
+      debugPrintStack(
+        stackTrace: stackTrace,
+      );
 
       if (!mounted) return;
 
@@ -121,9 +128,12 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
   }
 
   void submitAnswer() {
-    if (selectedOption == null || answered) return;
+    if (selectedOption == null || answered) {
+      return;
+    }
 
-    final question = questions[currentIndex];
+    final question =
+    questions[currentIndex];
 
     final isCorrect =
     question.answers.contains(selectedOption);
@@ -131,7 +141,8 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
     setState(() {
       answered = true;
 
-      userAnswers[question.id] = selectedOption!;
+      userAnswers[question.id] =
+      selectedOption!;
 
       if (isCorrect) {
         score++;
@@ -142,7 +153,8 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
   void nextQuestion() {
     if (!answered) return;
 
-    if (currentIndex == questions.length - 1) {
+    if (currentIndex ==
+        questions.length - 1) {
       showResult();
       return;
     }
@@ -165,12 +177,14 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (_) => PracticeResultScreen(
-          score: score,
-          totalQuestions: questions.length,
-          questions: questions,
-          userAnswers: userAnswers,
-        ),
+        builder: (_) =>
+            PracticeResultScreen(
+              score: score,
+              totalQuestions:
+              questions.length,
+              questions: questions,
+              userAnswers: userAnswers,
+            ),
       ),
     );
   }
@@ -179,8 +193,11 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
   Widget build(BuildContext context) {
     if (loading) {
       return const Scaffold(
+        backgroundColor:
+        Color(0xFFF7F9FC),
         body: Center(
-          child: CircularProgressIndicator(),
+          child:
+          CircularProgressIndicator(),
         ),
       );
     }
@@ -195,126 +212,528 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
       );
     }
 
-    final question = questions[currentIndex];
+    final question =
+    questions[currentIndex];
 
     final options =
-        shuffledOptionMap[question.id] ?? [];
+        shuffledOptionMap[question.id] ??
+            [];
 
     final progress =
-        (currentIndex + 1) / questions.length;
+        (currentIndex + 1) /
+            questions.length;
+
+    final percentage =
+    (progress * 100).round();
+
+    final selectedIsCorrect =
+        selectedOption != null &&
+            question.answers
+                .contains(selectedOption);
 
     return Scaffold(
+      backgroundColor:
+      const Color(0xFFF7F9FC),
+
       appBar: AppBar(
-        title: const Text('Practice Test'),
+        title: const Text(
+          'Practice Test',
+          style: TextStyle(
+            fontWeight:
+            FontWeight.w800,
+          ),
+        ),
         centerTitle: true,
       ),
+
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment:
-            CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Question ${currentIndex + 1} / '
-                    '${questions.length}',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+        child: Column(
+          children: [
+            Expanded(
+              child:
+              SingleChildScrollView(
+                padding:
+                const EdgeInsets
+                    .fromLTRB(
+                  16,
+                  12,
+                  16,
+                  18,
                 ),
-              ),
+                child: Column(
+                  crossAxisAlignment:
+                  CrossAxisAlignment
+                      .start,
+                  children: [
+                    // ==========================
+                    // PROGRESS HEADER
+                    // ==========================
 
-              const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Container(
+                          padding:
+                          const EdgeInsets
+                              .symmetric(
+                            horizontal: 13,
+                            vertical: 7,
+                          ),
+                          decoration:
+                          BoxDecoration(
+                            color:
+                            const Color(
+                              0xFFEAF3FF,
+                            ),
+                            borderRadius:
+                            BorderRadius
+                                .circular(
+                              30,
+                            ),
+                          ),
+                          child: Text(
+                            'Question ${currentIndex + 1} of ${questions.length}',
+                            style:
+                            const TextStyle(
+                              color: Color(
+                                0xFF1565C0,
+                              ),
+                              fontSize: 13,
+                              fontWeight:
+                              FontWeight
+                                  .w700,
+                            ),
+                          ),
+                        ),
 
-              ClipRRect(
-                borderRadius:
-                BorderRadius.circular(20),
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 10,
-                ),
-              ),
+                        const Spacer(),
 
-              const SizedBox(height: 24),
+                        Text(
+                          '$percentage%',
+                          style:
+                          const TextStyle(
+                            color: Color(
+                              0xFF1565C0,
+                            ),
+                            fontSize: 14,
+                            fontWeight:
+                            FontWeight
+                                .w800,
+                          ),
+                        ),
+                      ],
+                    ),
 
-              Card(
-                elevation: 2,
-                shape: RoundedRectangleBorder(
-                  borderRadius:
-                  BorderRadius.circular(18),
-                ),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Padding(
-                    padding:
-                    const EdgeInsets.all(20),
-                    child: Text(
-                      question.question,
-                      style: const TextStyle(
-                        fontSize: 22,
+                    const SizedBox(
+                      height: 10,
+                    ),
+
+                    ClipRRect(
+                      borderRadius:
+                      BorderRadius
+                          .circular(
+                        20,
+                      ),
+                      child:
+                      LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 9,
+                        backgroundColor:
+                        const Color(
+                          0xFFE2E8F0,
+                        ),
+                        valueColor:
+                        const AlwaysStoppedAnimation<
+                            Color>(
+                          Color(
+                            0xFF1565C0,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 22,
+                    ),
+
+                    // ==========================
+                    // QUESTION CARD
+                    // ==========================
+
+                    Container(
+                      width:
+                      double.infinity,
+                      padding:
+                      const EdgeInsets
+                          .all(
+                        22,
+                      ),
+                      decoration:
+                      BoxDecoration(
+                        color: Colors.white,
+                        borderRadius:
+                        BorderRadius
+                            .circular(
+                          24,
+                        ),
+                        border:
+                        Border.all(
+                          color:
+                          const Color(
+                            0xFFE5EAF0,
+                          ),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color:
+                            Colors.black
+                                .withOpacity(
+                              0.045,
+                            ),
+                            blurRadius: 14,
+                            offset:
+                            const Offset(
+                              0,
+                              5,
+                            ),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment:
+                        CrossAxisAlignment
+                            .start,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                width: 38,
+                                height: 38,
+                                decoration:
+                                const BoxDecoration(
+                                  color: Color(
+                                    0xFFEAF3FF,
+                                  ),
+                                  shape:
+                                  BoxShape
+                                      .circle,
+                                ),
+                                child:
+                                const Icon(
+                                  Icons
+                                      .help_outline_rounded,
+                                  color: Color(
+                                    0xFF1565C0,
+                                  ),
+                                  size: 22,
+                                ),
+                              ),
+
+                              const SizedBox(
+                                width: 10,
+                              ),
+
+                              const Text(
+                                'Civics Question',
+                                style:
+                                TextStyle(
+                                  fontSize:
+                                  13,
+                                  color: Color(
+                                    0xFF1565C0,
+                                  ),
+                                  fontWeight:
+                                  FontWeight
+                                      .w700,
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(
+                            height: 17,
+                          ),
+
+                          Text(
+                            question.question,
+                            style:
+                            const TextStyle(
+                              fontSize: 22,
+                              height: 1.35,
+                              fontWeight:
+                              FontWeight
+                                  .w800,
+                              color: Color(
+                                0xFF172B4D,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 18,
+                    ),
+
+                    // ==========================
+                    // ANSWERS
+                    // ==========================
+
+                    const Text(
+                      'Choose your answer',
+                      style: TextStyle(
+                        fontSize: 14,
                         fontWeight:
                         FontWeight.w700,
+                        color: Color(
+                          0xFF657080,
+                        ),
                       ),
                     ),
+
+                    const SizedBox(
+                      height: 10,
+                    ),
+
+                    ...List.generate(
+                      options.length,
+                          (index) {
+                        final option =
+                        options[index];
+
+                        return answerCard(
+                          option: option,
+                          letter:
+                          String.fromCharCode(
+                            65 + index,
+                          ),
+                          correctAnswers:
+                          question.answers,
+                        );
+                      },
+                    ),
+
+                    // ==========================
+                    // ANSWER FEEDBACK
+                    // ==========================
+
+                    if (answered) ...[
+                      const SizedBox(
+                        height: 2,
+                      ),
+
+                      Container(
+                        width:
+                        double.infinity,
+                        padding:
+                        const EdgeInsets
+                            .all(
+                          14,
+                        ),
+                        decoration:
+                        BoxDecoration(
+                          color:
+                          selectedIsCorrect
+                              ? const Color(
+                            0xFFE9F8EF,
+                          )
+                              : const Color(
+                            0xFFFFECEF,
+                          ),
+                          borderRadius:
+                          BorderRadius
+                              .circular(
+                            16,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              selectedIsCorrect
+                                  ? Icons
+                                  .check_circle_rounded
+                                  : Icons
+                                  .cancel_rounded,
+                              color:
+                              selectedIsCorrect
+                                  ? const Color(
+                                0xFF15945A,
+                              )
+                                  : const Color(
+                                0xFFE5394F,
+                              ),
+                            ),
+
+                            const SizedBox(
+                              width: 10,
+                            ),
+
+                            Expanded(
+                              child: Text(
+                                selectedIsCorrect
+                                    ? 'Correct! Great job.'
+                                    : 'Not quite. The correct answer is highlighted above.',
+                                style:
+                                TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight:
+                                  FontWeight
+                                      .w700,
+                                  color:
+                                  selectedIsCorrect
+                                      ? const Color(
+                                    0xFF117443,
+                                  )
+                                      : const Color(
+                                    0xFFB3263A,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+
+            // ==========================
+            // BOTTOM ACTION AREA
+            // ==========================
+
+            Container(
+              padding:
+              const EdgeInsets
+                  .fromLTRB(
+                16,
+                7,
+                16,
+                10,
+              ),
+              decoration:
+              const BoxDecoration(
+                color: Colors.white,
+                border: Border(
+                  top: BorderSide(
+                    color:
+                    Color(0xFFE9EDF2),
                   ),
                 ),
               ),
+              child: Column(
+                mainAxisSize:
+                MainAxisSize.min,
+                children: [
+                  const BannerAdWidget(),
 
-              const SizedBox(height: 20),
+                  const SizedBox(
+                    height: 8,
+                  ),
 
-              Expanded(
-                child: ListView.builder(
-                  itemCount: options.length,
-                  itemBuilder: (context, index) {
-                    final option = options[index];
-
-                    return answerCard(
-                      option: option,
-                      letter: String.fromCharCode(
-                        65 + index,
+                  SizedBox(
+                    width:
+                    double.infinity,
+                    height: 56,
+                    child:
+                    FilledButton(
+                      onPressed:
+                      selectedOption ==
+                          null
+                          ? null
+                          : answered
+                          ? nextQuestion
+                          : submitAnswer,
+                      style:
+                      FilledButton
+                          .styleFrom(
+                        backgroundColor:
+                        const Color(
+                          0xFF1565C0,
+                        ),
+                        foregroundColor:
+                        Colors.white,
+                        disabledBackgroundColor:
+                        const Color(
+                          0xFFE1E7EF,
+                        ),
+                        disabledForegroundColor:
+                        const Color(
+                          0xFF8B95A3,
+                        ),
+                        shape:
+                        RoundedRectangleBorder(
+                          borderRadius:
+                          BorderRadius
+                              .circular(
+                            18,
+                          ),
+                        ),
                       ),
-                      correctAnswers: question.answers,
-                    );
-                  },
-                ),
-              ),
+                      child: Row(
+                        mainAxisAlignment:
+                        MainAxisAlignment
+                            .center,
+                        children: [
+                          Text(
+                            answered
+                                ? currentIndex ==
+                                questions
+                                    .length -
+                                    1
+                                ? 'See Results'
+                                : 'Next Question'
+                                : 'Submit Answer',
+                            style:
+                            const TextStyle(
+                              fontSize: 17,
+                              fontWeight:
+                              FontWeight
+                                  .w700,
+                            ),
+                          ),
 
-              const SizedBox(height: 8),
+                          const SizedBox(
+                            width: 7,
+                          ),
 
-              const Center(
-                child: BannerAdWidget(),
-              ),
-
-              const SizedBox(height: 8),
-
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: FilledButton(
-                  onPressed: selectedOption == null
-                      ? null
-                      : answered
-                      ? nextQuestion
-                      : submitAnswer,
-                  child: Text(
-                    answered ? 'Next' : 'Submit',
-                    style: const TextStyle(
-                      fontSize: 18,
+                          Icon(
+                            answered
+                                ? currentIndex ==
+                                questions
+                                    .length -
+                                    1
+                                ? Icons
+                                .emoji_events_rounded
+                                : Icons
+                                .arrow_forward_rounded
+                                : Icons
+                                .check_rounded,
+                            size: 21,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 
+  // ==========================================
+  // ANSWER CARD
+  // ==========================================
+
   Widget answerCard({
     required String option,
     required String letter,
-    required List<String> correctAnswers,
+    required List<String>
+    correctAnswers,
   }) {
     final isSelected =
         selectedOption == option;
@@ -322,84 +741,194 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
     final isCorrect =
     correctAnswers.contains(option);
 
-    Color backgroundColor = Colors.white;
-    Color borderColor = Colors.grey.shade300;
-    IconData icon = Icons.circle_outlined;
-    Color iconColor = Colors.grey;
+    Color backgroundColor =
+        Colors.white;
+
+    Color borderColor =
+    const Color(0xFFDDE3EA);
+
+    Color letterBackground =
+    const Color(0xFFF1F4F8);
+
+    Color letterColor =
+    const Color(0xFF586575);
+
+    IconData icon =
+        Icons.circle_outlined;
+
+    Color iconColor =
+    const Color(0xFF9AA3AE);
 
     if (!answered && isSelected) {
-      backgroundColor = Colors.blue.shade50;
-      borderColor = Colors.blue;
-      icon = Icons.radio_button_checked;
-      iconColor = Colors.blue;
+      backgroundColor =
+      const Color(0xFFEAF3FF);
+
+      borderColor =
+      const Color(0xFF1565C0);
+
+      letterBackground =
+      const Color(0xFF1565C0);
+
+      letterColor =
+          Colors.white;
+
+      icon =
+          Icons.radio_button_checked;
+
+      iconColor =
+      const Color(0xFF1565C0);
     }
 
     if (answered && isCorrect) {
-      backgroundColor = Colors.green.shade50;
-      borderColor = Colors.green;
-      icon = Icons.check_circle;
-      iconColor = Colors.green;
-    } else if (
-    answered &&
+      backgroundColor =
+      const Color(0xFFE9F8EF);
+
+      borderColor =
+      const Color(0xFF15945A);
+
+      letterBackground =
+      const Color(0xFF15945A);
+
+      letterColor =
+          Colors.white;
+
+      icon =
+          Icons.check_circle_rounded;
+
+      iconColor =
+      const Color(0xFF15945A);
+    } else if (answered &&
         isSelected &&
         !isCorrect) {
-      backgroundColor = Colors.red.shade50;
-      borderColor = Colors.red;
-      icon = Icons.cancel;
-      iconColor = Colors.red;
+      backgroundColor =
+      const Color(0xFFFFECEF);
+
+      borderColor =
+      const Color(0xFFE5394F);
+
+      letterBackground =
+      const Color(0xFFE5394F);
+
+      letterColor =
+          Colors.white;
+
+      icon =
+          Icons.cancel_rounded;
+
+      iconColor =
+      const Color(0xFFE5394F);
     }
 
     return Padding(
       padding:
-      const EdgeInsets.only(bottom: 14),
-      child: InkWell(
-        borderRadius:
-        BorderRadius.circular(16),
-        onTap: answered
-            ? null
-            : () {
-          setState(() {
-            selectedOption = option;
-          });
-        },
-        child: AnimatedContainer(
-          duration:
-          const Duration(milliseconds: 250),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: backgroundColor,
-            borderRadius:
-            BorderRadius.circular(16),
-            border: Border.all(
-              color: borderColor,
-              width: isSelected ||
-                  (answered && isCorrect)
-                  ? 2
-                  : 1,
-            ),
+      const EdgeInsets.only(
+        bottom: 11,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius:
+          BorderRadius.circular(
+            18,
           ),
-          child: Row(
-            children: [
-              CircleAvatar(
-                radius: 18,
-                child: Text(letter),
+          onTap: answered
+              ? null
+              : () {
+            setState(() {
+              selectedOption =
+                  option;
+            });
+          },
+          child:
+          AnimatedContainer(
+            duration:
+            const Duration(
+              milliseconds: 220,
+            ),
+            padding:
+            const EdgeInsets.all(
+              15,
+            ),
+            decoration:
+            BoxDecoration(
+              color: backgroundColor,
+              borderRadius:
+              BorderRadius.circular(
+                18,
               ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  option,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight:
-                    FontWeight.w600,
+              border: Border.all(
+                color: borderColor,
+                width: isSelected ||
+                    (answered &&
+                        isCorrect)
+                    ? 2
+                    : 1,
+              ),
+            ),
+            child: Row(
+              children: [
+                AnimatedContainer(
+                  duration:
+                  const Duration(
+                    milliseconds: 220,
+                  ),
+                  width: 38,
+                  height: 38,
+                  alignment:
+                  Alignment.center,
+                  decoration:
+                  BoxDecoration(
+                    color:
+                    letterBackground,
+                    shape:
+                    BoxShape.circle,
+                  ),
+                  child: Text(
+                    letter,
+                    style:
+                    TextStyle(
+                      fontSize: 15,
+                      fontWeight:
+                      FontWeight
+                          .w800,
+                      color:
+                      letterColor,
+                    ),
                   ),
                 ),
-              ),
-              Icon(
-                icon,
-                color: iconColor,
-              ),
-            ],
+
+                const SizedBox(
+                  width: 13,
+                ),
+
+                Expanded(
+                  child: Text(
+                    option,
+                    style:
+                    const TextStyle(
+                      fontSize: 16,
+                      height: 1.3,
+                      fontWeight:
+                      FontWeight
+                          .w600,
+                      color: Color(
+                        0xFF263445,
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(
+                  width: 8,
+                ),
+
+                Icon(
+                  icon,
+                  color: iconColor,
+                  size: 23,
+                ),
+              ],
+            ),
           ),
         ),
       ),

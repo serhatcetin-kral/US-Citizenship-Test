@@ -24,7 +24,8 @@ class PracticeResultScreen extends StatefulWidget {
       _PracticeResultScreenState();
 }
 
-class _PracticeResultScreenState extends State<PracticeResultScreen> {
+class _PracticeResultScreenState
+    extends State<PracticeResultScreen> {
   bool _testRecorded = false;
 
   @override
@@ -48,6 +49,7 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
       return !question.answers.contains(userAnswer);
     }).toList();
   }
+
   Future<void> _recordCompletedPracticeTest() async {
     if (_testRecorded) {
       return;
@@ -55,7 +57,8 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
 
     _testRecorded = true;
 
-    await AppPromptService.recordCompletedPracticeTest(context);
+    await AppPromptService
+        .recordCompletedPracticeTest(context);
   }
 
   double get _percentage {
@@ -63,7 +66,8 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
       return 0;
     }
 
-    return widget.score / widget.totalQuestions;
+    return widget.score /
+        widget.totalQuestions;
   }
 
   int get _percentageScore {
@@ -71,7 +75,8 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
   }
 
   int get _incorrectAnswers {
-    return widget.totalQuestions - widget.score;
+    return widget.totalQuestions -
+        widget.score;
   }
 
   String get _resultTitle {
@@ -107,171 +112,365 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
   }
 
   IconData get _resultIcon {
+    if (_percentage >= 0.90) {
+      return Icons.emoji_events_rounded;
+    }
+
     if (_percentage >= 0.75) {
-      return Icons.emoji_events_outlined;
+      return Icons.workspace_premium_rounded;
     }
 
     if (_percentage >= 0.60) {
-      return Icons.thumb_up_alt_outlined;
+      return Icons.thumb_up_alt_rounded;
     }
 
-    return Icons.school_outlined;
+    return Icons.school_rounded;
+  }
+
+  Color get _resultColor {
+    if (_percentage >= 0.90) {
+      return const Color(0xFF15945A);
+    }
+
+    if (_percentage >= 0.75) {
+      return const Color(0xFF1565C0);
+    }
+
+    if (_percentage >= 0.60) {
+      return const Color(0xFFE97818);
+    }
+
+    return const Color(0xFFE5394F);
+  }
+
+  Color get _resultBackground {
+    if (_percentage >= 0.90) {
+      return const Color(0xFFE9F8EF);
+    }
+
+    if (_percentage >= 0.75) {
+      return const Color(0xFFEAF3FF);
+    }
+
+    if (_percentage >= 0.60) {
+      return const Color(0xFFFFF1E6);
+    }
+
+    return const Color(0xFFFFECEF);
   }
 
   void _finish() {
-    Navigator.of(context).popUntil((route) => route.isFirst);
+    Navigator.of(context)
+        .popUntil((route) => route.isFirst);
   }
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colorScheme =
-        Theme.of(context).colorScheme;
-
     return Scaffold(
+      backgroundColor:
+      const Color(0xFFF7F9FC),
+
       appBar: AppBar(
-        title: const Text('Practice Results'),
+        title: const Text(
+          'Practice Results',
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         centerTitle: true,
         automaticallyImplyLeading: false,
       ),
+
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding:
+          const EdgeInsets.fromLTRB(
+            16,
+            12,
+            16,
+            24,
+          ),
           child: Column(
             children: [
-              const SizedBox(height: 12),
+              // =====================================
+              // RESULT HERO
+              // =====================================
 
-              CircleAvatar(
-                radius: 46,
-                backgroundColor:
-                colorScheme.primaryContainer,
-                child: Icon(
-                  _resultIcon,
-                  size: 50,
-                  color: colorScheme.onPrimaryContainer,
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              Text(
-                _resultTitle,
-                textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineMedium
-                    ?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 10),
-
-              Text(
-                _resultMessage,
-                textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyLarge
-                    ?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-
-              const SizedBox(height: 28),
-
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(22),
-                  child: Column(
-                    children: [
-                      Text(
-                        '$_percentageScore%',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displaySmall
-                            ?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-
-                      const SizedBox(height: 8),
-
-                      Text(
-                        '${widget.score} out of '
-                            '${widget.totalQuestions} correct',
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleMedium,
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      ClipRRect(
-                        borderRadius:
-                        BorderRadius.circular(20),
-                        child: LinearProgressIndicator(
-                          value: _percentage,
-                          minHeight: 12,
-                        ),
-                      ),
-                    ],
+              Container(
+                width: double.infinity,
+                padding:
+                const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  color: _resultBackground,
+                  borderRadius:
+                  BorderRadius.circular(26),
+                  border: Border.all(
+                    color:
+                    _resultColor.withOpacity(
+                      0.12,
+                    ),
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color:
+                      _resultColor.withOpacity(
+                        0.08,
+                      ),
+                      blurRadius: 16,
+                      offset:
+                      const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    Container(
+                      width: 88,
+                      height: 88,
+                      decoration: BoxDecoration(
+                        color: _resultColor
+                            .withOpacity(0.12),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        _resultIcon,
+                        size: 48,
+                        color: _resultColor,
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    Text(
+                      _resultTitle,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 27,
+                        fontWeight:
+                        FontWeight.w800,
+                        color: Color(
+                          0xFF172B4D,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 9),
+
+                    Text(
+                      _resultMessage,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        height: 1.45,
+                        color: Color(
+                          0xFF657080,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              // =====================================
+              // SCORE CARD
+              // =====================================
+
+              Container(
+                width: double.infinity,
+                padding:
+                const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius:
+                  BorderRadius.circular(24),
+                  border: Border.all(
+                    color:
+                    const Color(0xFFE5EAF0),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black
+                          .withOpacity(0.045),
+                      blurRadius: 14,
+                      offset:
+                      const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    const Text(
+                      'Your Score',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight:
+                        FontWeight.w700,
+                        color: Color(
+                          0xFF657080,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 7),
+
+                    Text(
+                      '$_percentageScore%',
+                      style: TextStyle(
+                        fontSize: 44,
+                        fontWeight:
+                        FontWeight.w900,
+                        color: _resultColor,
+                        height: 1,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    Text(
+                      '${widget.score} out of ${widget.totalQuestions} correct',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight:
+                        FontWeight.w600,
+                        color: Color(
+                          0xFF435064,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 18),
+
+                    ClipRRect(
+                      borderRadius:
+                      BorderRadius.circular(20),
+                      child:
+                      LinearProgressIndicator(
+                        value: _percentage,
+                        minHeight: 11,
+                        backgroundColor:
+                        const Color(
+                          0xFFE6EBF1,
+                        ),
+                        valueColor:
+                        AlwaysStoppedAnimation<
+                            Color>(
+                          _resultColor,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
 
               const SizedBox(height: 16),
 
+              // =====================================
+              // SUMMARY CARDS
+              // =====================================
+
               Row(
                 children: [
                   Expanded(
-                    child: _ResultSummaryCard(
-                      icon: Icons.check_circle_outline,
+                    child:
+                    _ResultSummaryCard(
+                      icon: Icons
+                          .check_circle_rounded,
                       title: 'Correct',
-                      value: '${widget.score}',
+                      value:
+                      '${widget.score}',
+                      color:
+                      const Color(
+                        0xFF15945A,
+                      ),
+                      backgroundColor:
+                      const Color(
+                        0xFFE9F8EF,
+                      ),
                     ),
                   ),
+
                   const SizedBox(width: 12),
+
                   Expanded(
-                    child: _ResultSummaryCard(
-                      icon: Icons.cancel_outlined,
+                    child:
+                    _ResultSummaryCard(
+                      icon:
+                      Icons.cancel_rounded,
                       title: 'Incorrect',
-                      value: '$_incorrectAnswers',
+                      value:
+                      '$_incorrectAnswers',
+                      color:
+                      const Color(
+                        0xFFE5394F,
+                      ),
+                      backgroundColor:
+                      const Color(
+                        0xFFFFECEF,
+                      ),
                     ),
                   ),
                 ],
               ),
 
+              const SizedBox(height: 26),
 
+              // =====================================
+              // REVIEW INCORRECT
+              // =====================================
 
-              const SizedBox(height: 28),
-
-// REVIEW INCORRECT ANSWERS
-              if (_incorrectQuestions.isNotEmpty) ...[
+              if (_incorrectQuestions
+                  .isNotEmpty) ...[
                 SizedBox(
                   width: double.infinity,
-                  child: FilledButton.tonalIcon(
+                  height: 56,
+                  child:
+                  FilledButton.tonalIcon(
                     onPressed: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => ReviewIncorrectScreen(
-                            questions: widget.questions,
-                            userAnswers: widget.userAnswers,
-                          ),
+                          builder: (_) =>
+                              ReviewIncorrectScreen(
+                                questions:
+                                widget.questions,
+                                userAnswers:
+                                widget.userAnswers,
+                              ),
                         ),
                       );
                     },
                     icon: const Icon(
-                      Icons.fact_check_outlined,
+                      Icons
+                          .fact_check_rounded,
                     ),
                     label: Text(
-                      'Review Incorrect Answers '
-                          '(${_incorrectQuestions.length})',
+                      'Review Incorrect Answers (${_incorrectQuestions.length})',
+                      style:
+                      const TextStyle(
+                        fontSize: 15,
+                        fontWeight:
+                        FontWeight.w700,
+                      ),
                     ),
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 15,
+                    style:
+                    FilledButton.styleFrom(
+                      backgroundColor:
+                      const Color(
+                        0xFFEAF3FF,
+                      ),
+                      foregroundColor:
+                      const Color(
+                        0xFF1565C0,
+                      ),
+                      shape:
+                      RoundedRectangleBorder(
+                        borderRadius:
+                        BorderRadius
+                            .circular(
+                          18,
+                        ),
                       ),
                     ),
                   ),
@@ -280,16 +479,41 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
                 const SizedBox(height: 12),
               ],
 
-// RETURN TO HOME
+              // =====================================
+              // HOME
+              // =====================================
+
               SizedBox(
                 width: double.infinity,
+                height: 56,
                 child: FilledButton.icon(
                   onPressed: _finish,
-                  icon: const Icon(Icons.home_outlined),
-                  label: const Text('Return to Home'),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 15,
+                  icon: const Icon(
+                    Icons.home_rounded,
+                  ),
+                  label: const Text(
+                    'Return to Home',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight:
+                      FontWeight.w700,
+                    ),
+                  ),
+                  style:
+                  FilledButton.styleFrom(
+                    backgroundColor:
+                    const Color(
+                      0xFF1565C0,
+                    ),
+                    foregroundColor:
+                    Colors.white,
+                    shape:
+                    RoundedRectangleBorder(
+                      borderRadius:
+                      BorderRadius
+                          .circular(
+                        18,
+                      ),
                     ),
                   ),
                 ),
@@ -297,22 +521,46 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
 
               const SizedBox(height: 12),
 
-// TRY ANOTHER TEST
-
-
-
+              // =====================================
+              // ANOTHER TEST
+              // =====================================
 
               SizedBox(
                 width: double.infinity,
+                height: 54,
                 child: OutlinedButton.icon(
                   onPressed: () {
-                    Navigator.of(context).pop();
+                    Navigator.of(context)
+                        .pop();
                   },
-                  icon: const Icon(Icons.refresh),
-                  label: const Text('Try Another Test'),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 15,
+                  icon: const Icon(
+                    Icons.refresh_rounded,
+                  ),
+                  label: const Text(
+                    'Try Another Test',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight:
+                      FontWeight.w700,
+                    ),
+                  ),
+                  style:
+                  OutlinedButton.styleFrom(
+                    foregroundColor:
+                    const Color(
+                      0xFF435064,
+                    ),
+                    side: const BorderSide(
+                      color:
+                      Color(0xFFD8DEE7),
+                    ),
+                    shape:
+                    RoundedRectangleBorder(
+                      borderRadius:
+                      BorderRadius
+                          .circular(
+                        18,
+                      ),
                     ),
                   ),
                 ),
@@ -325,45 +573,80 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> {
   }
 }
 
-class _ResultSummaryCard extends StatelessWidget {
+class _ResultSummaryCard
+    extends StatelessWidget {
   final IconData icon;
   final String title;
   final String value;
+  final Color color;
+  final Color backgroundColor;
 
   const _ResultSummaryCard({
     required this.icon,
     required this.title,
     required this.value,
+    required this.color,
+    required this.backgroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 18,
+    return Container(
+      padding:
+      const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 18,
+      ),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius:
+        BorderRadius.circular(20),
+        border: Border.all(
+          color: color.withOpacity(0.10),
         ),
-        child: Column(
-          children: [
-            Icon(
-              icon,
-              size: 30,
+      ),
+      child: Column(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: color.withOpacity(0.12),
+              shape: BoxShape.circle,
             ),
-            const SizedBox(height: 8),
-            Text(
-              value,
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineSmall
-                  ?.copyWith(
-                fontWeight: FontWeight.bold,
+            child: Icon(
+              icon,
+              size: 25,
+              color: color,
+            ),
+          ),
+
+          const SizedBox(height: 9),
+
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight:
+              FontWeight.w800,
+              color: color,
+            ),
+          ),
+
+          const SizedBox(height: 3),
+
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight:
+              FontWeight.w600,
+              color: Color(
+                0xFF657080,
               ),
             ),
-            const SizedBox(height: 4),
-            Text(title),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

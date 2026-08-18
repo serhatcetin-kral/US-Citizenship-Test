@@ -7,6 +7,7 @@ import '../widgets/banner_ad_widget.dart';
 import '../widgets/flash_card.dart';
 import '../services/speech_settings_service.dart';
 import '../services/study_progress_service.dart';
+
 class FlashCardScreen extends StatefulWidget {
   final int categoryId;
   final String categoryName;
@@ -107,6 +108,7 @@ class _FlashCardScreenState
       _questions = questions;
       _loading = false;
     });
+
     if (_questions.isNotEmpty) {
       await StudyProgressService.markQuestionStudied(
         _questions[_currentIndex].id,
@@ -120,11 +122,13 @@ class _FlashCardScreenState
       return;
     }
 
-    final question = _questions[_currentIndex];
+    final question =
+    _questions[_currentIndex];
 
     final textToSpeak = _showingQuestion
         ? question.question
         : 'Answer. ${question.answers.join('. ')}';
+
     final speechRate =
     await SpeechSettingsService.getSpeechRate();
 
@@ -133,6 +137,7 @@ class _FlashCardScreenState
 
     await _flutterTts.setSpeechRate(speechRate);
     await _flutterTts.setPitch(speechPitch);
+
     final result =
     await _flutterTts.speak(textToSpeak);
 
@@ -154,7 +159,8 @@ class _FlashCardScreenState
   }
 
   Future<void> _nextQuestion() async {
-    if (_currentIndex >= _questions.length - 1) {
+    if (_currentIndex >=
+        _questions.length - 1) {
       return;
     }
 
@@ -166,6 +172,7 @@ class _FlashCardScreenState
       _currentIndex++;
       _showingQuestion = true;
     });
+
     await StudyProgressService.markQuestionStudied(
       _questions[_currentIndex].id,
     );
@@ -184,12 +191,15 @@ class _FlashCardScreenState
       _currentIndex--;
       _showingQuestion = true;
     });
+
     await StudyProgressService.markQuestionStudied(
       _questions[_currentIndex].id,
     );
   }
 
-  void _handleCardSideChanged(bool showingQuestion) {
+  void _handleCardSideChanged(
+      bool showingQuestion,
+      ) {
     if (_isSpeaking) {
       _stopSpeech();
     }
@@ -209,6 +219,8 @@ class _FlashCardScreenState
   Widget build(BuildContext context) {
     if (_loading) {
       return const Scaffold(
+        backgroundColor:
+        Color(0xFFF7F9FC),
         body: Center(
           child: CircularProgressIndicator(),
         ),
@@ -218,168 +230,533 @@ class _FlashCardScreenState
     if (_questions.isEmpty) {
       return Scaffold(
         appBar: AppBar(
-          title: Text(widget.categoryName),
+          title: Text(
+            widget.categoryName,
+          ),
         ),
         body: const Center(
-          child: Text('No questions found.'),
+          child: Text(
+            'No questions found.',
+          ),
         ),
       );
     }
 
-    final question = _questions[_currentIndex];
+    final question =
+    _questions[_currentIndex];
+
+    final progress =
+        (_currentIndex + 1) /
+            _questions.length;
+
+    final percentage =
+    (progress * 100).round();
 
     return Scaffold(
+      backgroundColor:
+      const Color(0xFFF7F9FC),
+
       appBar: AppBar(
-        title: Text(widget.categoryName),
+        title: Text(
+          widget.categoryName,
+          style: const TextStyle(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         centerTitle: true,
       ),
+
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            20,
-            16,
-            20,
-            16,
-          ),
-          child: Column(
-            children: [
-              Text(
-                '${_currentIndex + 1} / '
-                    '${_questions.length}',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+        child: Column(
+          children: [
+            Expanded(
+              child:
+              SingleChildScrollView(
+                padding:
+                const EdgeInsets
+                    .fromLTRB(
+                  16,
+                  12,
+                  16,
+                  18,
                 ),
-              ),
-              const SizedBox(height: 10),
+                child: Column(
+                  children: [
+                    // ==========================
+                    // PROGRESS
+                    // ==========================
 
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: LinearProgressIndicator(
-                  value: (_currentIndex + 1) /
-                      _questions.length,
-                  minHeight: 8,
-                ),
-              ),
-
-              const SizedBox(height: 6),
-
-              Text(
-                '${(((_currentIndex + 1) /
-                    _questions.length) *
-                    100).round()}%',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary,
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              Expanded(
-                child: FlashCard(
-                  key: ValueKey(question.id),
-                  question: question.question,
-                  answers: question.answers,
-                  onSideChanged: _handleCardSideChanged,
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              FilledButton.tonalIcon(
-                onPressed: _toggleSpeech,
-                icon: Icon(
-                  _isSpeaking
-                      ? Icons.stop_circle_outlined
-                      : Icons.volume_up_outlined,
-                ),
-                label: Text(
-                  _isSpeaking
-                      ? 'Stop'
-                      : _showingQuestion
-                      ? 'Listen to Question'
-                      : 'Listen to Answer',
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              const SizedBox(
-                height: 50,
-                child: BannerAdWidget(),
-              ),
-
-              const SizedBox(height: 12),
-
-              Row(
-                children: [
-                  Expanded(
-                    child: SizedBox(
-                      height: 55,
-                      child: OutlinedButton.icon(
-                        onPressed: _currentIndex == 0
-                            ? null
-                            : _previousQuestion,
-                        icon: const Icon(
-                          Icons.arrow_back_ios_new,
+                    Row(
+                      children: [
+                        Container(
+                          padding:
+                          const EdgeInsets
+                              .symmetric(
+                            horizontal: 13,
+                            vertical: 7,
+                          ),
+                          decoration:
+                          BoxDecoration(
+                            color:
+                            const Color(
+                              0xFFFFF1E6,
+                            ),
+                            borderRadius:
+                            BorderRadius
+                                .circular(
+                              30,
+                            ),
+                          ),
+                          child: Text(
+                            'Card ${_currentIndex + 1} of ${_questions.length}',
+                            style:
+                            const TextStyle(
+                              fontSize: 13,
+                              fontWeight:
+                              FontWeight
+                                  .w700,
+                              color: Color(
+                                0xFFE97818,
+                              ),
+                            ),
+                          ),
                         ),
-                        label: const Text(
-                          'Previous',
-                          style: TextStyle(
-                            fontSize: 16,
+
+                        const Spacer(),
+
+                        Text(
+                          '$percentage%',
+                          style:
+                          const TextStyle(
+                            fontSize: 14,
                             fontWeight:
-                            FontWeight.w600,
+                            FontWeight
+                                .w800,
+                            color: Color(
+                              0xFFE97818,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(
+                      height: 10,
+                    ),
+
+                    ClipRRect(
+                      borderRadius:
+                      BorderRadius
+                          .circular(
+                        20,
+                      ),
+                      child:
+                      LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 9,
+                        backgroundColor:
+                        const Color(
+                          0xFFF2E4D7,
+                        ),
+                        valueColor:
+                        const AlwaysStoppedAnimation<
+                            Color>(
+                          Color(
+                            0xFFE97818,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 18,
+                    ),
+
+                    // ==========================
+                    // SIDE LABEL
+                    // ==========================
+
+                    AnimatedContainer(
+                      duration:
+                      const Duration(
+                        milliseconds: 200,
+                      ),
+                      padding:
+                      const EdgeInsets
+                          .symmetric(
+                        horizontal: 13,
+                        vertical: 7,
+                      ),
+                      decoration:
+                      BoxDecoration(
+                        color:
+                        _showingQuestion
+                            ? const Color(
+                          0xFFEAF3FF,
+                        )
+                            : const Color(
+                          0xFFE9F8EF,
+                        ),
+                        borderRadius:
+                        BorderRadius
+                            .circular(
+                          30,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize:
+                        MainAxisSize.min,
+                        children: [
+                          Icon(
+                            _showingQuestion
+                                ? Icons
+                                .help_outline_rounded
+                                : Icons
+                                .check_circle_outline_rounded,
+                            size: 18,
+                            color:
+                            _showingQuestion
+                                ? const Color(
+                              0xFF1565C0,
+                            )
+                                : const Color(
+                              0xFF15945A,
+                            ),
+                          ),
+
+                          const SizedBox(
+                            width: 6,
+                          ),
+
+                          Text(
+                            _showingQuestion
+                                ? 'QUESTION'
+                                : 'ANSWER',
+                            style:
+                            TextStyle(
+                              fontSize: 12,
+                              fontWeight:
+                              FontWeight
+                                  .w800,
+                              letterSpacing:
+                              0.8,
+                              color:
+                              _showingQuestion
+                                  ? const Color(
+                                0xFF1565C0,
+                              )
+                                  : const Color(
+                                0xFF15945A,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 12,
+                    ),
+
+                    // ==========================
+                    // FLASH CARD
+                    // ==========================
+
+                    SizedBox(
+                      height: 360,
+                      child: FlashCard(
+                        key:
+                        ValueKey(
+                          question.id,
+                        ),
+                        question:
+                        question.question,
+                        answers:
+                        question.answers,
+                        onSideChanged:
+                        _handleCardSideChanged,
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 14,
+                    ),
+
+                    // ==========================
+                    // FLIP TIP
+                    // ==========================
+
+                    Container(
+                      padding:
+                      const EdgeInsets
+                          .symmetric(
+                        horizontal: 14,
+                        vertical: 9,
+                      ),
+                      decoration:
+                      BoxDecoration(
+                        color:
+                        Colors.white,
+                        borderRadius:
+                        BorderRadius
+                            .circular(
+                          30,
+                        ),
+                        border:
+                        Border.all(
+                          color:
+                          const Color(
+                            0xFFE3E8EF,
+                          ),
+                        ),
+                      ),
+                      child: const Row(
+                        mainAxisSize:
+                        MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons
+                                .touch_app_rounded,
+                            size: 18,
+                            color: Color(
+                              0xFF7B8794,
+                            ),
+                          ),
+
+                          SizedBox(
+                            width: 6,
+                          ),
+
+                          Text(
+                            'Tap the card to flip',
+                            style:
+                            TextStyle(
+                              fontSize: 12.5,
+                              fontWeight:
+                              FontWeight
+                                  .w600,
+                              color: Color(
+                                0xFF657080,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 14,
+                    ),
+
+                    // ==========================
+                    // SPEECH
+                    // ==========================
+
+                    SizedBox(
+                      width:
+                      double.infinity,
+                      height: 54,
+                      child:
+                      FilledButton
+                          .tonalIcon(
+                        onPressed:
+                        _toggleSpeech,
+                        icon: Icon(
+                          _isSpeaking
+                              ? Icons
+                              .stop_circle_rounded
+                              : Icons
+                              .volume_up_rounded,
+                        ),
+                        label: Text(
+                          _isSpeaking
+                              ? 'Stop Speaking'
+                              : _showingQuestion
+                              ? 'Listen to Question'
+                              : 'Listen to Answer',
+                          style:
+                          const TextStyle(
+                            fontSize: 15,
+                            fontWeight:
+                            FontWeight
+                                .w700,
                           ),
                         ),
                         style:
-                        OutlinedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
+                        FilledButton
+                            .styleFrom(
+                          backgroundColor:
+                          _isSpeaking
+                              ? const Color(
+                            0xFFFFECEF,
+                          )
+                              : const Color(
+                            0xFFFFF1E6,
+                          ),
+                          foregroundColor:
+                          _isSpeaking
+                              ? const Color(
+                            0xFFE5394F,
+                          )
+                              : const Color(
+                            0xFFE97818,
+                          ),
+                          shape:
+                          RoundedRectangleBorder(
                             borderRadius:
-                            BorderRadius.circular(18),
+                            BorderRadius
+                                .circular(
+                              18,
+                            ),
                           ),
                         ),
                       ),
                     ),
+                  ],
+                ),
+              ),
+            ),
+
+            // ==========================
+            // BOTTOM AREA
+            // ==========================
+
+            Container(
+              padding:
+              const EdgeInsets
+                  .fromLTRB(
+                16,
+                7,
+                16,
+                12,
+              ),
+              decoration:
+              const BoxDecoration(
+                color: Colors.white,
+                border: Border(
+                  top: BorderSide(
+                    color:
+                    Color(0xFFE8EDF2),
+                  ),
+                ),
+              ),
+              child: Column(
+                mainAxisSize:
+                MainAxisSize.min,
+                children: [
+                  const SizedBox(
+                    height: 50,
+                    child:
+                    BannerAdWidget(),
                   ),
 
-                  const SizedBox(width: 16),
+                  const SizedBox(
+                    height: 8,
+                  ),
 
-                  Expanded(
-                    child: SizedBox(
-                      height: 55,
-                      child: FilledButton.icon(
-                        onPressed: _currentIndex <
-                            _questions.length - 1
-                            ? _nextQuestion
-                            : null,
-                        icon: const Icon(
-                          Icons.arrow_forward_ios,
-                        ),
-                        label: const Text(
-                          'Next',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight:
-                            FontWeight.w600,
+                  Row(
+                    children: [
+                      Expanded(
+                        child:
+                        OutlinedButton
+                            .icon(
+                          onPressed:
+                          _currentIndex ==
+                              0
+                              ? null
+                              : _previousQuestion,
+                          icon: const Icon(
+                            Icons
+                                .arrow_back_rounded,
                           ),
-                        ),
-                        style: FilledButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius:
-                            BorderRadius.circular(18),
+                          label:
+                          const Text(
+                            'Previous',
+                          ),
+                          style:
+                          OutlinedButton
+                              .styleFrom(
+                            minimumSize:
+                            const Size(
+                              0,
+                              54,
+                            ),
+                            foregroundColor:
+                            const Color(
+                              0xFF435064,
+                            ),
+                            side:
+                            const BorderSide(
+                              color: Color(
+                                0xFFD8DEE7,
+                              ),
+                            ),
+                            shape:
+                            RoundedRectangleBorder(
+                              borderRadius:
+                              BorderRadius
+                                  .circular(
+                                17,
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                    ),
+
+                      const SizedBox(
+                        width: 12,
+                      ),
+
+                      Expanded(
+                        child:
+                        FilledButton
+                            .icon(
+                          onPressed:
+                          _currentIndex <
+                              _questions
+                                  .length -
+                                  1
+                              ? _nextQuestion
+                              : null,
+                          icon: const Icon(
+                            Icons
+                                .arrow_forward_rounded,
+                          ),
+                          label:
+                          const Text(
+                            'Next',
+                          ),
+                          style:
+                          FilledButton
+                              .styleFrom(
+                            minimumSize:
+                            const Size(
+                              0,
+                              54,
+                            ),
+                            backgroundColor:
+                            const Color(
+                              0xFFE97818,
+                            ),
+                            foregroundColor:
+                            Colors.white,
+                            shape:
+                            RoundedRectangleBorder(
+                              borderRadius:
+                              BorderRadius
+                                  .circular(
+                                17,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

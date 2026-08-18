@@ -11,6 +11,7 @@ class FlashCardBack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -21,98 +22,149 @@ class FlashCardBack extends StatelessWidget {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: Colors.green.shade200, width: 2),
+        border: Border.all(
+          color: Colors.green.shade200,
+          width: 2,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.16),
-            blurRadius: 30,
-            offset: const Offset(0, 18),
+            color: Colors.black.withOpacity(0.12),
+            blurRadius: 24,
+            offset: const Offset(0, 12),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(
-            Icons.check_circle_outline,
-            size: 58,
-            color: Colors.green,
-          ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 18,
-              vertical: 8,
-            ),
-            decoration: BoxDecoration(
-              color: Colors.green.shade100,
-              borderRadius: BorderRadius.circular(30),
-            ),
-            child: Text(
-              "ANSWER",
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: Colors.green.shade900,
-                letterSpacing: 1.2,
-              ),
-            ),
-          ),
-          const SizedBox(height: 22),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final compact =
+              constraints.maxHeight < 360;
 
-          ...answers.map(
-                (answer) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Text(
-                "• $answer",
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  height: 1.25,
-                ),
-              ),
+          return Padding(
+            padding: EdgeInsets.all(
+              compact ? 18 : 22,
             ),
-          ),
-
-          const SizedBox(height: 24),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 18,
-              vertical: 10,
-            ),
-            decoration: BoxDecoration(
-              color: Colors.green,
-              borderRadius: BorderRadius.circular(30),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.green.withOpacity(0.35),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
+            child: Column(
               children: [
                 Icon(
-                  Icons.touch_app,
-                  color: Colors.white,
-                  size: 18,
+                  Icons.check_circle_outline_rounded,
+                  size: compact ? 44 : 54,
+                  color: const Color(0xFF15945A),
                 ),
-                SizedBox(width: 8),
-                Text(
-                  "Tap Anywhere to Flip",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
+
+                SizedBox(
+                  height: compact ? 8 : 12,
+                ),
+
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal:
+                    compact ? 14 : 18,
+                    vertical:
+                    compact ? 6 : 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color:
+                    const Color(0xFFE9F8EF),
+                    borderRadius:
+                    BorderRadius.circular(30),
+                  ),
+                  child: const Text(
+                    'ANSWER',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight:
+                      FontWeight.w800,
+                      color: Color(0xFF117443),
+                      letterSpacing: 1.1,
+                    ),
+                  ),
+                ),
+
+                SizedBox(
+                  height: compact ? 10 : 16,
+                ),
+
+                Expanded(
+                  child: SingleChildScrollView(
+                    physics:
+                    const BouncingScrollPhysics(),
+                    child: Column(
+                      mainAxisAlignment:
+                      MainAxisAlignment.center,
+                      children: answers
+                          .map(
+                            (answer) => Padding(
+                          padding:
+                          const EdgeInsets.symmetric(
+                            vertical: 5,
+                          ),
+                          child: Text(
+                            '• $answer',
+                            textAlign:
+                            TextAlign.center,
+                            style: TextStyle(
+                              fontSize:
+                              compact
+                                  ? 17
+                                  : 20,
+                              fontWeight:
+                              FontWeight.w700,
+                              height: 1.3,
+                              color:
+                              const Color(
+                                0xFF263445,
+                              ),
+                            ),
+                          ),
+                        ),
+                      )
+                          .toList(),
+                    ),
+                  ),
+                ),
+
+                SizedBox(
+                  height: compact ? 10 : 14,
+                ),
+
+                Container(
+                  padding:
+                  const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 9,
+                  ),
+                  decoration: BoxDecoration(
+                    color:
+                    const Color(0xFF15945A),
+                    borderRadius:
+                    BorderRadius.circular(30),
+                  ),
+                  child: const Row(
+                    mainAxisSize:
+                    MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.touch_app_rounded,
+                        color: Colors.white,
+                        size: 18,
+                      ),
+                      SizedBox(width: 7),
+                      Text(
+                        'Tap card to show question',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight:
+                          FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }

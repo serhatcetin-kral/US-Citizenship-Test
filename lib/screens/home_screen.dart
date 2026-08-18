@@ -11,7 +11,7 @@ import 'search_questions_screen.dart';
 import 'settings_screen.dart';
 import 'statistics_screen.dart';
 import 'study_screen.dart';
-
+import 'test_guide_screen.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -345,16 +345,20 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
 
                   _buildCard(
-                    icon:
-                    Icons.settings_rounded,
+                    icon: Icons.settings_rounded,
                     title: 'Settings',
                     subtitle: 'Customize app',
-                    page:
-                    const SettingsScreen(),
-                    accentColor:
-                    const Color(0xFF455A74),
-                    backgroundColor:
-                    const Color(0xFFEEF2F6),
+                    page: const SettingsScreen(),
+                    accentColor: const Color(0xFFB7791F),
+                    backgroundColor: const Color(0xFFFFF7E6),
+                  ),
+                  _buildCard(
+                    icon: Icons.school_rounded,
+                    title: 'Test Guide',
+                    subtitle: 'Know what to expect',
+                    page: const TestGuideScreen(),
+                    accentColor: const Color(0xFF8E5AA7),
+                    backgroundColor: const Color(0xFFF6EDFA),
                   ),
                 ],
               ),

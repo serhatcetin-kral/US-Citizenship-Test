@@ -17,6 +17,7 @@ class StateSelectionScreen extends StatefulWidget {
       _StateSelectionScreenState();
 }
 
+
 class _StateSelectionScreenState extends State<StateSelectionScreen> {
   final List<String> states = [
     'Alabama',
@@ -27,6 +28,7 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
     'Colorado',
     'Connecticut',
     'Delaware',
+    'District of Columbia',
     'Florida',
     'Georgia',
     'Hawaii',
@@ -118,8 +120,27 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
         ),
       );
     }
-  }
 
+  }
+  Future<void> _showStatePicker() async {
+    final result = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return _StatePickerSheet(
+          states: states,
+          selectedState: selectedState,
+        );
+      },
+    );
+
+    if (result != null) {
+      setState(() {
+        selectedState = result;
+      });
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -238,105 +259,50 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
                         // DROPDOWN
                         // ==========================
 
-                        DropdownButtonFormField<
-                            String>(
-                          initialValue:
-                          selectedState,
-                          isExpanded: true,
-                          icon: const Icon(
-                            Icons
-                                .keyboard_arrow_down_rounded,
-                            size: 28,
-                          ),
-                          decoration:
-                          InputDecoration(
-                            filled: true,
-                            fillColor:
-                            Colors.white,
-                            contentPadding:
-                            const EdgeInsets
-                                .symmetric(
+                        InkWell(
+                          onTap: _showStatePicker,
+                          borderRadius: BorderRadius.circular(20),
+                          child: Container(
+                            height: 64,
+                            padding: const EdgeInsets.symmetric(
                               horizontal: 18,
-                              vertical: 18,
                             ),
-                            prefixIcon:
-                            const Icon(
-                              Icons
-                                  .location_on_rounded,
-                              color: Color(
-                                0xFF175BB5,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: const Color(0xFFD4DAE4),
                               ),
                             ),
-                            border:
-                            OutlineInputBorder(
-                              borderRadius:
-                              BorderRadius
-                                  .circular(
-                                20,
-                              ),
-                              borderSide:
-                              const BorderSide(
-                                color: Color(
-                                  0xFFD4DAE4,
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.location_on_rounded,
+                                  color: Color(0xFF175BB5),
                                 ),
-                              ),
-                            ),
-                            enabledBorder:
-                            OutlineInputBorder(
-                              borderRadius:
-                              BorderRadius
-                                  .circular(
-                                20,
-                              ),
-                              borderSide:
-                              const BorderSide(
-                                color: Color(
-                                  0xFFD4DAE4,
+
+                                const SizedBox(width: 14),
+
+                                Expanded(
+                                  child: Text(
+                                    selectedState ?? 'Select State',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      color: selectedState == null
+                                          ? Colors.grey.shade600
+                                          : const Color(0xFF202124),
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                            focusedBorder:
-                            OutlineInputBorder(
-                              borderRadius:
-                              BorderRadius
-                                  .circular(
-                                20,
-                              ),
-                              borderSide:
-                              const BorderSide(
-                                color: Color(
-                                  0xFF1565C0,
+
+                                const Icon(
+                                  Icons.keyboard_arrow_down_rounded,
+                                  size: 28,
                                 ),
-                                width: 1.6,
-                              ),
+                              ],
                             ),
                           ),
-                          hint: const Text(
-                            'Select State',
-                          ),
-                          items:
-                          states.map((state) {
-                            return DropdownMenuItem<
-                                String>(
-                              value: state,
-                              child: Text(
-                                state,
-                                style:
-                                const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight:
-                                  FontWeight
-                                      .w600,
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                          onChanged: (value) {
-                            setState(() {
-                              selectedState =
-                                  value;
-                            });
-                          },
                         ),
 
                         const SizedBox(height: 24),
@@ -453,3 +419,202 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
   }
 }
 
+class _StatePickerSheet extends StatefulWidget {
+  final List<String> states;
+  final String? selectedState;
+
+  const _StatePickerSheet({
+    required this.states,
+    required this.selectedState,
+  });
+
+  @override
+  State<_StatePickerSheet> createState() =>
+      _StatePickerSheetState();
+}
+
+class _StatePickerSheetState
+    extends State<_StatePickerSheet> {
+  final TextEditingController _searchController =
+  TextEditingController();
+
+  String searchText = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final filteredStates =
+    widget.states.where((state) {
+      return state
+          .toLowerCase()
+          .contains(searchText.toLowerCase());
+    }).toList();
+
+    return DraggableScrollableSheet(
+      initialChildSize: 0.78,
+      minChildSize: 0.50,
+      maxChildSize: 0.92,
+      builder: (
+          context,
+          scrollController,
+          ) {
+        return Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(28),
+            ),
+          ),
+          child: Column(
+            children: [
+              const SizedBox(height: 10),
+
+              Container(
+                width: 42,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius:
+                  BorderRadius.circular(20),
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              const Text(
+                'Select Your State',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF173A73),
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              Padding(
+                padding:
+                const EdgeInsets.symmetric(
+                  horizontal: 18,
+                ),
+                child: TextField(
+                  controller:
+                  _searchController,
+                  autofocus: false,
+                  decoration: InputDecoration(
+                    hintText: 'Search states...',
+                    prefixIcon: const Icon(
+                      Icons.search_rounded,
+                    ),
+                    filled: true,
+                    fillColor:
+                    const Color(0xFFF3F6FA),
+                    border:
+                    OutlineInputBorder(
+                      borderRadius:
+                      BorderRadius.circular(
+                        18,
+                      ),
+                      borderSide:
+                      BorderSide.none,
+                    ),
+                  ),
+                  onChanged: (value) {
+                    setState(() {
+                      searchText = value;
+                    });
+                  },
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              Expanded(
+                child: filteredStates.isEmpty
+                    ? const Center(
+                  child: Text(
+                    'No state found',
+                  ),
+                )
+                    : ListView.builder(
+                  controller:
+                  scrollController,
+                  itemCount:
+                  filteredStates.length,
+                  itemBuilder:
+                      (context, index) {
+                    final state =
+                    filteredStates[index];
+
+                    final isSelected =
+                        state ==
+                            widget
+                                .selectedState;
+
+                    return ListTile(
+                      contentPadding:
+                      const EdgeInsets
+                          .symmetric(
+                        horizontal: 22,
+                      ),
+                      leading: Icon(
+                        Icons
+                            .location_on_rounded,
+                        color: isSelected
+                            ? const Color(
+                          0xFF1565C0,
+                        )
+                            : Colors
+                            .grey.shade500,
+                      ),
+                      title: Text(
+                        state,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight:
+                          isSelected
+                              ? FontWeight
+                              .w700
+                              : FontWeight
+                              .w500,
+                          color:
+                          isSelected
+                              ? const Color(
+                            0xFF1565C0,
+                          )
+                              : const Color(
+                            0xFF202124,
+                          ),
+                        ),
+                      ),
+                      trailing: isSelected
+                          ? const Icon(
+                        Icons
+                            .check_circle_rounded,
+                        color: Color(
+                          0xFF1565C0,
+                        ),
+                      )
+                          : null,
+                      onTap: () {
+                        Navigator.pop(
+                          context,
+                          state,
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

@@ -11,12 +11,12 @@ class FlashCardFront extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _CardSide(
-      icon: Icons.help_outline,
-      iconColor: Colors.blue,
-      borderColor: Colors.blue.shade200,
-      label: "QUESTION",
+      icon: Icons.help_outline_rounded,
+      iconColor: const Color(0xFF1565C0),
+      borderColor: const Color(0xFFB7D5F4),
+      label: 'QUESTION',
       text: question,
-      footer: "Tap card to show answer",
+      footer: 'Tap card to show answer',
     );
   }
 }
@@ -41,6 +41,7 @@ class _CardSide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -51,88 +52,131 @@ class _CardSide extends StatelessWidget {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: borderColor, width: 2),
+        border: Border.all(
+          color: borderColor,
+          width: 2,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.16),
-            blurRadius: 30,
-            offset: const Offset(0, 18),
+            color: Colors.black.withOpacity(0.12),
+            blurRadius: 24,
+            offset: const Offset(0, 12),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 58, color: iconColor),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 18,
-              vertical: 8,
+
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final compact =
+              constraints.maxHeight < 360;
+
+          return Padding(
+            padding: EdgeInsets.all(
+              compact ? 18 : 22,
             ),
-            decoration: BoxDecoration(
-              color: Colors.blue.shade100,
-              borderRadius: BorderRadius.circular(30),
+            child: Column(
+              children: [
+                Icon(
+                  icon,
+                  size: compact ? 44 : 54,
+                  color: iconColor,
+                ),
+
+                SizedBox(
+                  height: compact ? 8 : 12,
+                ),
+
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: compact ? 14 : 18,
+                    vertical: compact ? 6 : 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: iconColor.withOpacity(0.10),
+                    borderRadius:
+                    BorderRadius.circular(30),
+                  ),
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: iconColor,
+                      letterSpacing: 1.1,
+                    ),
+                  ),
+                ),
+
+                SizedBox(
+                  height: compact ? 10 : 16,
+                ),
+
+                Expanded(
+                  child: SingleChildScrollView(
+                    physics:
+                    const BouncingScrollPhysics(),
+                    child: Center(
+                      child: Text(
+                        text,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize:
+                          compact ? 19 : 22,
+                          fontWeight:
+                          FontWeight.w700,
+                          height: 1.3,
+                          color:
+                          const Color(0xFF263445),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                SizedBox(
+                  height: compact ? 10 : 14,
+                ),
+
+                Container(
+                  padding:
+                  const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 9,
+                  ),
+                  decoration: BoxDecoration(
+                    color: iconColor,
+                    borderRadius:
+                    BorderRadius.circular(30),
+                  ),
+                  child: Row(
+                    mainAxisSize:
+                    MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.touch_app_rounded,
+                        color: Colors.white,
+                        size: 18,
+                      ),
+
+                      const SizedBox(width: 7),
+
+                      Text(
+                        footer,
+                        style:
+                        const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight:
+                          FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: Colors.blue.shade900,
-                letterSpacing: 1.2,
-              ),
-            ),
-          ),
-          const SizedBox(height: 22),
-          Text(
-            text,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              height: 1.25,
-            ),
-          ),
-          const SizedBox(height: 24),
-      Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 10,
-        ),
-        decoration: BoxDecoration(
-          color: iconColor,
-          borderRadius: BorderRadius.circular(30),
-          boxShadow: [
-            BoxShadow(
-              color: iconColor.withOpacity(0.35),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.touch_app,
-              color: Colors.white,
-              size: 18,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              footer,
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-              ),
-            ),
-          ],
-        ),
-      ),
-        ],
+          );
+        },
       ),
     );
   }
