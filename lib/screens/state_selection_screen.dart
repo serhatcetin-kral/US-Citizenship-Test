@@ -17,9 +17,13 @@ class StateSelectionScreen extends StatefulWidget {
       _StateSelectionScreenState();
 }
 
+class _StateSelectionScreenState
+    extends State<StateSelectionScreen> {
+  // ==========================================
+  // STATES
+  // ==========================================
 
-class _StateSelectionScreenState extends State<StateSelectionScreen> {
-  final List<String> states = [
+  final List<String> states = const [
     'Alabama',
     'Alaska',
     'Arizona',
@@ -73,37 +77,185 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
     'Wyoming',
   ];
 
+  // ==========================================
+  // CONGRESSIONAL DISTRICT COUNTS
+  // ==========================================
+  //
+  // Current U.S. House apportionment.
+  //
+  // States with only one representative
+  // automatically use District 1.
+  //
+  // District of Columbia is also treated
+  // as District 1 for app lookup purposes.
+  // ==========================================
+
+  final Map<String, int> districtCounts = const {
+    'Alabama': 7,
+    'Alaska': 1,
+    'Arizona': 9,
+    'Arkansas': 4,
+    'California': 52,
+    'Colorado': 8,
+    'Connecticut': 5,
+    'Delaware': 1,
+    'District of Columbia': 1,
+    'Florida': 28,
+    'Georgia': 14,
+    'Hawaii': 2,
+    'Idaho': 2,
+    'Illinois': 17,
+    'Indiana': 9,
+    'Iowa': 4,
+    'Kansas': 4,
+    'Kentucky': 6,
+    'Louisiana': 6,
+    'Maine': 2,
+    'Maryland': 8,
+    'Massachusetts': 9,
+    'Michigan': 13,
+    'Minnesota': 8,
+    'Mississippi': 4,
+    'Missouri': 8,
+    'Montana': 2,
+    'Nebraska': 3,
+    'Nevada': 4,
+    'New Hampshire': 2,
+    'New Jersey': 12,
+    'New Mexico': 3,
+    'New York': 26,
+    'North Carolina': 14,
+    'North Dakota': 1,
+    'Ohio': 15,
+    'Oklahoma': 5,
+    'Oregon': 6,
+    'Pennsylvania': 17,
+    'Rhode Island': 2,
+    'South Carolina': 7,
+    'South Dakota': 1,
+    'Tennessee': 9,
+    'Texas': 38,
+    'Utah': 4,
+    'Vermont': 1,
+    'Virginia': 11,
+    'Washington': 10,
+    'West Virginia': 2,
+    'Wisconsin': 8,
+    'Wyoming': 1,
+  };
+
   String? selectedState;
+  int? selectedDistrict;
+
   bool isLoading = true;
+
+  // ==========================================
+  // INIT
+  // ==========================================
 
   @override
   void initState() {
     super.initState();
+
     _loadCurrentState();
   }
 
-  Future<void> _loadCurrentState() async {
-    final prefs = await SharedPreferences.getInstance();
+  // ==========================================
+  // LOAD SAVED STATE + DISTRICT
+  // ==========================================
 
-    final savedState = prefs.getString('selected_state');
+  Future<void> _loadCurrentState() async {
+    final prefs =
+    await SharedPreferences.getInstance();
+
+    final savedState =
+    prefs.getString(
+      'selected_state',
+    );
+
+    int? savedDistrict =
+    prefs.getInt(
+      'selected_district',
+    );
+
+    if (savedState != null) {
+      final districtCount =
+          districtCounts[savedState] ?? 1;
+
+      // Automatically use District 1
+      // for at-large states.
+      if (districtCount == 1) {
+        savedDistrict = 1;
+      }
+
+      // Remove invalid old district value.
+      if (savedDistrict != null &&
+          savedDistrict > districtCount) {
+        savedDistrict = null;
+      }
+    }
 
     if (!mounted) return;
 
     setState(() {
       selectedState = savedState;
+      selectedDistrict = savedDistrict;
+
       isLoading = false;
     });
   }
 
-  Future<void> saveState() async {
-    if (selectedState == null) return;
+  // ==========================================
+  // SAVE STATE + DISTRICT
+  // ==========================================
 
-    final prefs = await SharedPreferences.getInstance();
+  Future<void> saveState() async {
+    if (selectedState == null) {
+      return;
+    }
+
+    final districtCount =
+        districtCounts[selectedState!] ?? 1;
+
+    // A district must be selected for states
+    // with more than one congressional district.
+    if (districtCount > 1 &&
+        selectedDistrict == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Please select your congressional district.',
+          ),
+        ),
+      );
+
+      return;
+    }
+
+    final prefs =
+    await SharedPreferences.getInstance();
 
     await prefs.setString(
       'selected_state',
       selectedState!,
     );
+
+    // At-large states always use district 1.
+    final districtToSave =
+    districtCount == 1
+        ? 1
+        : selectedDistrict;
+
+    if (districtToSave != null) {
+      await prefs.setInt(
+        'selected_district',
+        districtToSave,
+      );
+    } else {
+      await prefs.remove(
+        'selected_district',
+      );
+    }
 
     if (!mounted) return;
 
@@ -116,61 +268,159 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (_) => const HomeScreen(),
+          builder: (_) =>
+          const HomeScreen(),
         ),
       );
     }
-
   }
+
+  // ==========================================
+  // STATE PICKER
+  // ==========================================
+
   Future<void> _showStatePicker() async {
-    final result = await showModalBottomSheet<String>(
+    final result =
+    await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor:
+      Colors.transparent,
       builder: (context) {
         return _StatePickerSheet(
           states: states,
-          selectedState: selectedState,
+          selectedState:
+          selectedState,
+        );
+      },
+    );
+
+    if (result == null) {
+      return;
+    }
+
+    final districtCount =
+        districtCounts[result] ?? 1;
+
+    setState(() {
+      selectedState = result;
+
+      // At-large state:
+      // automatically select District 1.
+      if (districtCount == 1) {
+        selectedDistrict = 1;
+      } else {
+        // Different state means the previous
+        // district is no longer valid.
+        selectedDistrict = null;
+      }
+    });
+  }
+
+  // ==========================================
+  // DISTRICT PICKER
+  // ==========================================
+
+  Future<void> _showDistrictPicker() async {
+    if (selectedState == null) {
+      return;
+    }
+
+    final districtCount =
+        districtCounts[selectedState!] ?? 1;
+
+    // No picker is necessary for at-large states.
+    if (districtCount == 1) {
+      setState(() {
+        selectedDistrict = 1;
+      });
+
+      return;
+    }
+
+    final result =
+    await showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor:
+      Colors.transparent,
+      builder: (context) {
+        return _DistrictPickerSheet(
+          districtCount:
+          districtCount,
+          selectedDistrict:
+          selectedDistrict,
+          stateName:
+          selectedState!,
         );
       },
     );
 
     if (result != null) {
       setState(() {
-        selectedState = result;
+        selectedDistrict =
+            result;
       });
     }
   }
+
+  // ==========================================
+  // BUILD
+  // ==========================================
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: isLoading
             ? const Center(
-          child: CircularProgressIndicator(),
+          child:
+          CircularProgressIndicator(),
         )
             : LayoutBuilder(
           builder: (
               context,
               constraints,
               ) {
-            final width = constraints.maxWidth;
+            final width =
+                constraints.maxWidth;
 
             final horizontalPadding =
-            width < 380 ? 16.0 : 20.0;
-
-
+            width < 380
+                ? 16.0
+                : 20.0;
 
             final titleSize =
-            width < 380 ? 27.0 : 31.0;
+            width < 380
+                ? 27.0
+                : 31.0;
+
+            final districtCount =
+            selectedState == null
+                ? 0
+                : districtCounts[
+            selectedState!] ??
+                1;
+
+            final requiresDistrict =
+                selectedState != null &&
+                    districtCount > 1;
+
+            final canContinue =
+                selectedState != null &&
+                    (!requiresDistrict ||
+                        selectedDistrict !=
+                            null);
 
             return Column(
               children: [
                 Expanded(
-                  child: SingleChildScrollView(
+                  child:
+                  SingleChildScrollView(
                     physics:
                     const BouncingScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(
+                    padding:
+                    EdgeInsets.fromLTRB(
                       horizontalPadding,
                       16,
                       horizontalPadding,
@@ -178,126 +428,185 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
                     ),
                     child: Column(
                       children: [
-                        // ==========================
+                        // ======================
                         // TITLE
-                        // ==========================
+                        // ======================
 
                         Text(
                           widget.isChangingState
                               ? 'Change Your State'
                               : 'Select Your State',
-                          textAlign: TextAlign.center,
+                          textAlign:
+                          TextAlign.center,
                           style: TextStyle(
-                            fontSize: titleSize,
+                            fontSize:
+                            titleSize,
                             fontWeight:
-                            FontWeight.w800,
-                            color: const Color(
+                            FontWeight
+                                .w800,
+                            color:
+                            const Color(
                               0xFF123C82,
                             ),
-                            letterSpacing: -0.5,
+                            letterSpacing:
+                            -0.5,
                           ),
                         ),
 
-                        const SizedBox(height: 14),
+                        const SizedBox(
+                          height: 14,
+                        ),
 
-                        // ==========================
+                        // ======================
                         // FLAG
-                        // ==========================
+                        // ======================
 
                         const Text(
                           '🇺🇸',
-                          style: TextStyle(
+                          style:
+                          TextStyle(
                             fontSize: 72,
                           ),
                         ),
 
-                        const SizedBox(height: 16),
+                        const SizedBox(
+                          height: 16,
+                        ),
 
-                        // ==========================
-                        // PATRIOTIC INFO CARD
-                        // ==========================
+                        // ======================
+                        // INFO CARD
+                        // ======================
 
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(26),
-                          child: AspectRatio(
-                            aspectRatio: 388 / 295,
-                            child: Image.asset(
+                          borderRadius:
+                          BorderRadius
+                              .circular(
+                            26,
+                          ),
+                          child:
+                          AspectRatio(
+                            aspectRatio:
+                            388 / 295,
+                            child:
+                            Image.asset(
                               'assets/images/state_info_card.png',
-                              width: double.infinity,
-                              fit: BoxFit.cover,
+                              width:
+                              double
+                                  .infinity,
+                              fit:
+                              BoxFit.cover,
                             ),
                           ),
                         ),
 
-                        const SizedBox(height: 24),
+                        const SizedBox(
+                          height: 24,
+                        ),
 
-                        // ==========================
-                        // SELECT LABEL
-                        // ==========================
+                        // ======================
+                        // STATE LABEL
+                        // ======================
 
                         Text(
                           widget.isChangingState
                               ? 'Choose your new state.'
                               : 'Choose your current state.',
-                          textAlign: TextAlign.center,
+                          textAlign:
+                          TextAlign.center,
                           style: TextStyle(
                             fontSize:
                             width < 380
                                 ? 20
                                 : 22,
                             fontWeight:
-                            FontWeight.w700,
-                            color: const Color(
+                            FontWeight
+                                .w700,
+                            color:
+                            const Color(
                               0xFF173A73,
                             ),
                           ),
                         ),
 
-                        const SizedBox(height: 14),
+                        const SizedBox(
+                          height: 14,
+                        ),
 
-                        // ==========================
-                        // DROPDOWN
-                        // ==========================
+                        // ======================
+                        // STATE SELECTOR
+                        // ======================
 
                         InkWell(
-                          onTap: _showStatePicker,
-                          borderRadius: BorderRadius.circular(20),
+                          onTap:
+                          _showStatePicker,
+                          borderRadius:
+                          BorderRadius
+                              .circular(
+                            20,
+                          ),
                           child: Container(
                             height: 64,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 18,
+                            padding:
+                            const EdgeInsets
+                                .symmetric(
+                              horizontal:
+                              18,
                             ),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: const Color(0xFFD4DAE4),
+                            decoration:
+                            BoxDecoration(
+                              color:
+                              Colors.white,
+                              borderRadius:
+                              BorderRadius
+                                  .circular(
+                                20,
+                              ),
+                              border:
+                              Border.all(
+                                color:
+                                const Color(
+                                  0xFFD4DAE4,
+                                ),
                               ),
                             ),
                             child: Row(
                               children: [
                                 const Icon(
-                                  Icons.location_on_rounded,
-                                  color: Color(0xFF175BB5),
+                                  Icons
+                                      .location_on_rounded,
+                                  color:
+                                  Color(
+                                    0xFF175BB5,
+                                  ),
                                 ),
 
-                                const SizedBox(width: 14),
+                                const SizedBox(
+                                  width: 14,
+                                ),
 
                                 Expanded(
                                   child: Text(
-                                    selectedState ?? 'Select State',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      color: selectedState == null
+                                    selectedState ??
+                                        'Select State',
+                                    style:
+                                    TextStyle(
+                                      fontSize:
+                                      16,
+                                      fontWeight:
+                                      FontWeight.w600,
+                                      color: selectedState ==
+                                          null
                                           ? Colors.grey.shade600
-                                          : const Color(0xFF202124),
+                                          : const Color(
+                                        0xFF202124,
+                                      ),
                                     ),
                                   ),
                                 ),
 
                                 const Icon(
-                                  Icons.keyboard_arrow_down_rounded,
+                                  Icons
+                                      .keyboard_arrow_down_rounded,
                                   size: 28,
                                 ),
                               ],
@@ -305,7 +614,165 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
                           ),
                         ),
 
-                        const SizedBox(height: 24),
+                        // ======================
+                        // DISTRICT SECTION
+                        // ======================
+
+                        if (selectedState !=
+                            null) ...[
+                          const SizedBox(
+                            height: 18,
+                          ),
+
+                          Text(
+                            districtCount == 1
+                                ? 'Congressional District'
+                                : 'Choose your congressional district.',
+                            textAlign:
+                            TextAlign.center,
+                            style:
+                            const TextStyle(
+                              fontSize: 17,
+                              fontWeight:
+                              FontWeight
+                                  .w700,
+                              color:
+                              Color(
+                                0xFF173A73,
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(
+                            height: 10,
+                          ),
+
+                          InkWell(
+                            onTap:
+                            _showDistrictPicker,
+                            borderRadius:
+                            BorderRadius
+                                .circular(
+                              20,
+                            ),
+                            child:
+                            Container(
+                              height: 64,
+                              padding:
+                              const EdgeInsets
+                                  .symmetric(
+                                horizontal:
+                                18,
+                              ),
+                              decoration:
+                              BoxDecoration(
+                                color:
+                                Colors.white,
+                                borderRadius:
+                                BorderRadius
+                                    .circular(
+                                  20,
+                                ),
+                                border:
+                                Border.all(
+                                  color:
+                                  const Color(
+                                    0xFFD4DAE4,
+                                  ),
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(
+                                    Icons
+                                        .map_rounded,
+                                    color:
+                                    Color(
+                                      0xFF175BB5,
+                                    ),
+                                  ),
+
+                                  const SizedBox(
+                                    width:
+                                    14,
+                                  ),
+
+                                  Expanded(
+                                    child:
+                                    Text(
+                                      selectedDistrict ==
+                                          null
+                                          ? 'Select Congressional District'
+                                          : districtCount ==
+                                          1
+                                          ? 'At-Large District'
+                                          : 'District $selectedDistrict',
+                                      style:
+                                      TextStyle(
+                                        fontSize:
+                                        16,
+                                        fontWeight:
+                                        FontWeight.w600,
+                                        color: selectedDistrict ==
+                                            null
+                                            ? Colors.grey.shade600
+                                            : const Color(
+                                          0xFF202124,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+
+                                  if (districtCount >
+                                      1)
+                                    const Icon(
+                                      Icons
+                                          .keyboard_arrow_down_rounded,
+                                      size:
+                                      28,
+                                    )
+                                  else
+                                    const Icon(
+                                      Icons
+                                          .check_circle_rounded,
+                                      color:
+                                      Color(
+                                        0xFF15945A,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          if (districtCount >
+                              1) ...[
+                            const SizedBox(
+                              height: 10,
+                            ),
+
+                            const Text(
+                              'Your district is used only to show the correct U.S. Representative for your civics questions.',
+                              textAlign:
+                              TextAlign.center,
+                              style:
+                              TextStyle(
+                                fontSize:
+                                12.5,
+                                height:
+                                1.35,
+                                color:
+                                Color(
+                                  0xFF657080,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+
+                        const SizedBox(
+                          height: 24,
+                        ),
                       ],
                     ),
                   ),
@@ -340,10 +807,9 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
                         child:
                         ElevatedButton(
                           onPressed:
-                          selectedState ==
-                              null
-                              ? null
-                              : saveState,
+                          canContinue
+                              ? saveState
+                              : null,
                           style:
                           ElevatedButton
                               .styleFrom(
@@ -377,16 +843,15 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
                                 .center,
                             children: [
                               Text(
-                                widget
-                                    .isChangingState
-                                    ? 'Save State'
+                                widget.isChangingState
+                                    ? 'Save State & District'
                                     : 'Continue',
                                 style:
                                 const TextStyle(
-                                  fontSize: 18,
+                                  fontSize:
+                                  18,
                                   fontWeight:
-                                  FontWeight
-                                      .w700,
+                                  FontWeight.w700,
                                 ),
                               ),
 
@@ -395,8 +860,7 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
                               ),
 
                               Icon(
-                                widget
-                                    .isChangingState
+                                widget.isChangingState
                                     ? Icons
                                     .check_rounded
                                     : Icons
@@ -419,7 +883,12 @@ class _StateSelectionScreenState extends State<StateSelectionScreen> {
   }
 }
 
-class _StatePickerSheet extends StatefulWidget {
+// ============================================================
+// STATE PICKER
+// ============================================================
+
+class _StatePickerSheet
+    extends StatefulWidget {
   final List<String> states;
   final String? selectedState;
 
@@ -435,7 +904,8 @@ class _StatePickerSheet extends StatefulWidget {
 
 class _StatePickerSheetState
     extends State<_StatePickerSheet> {
-  final TextEditingController _searchController =
+  final TextEditingController
+  _searchController =
   TextEditingController();
 
   String searchText = '';
@@ -443,17 +913,22 @@ class _StatePickerSheetState
   @override
   void dispose() {
     _searchController.dispose();
+
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final filteredStates =
-    widget.states.where((state) {
-      return state
-          .toLowerCase()
-          .contains(searchText.toLowerCase());
-    }).toList();
+    widget.states.where(
+          (state) {
+        return state
+            .toLowerCase()
+            .contains(
+          searchText.toLowerCase(),
+        );
+      },
+    ).toList();
 
     return DraggableScrollableSheet(
       initialChildSize: 0.78,
@@ -464,9 +939,11 @@ class _StatePickerSheetState
           scrollController,
           ) {
         return Container(
-          decoration: const BoxDecoration(
+          decoration:
+          const BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.vertical(
+            borderRadius:
+            BorderRadius.vertical(
               top: Radius.circular(28),
             ),
           ),
@@ -477,10 +954,14 @@ class _StatePickerSheetState
               Container(
                 width: 42,
                 height: 5,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                decoration:
+                BoxDecoration(
+                  color:
+                  Colors.grey.shade300,
                   borderRadius:
-                  BorderRadius.circular(20),
+                  BorderRadius.circular(
+                    20,
+                  ),
                 ),
               ),
 
@@ -490,8 +971,10 @@ class _StatePickerSheetState
                 'Select Your State',
                 style: TextStyle(
                   fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF173A73),
+                  fontWeight:
+                  FontWeight.w800,
+                  color:
+                  Color(0xFF173A73),
                 ),
               ),
 
@@ -499,25 +982,33 @@ class _StatePickerSheetState
 
               Padding(
                 padding:
-                const EdgeInsets.symmetric(
+                const EdgeInsets
+                    .symmetric(
                   horizontal: 18,
                 ),
                 child: TextField(
                   controller:
                   _searchController,
                   autofocus: false,
-                  decoration: InputDecoration(
-                    hintText: 'Search states...',
-                    prefixIcon: const Icon(
-                      Icons.search_rounded,
+                  decoration:
+                  InputDecoration(
+                    hintText:
+                    'Search states...',
+                    prefixIcon:
+                    const Icon(
+                      Icons
+                          .search_rounded,
                     ),
                     filled: true,
                     fillColor:
-                    const Color(0xFFF3F6FA),
+                    const Color(
+                      0xFFF3F6FA,
+                    ),
                     border:
                     OutlineInputBorder(
                       borderRadius:
-                      BorderRadius.circular(
+                      BorderRadius
+                          .circular(
                         18,
                       ),
                       borderSide:
@@ -526,7 +1017,8 @@ class _StatePickerSheetState
                   ),
                   onChanged: (value) {
                     setState(() {
-                      searchText = value;
+                      searchText =
+                          value;
                     });
                   },
                 ),
@@ -535,9 +1027,11 @@ class _StatePickerSheetState
               const SizedBox(height: 10),
 
               Expanded(
-                child: filteredStates.isEmpty
+                child:
+                filteredStates.isEmpty
                     ? const Center(
-                  child: Text(
+                  child:
+                  Text(
                     'No state found',
                   ),
                 )
@@ -545,11 +1039,16 @@ class _StatePickerSheetState
                   controller:
                   scrollController,
                   itemCount:
-                  filteredStates.length,
+                  filteredStates
+                      .length,
                   itemBuilder:
-                      (context, index) {
+                      (
+                      context,
+                      index,
+                      ) {
                     final state =
-                    filteredStates[index];
+                    filteredStates[
+                    index];
 
                     final isSelected =
                         state ==
@@ -560,20 +1059,204 @@ class _StatePickerSheetState
                       contentPadding:
                       const EdgeInsets
                           .symmetric(
-                        horizontal: 22,
+                        horizontal:
+                        22,
                       ),
-                      leading: Icon(
+                      leading:
+                      Icon(
                         Icons
                             .location_on_rounded,
-                        color: isSelected
+                        color:
+                        isSelected
                             ? const Color(
                           0xFF1565C0,
                         )
-                            : Colors
-                            .grey.shade500,
+                            : Colors.grey.shade500,
+                      ),
+                      title:
+                      Text(
+                        state,
+                        style:
+                        TextStyle(
+                          fontSize:
+                          16,
+                          fontWeight:
+                          isSelected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color:
+                          isSelected
+                              ? const Color(
+                            0xFF1565C0,
+                          )
+                              : const Color(
+                            0xFF202124,
+                          ),
+                        ),
+                      ),
+                      trailing:
+                      isSelected
+                          ? const Icon(
+                        Icons.check_circle_rounded,
+                        color: Color(
+                          0xFF1565C0,
+                        ),
+                      )
+                          : null,
+                      onTap:
+                          () {
+                        Navigator
+                            .pop(
+                          context,
+                          state,
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+// ============================================================
+// DISTRICT PICKER
+// ============================================================
+
+class _DistrictPickerSheet
+    extends StatelessWidget {
+  final int districtCount;
+  final int? selectedDistrict;
+  final String stateName;
+
+  const _DistrictPickerSheet({
+    required this.districtCount,
+    required this.selectedDistrict,
+    required this.stateName,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return DraggableScrollableSheet(
+      initialChildSize:
+      districtCount > 15
+          ? 0.78
+          : 0.62,
+      minChildSize: 0.45,
+      maxChildSize: 0.90,
+      builder: (
+          context,
+          scrollController,
+          ) {
+        return Container(
+          decoration:
+          const BoxDecoration(
+            color: Colors.white,
+            borderRadius:
+            BorderRadius.vertical(
+              top: Radius.circular(28),
+            ),
+          ),
+          child: Column(
+            children: [
+              const SizedBox(height: 10),
+
+              Container(
+                width: 42,
+                height: 5,
+                decoration:
+                BoxDecoration(
+                  color:
+                  Colors.grey.shade300,
+                  borderRadius:
+                  BorderRadius.circular(
+                    20,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              const Text(
+                'Select Your District',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight:
+                  FontWeight.w800,
+                  color:
+                  Color(0xFF173A73),
+                ),
+              ),
+
+              const SizedBox(height: 5),
+
+              Text(
+                stateName,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight:
+                  FontWeight.w600,
+                  color:
+                  Color(0xFF657080),
+                ),
+              ),
+
+              const SizedBox(height: 14),
+
+              Expanded(
+                child: ListView.builder(
+                  controller:
+                  scrollController,
+                  itemCount:
+                  districtCount,
+                  itemBuilder: (
+                      context,
+                      index,
+                      ) {
+                    final district =
+                        index + 1;
+
+                    final isSelected =
+                        district ==
+                            selectedDistrict;
+
+                    return ListTile(
+                      contentPadding:
+                      const EdgeInsets
+                          .symmetric(
+                        horizontal: 24,
+                      ),
+                      leading: CircleAvatar(
+                        backgroundColor:
+                        isSelected
+                            ? const Color(
+                          0xFF1565C0,
+                        )
+                            : const Color(
+                          0xFFEAF3FF,
+                        ),
+                        foregroundColor:
+                        isSelected
+                            ? Colors.white
+                            : const Color(
+                          0xFF1565C0,
+                        ),
+                        child: Text(
+                          '$district',
+                          style:
+                          const TextStyle(
+                            fontWeight:
+                            FontWeight
+                                .w700,
+                          ),
+                        ),
                       ),
                       title: Text(
-                        state,
+                        'District $district',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight:
@@ -592,11 +1275,13 @@ class _StatePickerSheetState
                           ),
                         ),
                       ),
-                      trailing: isSelected
+                      trailing:
+                      isSelected
                           ? const Icon(
                         Icons
                             .check_circle_rounded,
-                        color: Color(
+                        color:
+                        Color(
                           0xFF1565C0,
                         ),
                       )
@@ -604,7 +1289,7 @@ class _StatePickerSheetState
                       onTap: () {
                         Navigator.pop(
                           context,
-                          state,
+                          district,
                         );
                       },
                     );

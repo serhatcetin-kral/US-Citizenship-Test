@@ -7,6 +7,7 @@ import '../widgets/banner_ad_widget.dart';
 import '../widgets/flash_card.dart';
 import '../services/speech_settings_service.dart';
 import '../services/study_progress_service.dart';
+import '../services/question_answer_service.dart';
 
 class FlashCardScreen extends StatefulWidget {
   final int categoryId;
@@ -23,15 +24,17 @@ class FlashCardScreen extends StatefulWidget {
       _FlashCardScreenState();
 }
 
-class _FlashCardScreenState
-    extends State<FlashCardScreen> {
+class _FlashCardScreenState extends State<FlashCardScreen> {
   final FlutterTts _flutterTts = FlutterTts();
 
   List<Question> _questions = [];
 
+  List<String> _resolvedAnswers = [];
+
   int _currentIndex = 0;
 
   bool _loading = true;
+  bool _loadingAnswers = true;
   bool _isSpeaking = false;
   bool _showingQuestion = true;
 
@@ -42,6 +45,10 @@ class _FlashCardScreenState
     _initializeTextToSpeech();
     _loadQuestions();
   }
+
+  // ==========================================
+  // TEXT TO SPEECH
+  // ==========================================
 
   Future<void> _initializeTextToSpeech() async {
     final speechRate =
@@ -96,25 +103,90 @@ class _FlashCardScreenState
     });
   }
 
+  // ==========================================
+  // LOAD QUESTIONS
+  // ==========================================
+
   Future<void> _loadQuestions() async {
-    final questions =
-    await QuestionService.loadQuestionsByCategory(
-      widget.categoryId,
-    );
-
-    if (!mounted) return;
-
-    setState(() {
-      _questions = questions;
-      _loading = false;
-    });
-
-    if (_questions.isNotEmpty) {
-      await StudyProgressService.markQuestionStudied(
-        _questions[_currentIndex].id,
+    try {
+      final questions =
+      await QuestionService.loadQuestionsByCategory(
+        widget.categoryId,
       );
+
+      if (!mounted) return;
+
+      setState(() {
+        _questions = questions;
+        _loading = false;
+      });
+
+      if (_questions.isNotEmpty) {
+        await StudyProgressService.markQuestionStudied(
+          _questions[_currentIndex].id,
+        );
+
+        await _loadResolvedAnswers();
+      }
+    } catch (error) {
+      debugPrint(
+        'Flashcard loading error: $error',
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _loading = false;
+      });
     }
   }
+
+  // ==========================================
+  // LOAD FINAL / DYNAMIC ANSWERS
+  // ==========================================
+
+  Future<void> _loadResolvedAnswers() async {
+    if (_questions.isEmpty) {
+      return;
+    }
+
+    if (mounted) {
+      setState(() {
+        _loadingAnswers = true;
+      });
+    }
+
+    try {
+      final answers =
+      await QuestionAnswerService.getAnswers(
+        _questions[_currentIndex],
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _resolvedAnswers = answers;
+        _loadingAnswers = false;
+      });
+    } catch (error) {
+      debugPrint(
+        'Flashcard answer loading error: $error',
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _resolvedAnswers =
+            _questions[_currentIndex].answers;
+
+        _loadingAnswers = false;
+      });
+    }
+  }
+
+  // ==========================================
+  // SPEECH
+  // ==========================================
 
   Future<void> _toggleSpeech() async {
     if (_isSpeaking) {
@@ -122,12 +194,30 @@ class _FlashCardScreenState
       return;
     }
 
+    if (_questions.isEmpty) {
+      return;
+    }
+
     final question =
     _questions[_currentIndex];
 
-    final textToSpeak = _showingQuestion
-        ? question.question
-        : 'Answer. ${question.answers.join('. ')}';
+    final String textToSpeak;
+
+    if (_showingQuestion) {
+      textToSpeak = question.question;
+    } else {
+      if (_loadingAnswers) {
+        return;
+      }
+
+      if (_resolvedAnswers.isNotEmpty) {
+        textToSpeak =
+        'Answer. ${_resolvedAnswers.join('. ')}';
+      } else {
+        textToSpeak =
+        'Current answer information is not available.';
+      }
+    }
 
     final speechRate =
     await SpeechSettingsService.getSpeechRate();
@@ -135,11 +225,18 @@ class _FlashCardScreenState
     final speechPitch =
     await SpeechSettingsService.getSpeechPitch();
 
-    await _flutterTts.setSpeechRate(speechRate);
-    await _flutterTts.setPitch(speechPitch);
+    await _flutterTts.setSpeechRate(
+      speechRate,
+    );
+
+    await _flutterTts.setPitch(
+      speechPitch,
+    );
 
     final result =
-    await _flutterTts.speak(textToSpeak);
+    await _flutterTts.speak(
+      textToSpeak,
+    );
 
     if (result != 1 && mounted) {
       setState(() {
@@ -158,6 +255,10 @@ class _FlashCardScreenState
     });
   }
 
+  // ==========================================
+  // NEXT QUESTION
+  // ==========================================
+
   Future<void> _nextQuestion() async {
     if (_currentIndex >=
         _questions.length - 1) {
@@ -171,12 +272,21 @@ class _FlashCardScreenState
     setState(() {
       _currentIndex++;
       _showingQuestion = true;
+
+      _resolvedAnswers = [];
+      _loadingAnswers = true;
     });
 
     await StudyProgressService.markQuestionStudied(
       _questions[_currentIndex].id,
     );
+
+    await _loadResolvedAnswers();
   }
+
+  // ==========================================
+  // PREVIOUS QUESTION
+  // ==========================================
 
   Future<void> _previousQuestion() async {
     if (_currentIndex <= 0) {
@@ -190,12 +300,21 @@ class _FlashCardScreenState
     setState(() {
       _currentIndex--;
       _showingQuestion = true;
+
+      _resolvedAnswers = [];
+      _loadingAnswers = true;
     });
 
     await StudyProgressService.markQuestionStudied(
       _questions[_currentIndex].id,
     );
+
+    await _loadResolvedAnswers();
   }
+
+  // ==========================================
+  // CARD SIDE
+  // ==========================================
 
   void _handleCardSideChanged(
       bool showingQuestion,
@@ -204,8 +323,11 @@ class _FlashCardScreenState
       _stopSpeech();
     }
 
+    if (!mounted) return;
+
     setState(() {
-      _showingQuestion = showingQuestion;
+      _showingQuestion =
+          showingQuestion;
     });
   }
 
@@ -215,6 +337,10 @@ class _FlashCardScreenState
     super.dispose();
   }
 
+  // ==========================================
+  // BUILD
+  // ==========================================
+
   @override
   Widget build(BuildContext context) {
     if (_loading) {
@@ -222,7 +348,8 @@ class _FlashCardScreenState
         backgroundColor:
         Color(0xFFF7F9FC),
         body: Center(
-          child: CircularProgressIndicator(),
+          child:
+          CircularProgressIndicator(),
         ),
       );
     }
@@ -252,6 +379,17 @@ class _FlashCardScreenState
     final percentage =
     (progress * 100).round();
 
+    final flashCardAnswers =
+    _loadingAnswers
+        ? const [
+      'Loading answer...',
+    ]
+        : _resolvedAnswers.isNotEmpty
+        ? _resolvedAnswers
+        : const [
+      'Current answer is not available.',
+    ];
+
     return Scaffold(
       backgroundColor:
       const Color(0xFFF7F9FC),
@@ -260,7 +398,8 @@ class _FlashCardScreenState
         title: Text(
           widget.categoryName,
           style: const TextStyle(
-            fontWeight: FontWeight.w800,
+            fontWeight:
+            FontWeight.w800,
           ),
         ),
         centerTitle: true,
@@ -465,14 +604,13 @@ class _FlashCardScreenState
                     SizedBox(
                       height: 360,
                       child: FlashCard(
-                        key:
-                        ValueKey(
+                        key: ValueKey(
                           question.id,
                         ),
                         question:
                         question.question,
                         answers:
-                        question.answers,
+                        flashCardAnswers,
                         onSideChanged:
                         _handleCardSideChanged,
                       ),
@@ -495,15 +633,13 @@ class _FlashCardScreenState
                       ),
                       decoration:
                       BoxDecoration(
-                        color:
-                        Colors.white,
+                        color: Colors.white,
                         borderRadius:
                         BorderRadius
                             .circular(
                           30,
                         ),
-                        border:
-                        Border.all(
+                        border: Border.all(
                           color:
                           const Color(
                             0xFFE3E8EF,
@@ -518,7 +654,8 @@ class _FlashCardScreenState
                             Icons
                                 .touch_app_rounded,
                             size: 18,
-                            color: Color(
+                            color:
+                            Color(
                               0xFF7B8794,
                             ),
                           ),
@@ -535,7 +672,8 @@ class _FlashCardScreenState
                               fontWeight:
                               FontWeight
                                   .w600,
-                              color: Color(
+                              color:
+                              Color(
                                 0xFF657080,
                               ),
                             ),
@@ -560,7 +698,10 @@ class _FlashCardScreenState
                       FilledButton
                           .tonalIcon(
                         onPressed:
-                        _toggleSpeech,
+                        _loadingAnswers &&
+                            !_showingQuestion
+                            ? null
+                            : _toggleSpeech,
                         icon: Icon(
                           _isSpeaking
                               ? Icons
@@ -636,7 +777,9 @@ class _FlashCardScreenState
                 border: Border(
                   top: BorderSide(
                     color:
-                    Color(0xFFE8EDF2),
+                    Color(
+                      0xFFE8EDF2,
+                    ),
                   ),
                 ),
               ),
@@ -665,7 +808,8 @@ class _FlashCardScreenState
                               0
                               ? null
                               : _previousQuestion,
-                          icon: const Icon(
+                          icon:
+                          const Icon(
                             Icons
                                 .arrow_back_rounded,
                           ),
@@ -687,7 +831,8 @@ class _FlashCardScreenState
                             ),
                             side:
                             const BorderSide(
-                              color: Color(
+                              color:
+                              Color(
                                 0xFFD8DEE7,
                               ),
                             ),
@@ -718,7 +863,8 @@ class _FlashCardScreenState
                                   1
                               ? _nextQuestion
                               : null,
-                          icon: const Icon(
+                          icon:
+                          const Icon(
                             Icons
                                 .arrow_forward_rounded,
                           ),

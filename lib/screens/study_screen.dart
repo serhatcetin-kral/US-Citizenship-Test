@@ -19,43 +19,42 @@ class _StudyScreenState extends State<StudyScreen> {
       "id": 0,
       "title": "Study All Questions",
       "icon": Icons.menu_book,
-      "count": 100,
     },
     {
       "id": 1,
-      "title": "Principles of American Democracy",
+      "title": "Principles of American Government",
       "icon": Icons.account_balance,
-      "count": 12,
     },
     {
       "id": 2,
       "title": "System of Government",
       "icon": Icons.gavel,
-      "count": 35,
     },
     {
       "id": 3,
       "title": "Rights and Responsibilities",
       "icon": Icons.how_to_vote,
-      "count": 10,
     },
     {
       "id": 4,
       "title": "American History",
       "icon": Icons.history_edu,
-      "count": 30,
     },
     {
       "id": 5,
       "title": "Integrated Civics",
       "icon": Icons.flag,
-      "count": 13,
     },
   ];
 
   Map<int, int> studiedByCategory = {};
+  Map<int, int> totalByCategory = {};
+
   int totalStudied = 0;
+  int totalQuestions = 0;
+
   bool loading = true;
+  String? errorMessage;
 
   @override
   void initState() {
@@ -64,28 +63,67 @@ class _StudyScreenState extends State<StudyScreen> {
   }
 
   Future<void> _loadProgress() async {
-    final List<Question> questions =
-    await QuestionService.loadQuestions();
+    try {
+      debugPrint('Study: loading questions...');
 
-    final Set<int> studiedIds =
-    await StudyProgressService.getStudiedQuestionIds();
+      final List<Question> questions =
+      await QuestionService.loadQuestions();
 
-    final Map<int, int> categoryCounts = {};
+      debugPrint(
+        'Study: questions loaded = ${questions.length}',
+      );
 
-    for (final question in questions) {
-      if (studiedIds.contains(question.id)) {
-        categoryCounts[question.category] =
-            (categoryCounts[question.category] ?? 0) + 1;
+      final Set<int> studiedIds =
+      await StudyProgressService
+          .getStudiedQuestionIds();
+
+      final Map<int, int> categoryStudiedCounts = {};
+      final Map<int, int> categoryTotalCounts = {};
+
+      for (final question in questions) {
+        categoryTotalCounts[question.category] =
+            (categoryTotalCounts[question.category] ?? 0) + 1;
+
+        if (studiedIds.contains(question.id)) {
+          categoryStudiedCounts[question.category] =
+              (categoryStudiedCounts[question.category] ?? 0) + 1;
+        }
       }
+
+      final validQuestionIds =
+      questions.map((question) => question.id).toSet();
+
+      final validStudiedCount =
+          studiedIds.where(validQuestionIds.contains).length;
+
+      if (!mounted) return;
+
+      setState(() {
+        studiedByCategory = categoryStudiedCounts;
+        totalByCategory = categoryTotalCounts;
+
+        totalQuestions = questions.length;
+        totalStudied = validStudiedCount;
+
+        loading = false;
+        errorMessage = null;
+      });
+    } catch (error, stackTrace) {
+      debugPrint(
+        'Study loading error: $error',
+      );
+
+      debugPrintStack(
+        stackTrace: stackTrace,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        loading = false;
+        errorMessage = error.toString();
+      });
     }
-
-    if (!mounted) return;
-
-    setState(() {
-      studiedByCategory = categoryCounts;
-      totalStudied = studiedIds.length;
-      loading = false;
-    });
   }
 
   int _getStudiedCount(int categoryId) {
@@ -96,17 +134,74 @@ class _StudyScreenState extends State<StudyScreen> {
     return studiedByCategory[categoryId] ?? 0;
   }
 
+  int _getTotalCount(int categoryId) {
+    if (categoryId == 0) {
+      return totalQuestions;
+    }
+
+    return totalByCategory[categoryId] ?? 0;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Study"),
+        title: const Text(
+          "Study",
+        ),
         centerTitle: true,
       ),
 
       body: loading
           ? const Center(
         child: CircularProgressIndicator(),
+      )
+          : errorMessage != null
+          ? Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.error_outline_rounded,
+                size: 48,
+                color: Colors.red,
+              ),
+              const SizedBox(height: 14),
+              const Text(
+                'Could not load study questions.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                errorMessage!,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 18),
+              FilledButton.icon(
+                onPressed: () {
+                  setState(() {
+                    loading = true;
+                    errorMessage = null;
+                  });
+
+                  _loadProgress();
+                },
+                icon: const Icon(
+                  Icons.refresh_rounded,
+                ),
+                label: const Text(
+                  'Try Again',
+                ),
+              ),
+            ],
+          ),
+        ),
       )
           : ListView.builder(
         padding: const EdgeInsets.all(15),
@@ -117,55 +212,55 @@ class _StudyScreenState extends State<StudyScreen> {
           final int categoryId =
           item["id"] as int;
 
-          final int totalQuestions =
-          item["count"] as int;
+          final int categoryTotal =
+          _getTotalCount(categoryId);
 
           final int studied =
           _getStudiedCount(categoryId);
 
           final double progress =
-          totalQuestions == 0
+          categoryTotal == 0
               ? 0
-              : studied / totalQuestions;
+              : studied / categoryTotal;
+
           final int percentage =
           (progress * 100).round();
 
           final bool completed =
-              studied >= totalQuestions &&
-                  totalQuestions > 0;
+              studied >= categoryTotal &&
+                  categoryTotal > 0;
 
           return Card(
             elevation: 4,
-            margin:
-            const EdgeInsets.only(bottom: 15),
-
+            margin: const EdgeInsets.only(
+              bottom: 15,
+            ),
             child: Padding(
               padding:
               const EdgeInsets.symmetric(
                 vertical: 6,
               ),
-
               child: ListTile(
                 leading: Icon(
-                  item["icon"],
+                  item["icon"] as IconData,
                   color: Colors.blue,
                   size: 34,
                 ),
-
                 title: Text(
-                  item["title"],
+                  item["title"] as String,
                   style: const TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontWeight:
+                    FontWeight.bold,
                   ),
                 ),
-
                 subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                  CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 4),
 
                     Text(
-                      "$totalQuestions Questions",
+                      "$categoryTotal Questions",
                     ),
 
                     const SizedBox(height: 8),
@@ -173,24 +268,27 @@ class _StudyScreenState extends State<StudyScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: LinearProgressIndicator(
-                            value: progress.clamp(
+                          child:
+                          LinearProgressIndicator(
+                            value:
+                            progress.clamp(
                               0.0,
                               1.0,
                             ),
                             minHeight: 7,
                             borderRadius:
-                            BorderRadius.circular(10),
+                            BorderRadius.circular(
+                              10,
+                            ),
                           ),
                         ),
-
                         const SizedBox(width: 10),
-
                         Text(
                           "$percentage%",
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w600,
+                            fontWeight:
+                            FontWeight.w600,
                             color: completed
                                 ? Colors.green
                                 : Theme.of(context)
@@ -204,33 +302,35 @@ class _StudyScreenState extends State<StudyScreen> {
                     const SizedBox(height: 5),
 
                     Text(
-                      "$studied / $totalQuestions studied",
+                      "$studied / $categoryTotal studied",
                       style: Theme.of(context)
                           .textTheme
                           .bodySmall,
                     ),
                   ],
                 ),
-
                 trailing: completed
                     ? const Icon(
-                  Icons.check_circle_rounded,
+                  Icons
+                      .check_circle_rounded,
                   color: Colors.green,
                   size: 28,
                 )
                     : const Icon(
-                  Icons.arrow_forward_ios,
+                  Icons
+                      .arrow_forward_ios,
                 ),
-
                 onTap: () async {
                   await Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (_) =>
                           QuestionListScreen(
-                            categoryId: categoryId,
+                            categoryId:
+                            categoryId,
                             title:
-                            item["title"] as String,
+                            item["title"]
+                            as String,
                           ),
                     ),
                   );

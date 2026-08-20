@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../services/app_prompt_service.dart';
 import '../../models/question.dart';
 import 'review_incorrect_screen.dart';
-
+import '../../services/question_answer_service.dart';
 class PracticeResultScreen extends StatefulWidget {
   final int score;
   final int totalQuestions;
@@ -27,10 +27,49 @@ class PracticeResultScreen extends StatefulWidget {
 class _PracticeResultScreenState
     extends State<PracticeResultScreen> {
   bool _testRecorded = false;
+  final Map<int, List<String>> _resolvedAnswerMap = {};
 
+  bool _answersLoaded = false;
+  Future<void> _loadResolvedAnswers() async {
+    try {
+      for (final question in widget.questions) {
+        final answers =
+        await QuestionAnswerService.getAnswers(
+          question,
+        );
+
+        _resolvedAnswerMap[question.id] =
+            answers;
+      }
+
+      if (!mounted) return;
+
+      setState(() {
+        _answersLoaded = true;
+      });
+    } catch (error) {
+      debugPrint(
+        'Result answer loading error: $error',
+      );
+
+      // Safe fallback to static answers.
+      for (final question in widget.questions) {
+        _resolvedAnswerMap[question.id] =
+            question.answers;
+      }
+
+      if (!mounted) return;
+
+      setState(() {
+        _answersLoaded = true;
+      });
+    }
+  }
   @override
   void initState() {
     super.initState();
+
+    _loadResolvedAnswers();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _recordCompletedPracticeTest();
@@ -46,7 +85,13 @@ class _PracticeResultScreenState
         return true;
       }
 
-      return !question.answers.contains(userAnswer);
+      final correctAnswers =
+          _resolvedAnswerMap[question.id] ??
+              question.answers;
+
+      return !correctAnswers.contains(
+        userAnswer,
+      );
     }).toList();
   }
 
@@ -415,13 +460,48 @@ class _PracticeResultScreenState
               ),
 
               const SizedBox(height: 26),
+// =====================================
+// CHECKING DYNAMIC ANSWERS
+// =====================================
 
+              if (!_answersLoaded) ...[
+                const Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    mainAxisAlignment:
+                    MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                        ),
+                      ),
+
+                      SizedBox(width: 10),
+
+                      Text(
+                        'Checking your answers...',
+                        style: TextStyle(
+                          color: Color(0xFF657080),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+              ],
               // =====================================
               // REVIEW INCORRECT
               // =====================================
 
-              if (_incorrectQuestions
-                  .isNotEmpty) ...[
+              if (_answersLoaded &&
+                  _incorrectQuestions.isNotEmpty) ...[
                 SizedBox(
                   width: double.infinity,
                   height: 56,

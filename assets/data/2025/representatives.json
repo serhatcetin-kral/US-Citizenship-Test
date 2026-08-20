@@ -1,0 +1,16 @@
+[
+  {
+    "code": "PA",
+    "name": "Pennsylvania",
+    "districts": [
+      {
+        "district": "1",
+        "representative": "Representative Name"
+      },
+      {
+        "district": "2",
+        "representative": "Representative Name"
+      }
+    ]
+  }
+]

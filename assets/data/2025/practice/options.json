@@ -1,0 +1,1028 @@
+[
+  {
+    "questionId": 1,
+    "options": [
+      "Absolute monarchy",
+      "Military dictatorship",
+      "Communist state"
+    ]
+  },
+  {
+    "questionId": 2,
+    "options": [
+      "Declaration of Independence",
+      "Bill of Rights",
+      "Articles of Confederation"
+    ]
+  },
+  {
+    "questionId": 3,
+    "options": [
+      "Creates state governments",
+      "Elects the President",
+      "Controls local elections"
+    ]
+  },
+  {
+    "questionId": 4,
+    "options": [
+      "Only Congress should govern",
+      "The President has all power",
+      "State governments control the federal government"
+    ]
+  },
+  {
+    "questionId": 5,
+    "options": [
+      "Presidential orders",
+      "Supreme Court decisions",
+      "State laws"
+    ]
+  },
+  {
+    "questionId": 6,
+    "options": [
+      "Powers of Congress only",
+      "Powers of the President only",
+      "Rights of state governments only"
+    ]
+  },
+  {
+    "questionId": 7,
+    "options": [
+      "Ten (10)",
+      "Twenty-one (21)",
+      "Thirty-three (33)"
+    ]
+  },
+  {
+    "questionId": 8,
+    "options": [
+      "It created the Supreme Court",
+      "It established the Federal Reserve",
+      "It created political parties"
+    ]
+  },
+  {
+    "questionId": 9,
+    "options": [
+      "Bill of Rights",
+      "Federalist Papers",
+      "Articles of Confederation"
+    ]
+  },
+  {
+    "questionId": 10,
+    "options": [
+      "Absolute monarchy",
+      "Military rule",
+      "Hereditary government"
+    ]
+  },
+  {
+    "questionId": 11,
+    "options": [
+      "U.S. Constitution",
+      "Federalist Papers",
+      "Articles of Confederation"
+    ]
+  },
+  {
+    "questionId": 12,
+    "options": [
+      "Command economy",
+      "Feudal economy",
+      "Monarchical economy"
+    ]
+  },
+  {
+    "questionId": 13,
+    "options": [
+      "Only leaders must obey the law",
+      "The President is above the law",
+      "Congress may ignore the Constitution"
+    ]
+  },
+  {
+    "questionId": 14,
+    "options": [
+      "Gettysburg Address",
+      "Emancipation Proclamation",
+      "Star-Spangled Banner"
+    ]
+  },
+  {
+    "questionId": 15,
+    "options": [
+      "To give all power to Congress",
+      "To eliminate state governments",
+      "To let the President control the courts"
+    ]
+  },
+  {
+    "questionId": 16,
+    "options": [
+      "Federal, state, and local",
+      "President, governor, and mayor",
+      "Senate, military, and police"
+    ]
+  },
+  {
+    "questionId": 17,
+    "options": [
+      "Legislative branch",
+      "Judicial branch",
+      "State branch"
+    ]
+  },
+  {
+    "questionId": 18,
+    "options": [
+      "The President",
+      "The Supreme Court",
+      "State governors"
+    ]
+  },
+  {
+    "questionId": 19,
+    "options": [
+      "President and Vice President",
+      "Supreme Court and Cabinet",
+      "Governors and mayors"
+    ]
+  },
+  {
+    "questionId": 20,
+    "options": [
+      "Appoints state governors",
+      "Runs public schools",
+      "Elects Supreme Court justices directly"
+    ]
+  },
+  {
+    "questionId": 21,
+    "options": [
+      "Fifty (50)",
+      "Two hundred (200)",
+      "Four hundred thirty-five (435)"
+    ]
+  },
+  {
+    "questionId": 22,
+    "options": [
+      "Two (2) years",
+      "Four (4) years",
+      "Eight (8) years"
+    ]
+  },
+  {
+    "questionId": 23,
+    "options": [
+      "The governor of your state",
+      "The mayor of your city",
+      "The Speaker of the House"
+    ]
+  },
+  {
+    "questionId": 24,
+    "options": [
+      "One hundred (100)",
+      "Two hundred (200)",
+      "Five hundred (500)"
+    ]
+  },
+  {
+    "questionId": 25,
+    "options": [
+      "Four (4) years",
+      "Six (6) years",
+      "Eight (8) years"
+    ]
+  },
+
+  {
+    "questionId": 26,
+    "options": [
+      "To give representatives more power than senators",
+      "To make elections less frequent",
+      "To avoid public opinion"
+    ]
+  },
+  {
+    "questionId": 27,
+    "options": [
+      "One (1)",
+      "Three (3)",
+      "Four (4)"
+    ]
+  },
+  {
+    "questionId": 28,
+    "options": [
+      "Because larger states need more power",
+      "Because senators are appointed by governors",
+      "Because the House of Representatives requires it"
+    ]
+  },
+  {
+    "questionId": 29,
+    "options": [
+      "Your state governor",
+      "One of your U.S. senators",
+      "The Speaker of the House"
+    ]
+  },
+  {
+    "questionId": 30,
+    "options": [
+      "The Chief Justice",
+      "The Vice President",
+      "The Secretary of State"
+    ]
+  },
+  {
+    "questionId": 31,
+    "options": [
+      "People in every state",
+      "Only members of Congress",
+      "Only the state government"
+    ]
+  },
+  {
+    "questionId": 32,
+    "options": [
+      "The President",
+      "State governors",
+      "The Supreme Court"
+    ]
+  },
+  {
+    "questionId": 33,
+    "options": [
+      "Everyone in their state",
+      "All U.S. citizens",
+      "Only elected officials"
+    ]
+  },
+  {
+    "questionId": 34,
+    "options": [
+      "The President",
+      "State governors",
+      "The Supreme Court"
+    ]
+  },
+  {
+    "questionId": 35,
+    "options": [
+      "Because some states have more senators",
+      "Because some states are geographically larger",
+      "Because some states are older"
+    ]
+  },
+  {
+    "questionId": 36,
+    "options": [
+      "Two (2) years",
+      "Six (6) years",
+      "Eight (8) years"
+    ]
+  },
+  {
+    "questionId": 37,
+    "options": [
+      "Because of the 10th Amendment",
+      "Because Congress elects the President",
+      "Because presidents serve for life"
+    ]
+  },
+  {
+    "questionId": 38,
+    "options": [
+      "The Speaker of the House",
+      "The Chief Justice",
+      "The Secretary of State"
+    ]
+  },
+  {
+    "questionId": 39,
+    "options": [
+      "The Speaker of the House",
+      "The Attorney General",
+      "The Chief Justice"
+    ]
+  },
+  {
+    "questionId": 40,
+    "options": [
+      "The Speaker of the House",
+      "The Secretary of State",
+      "The Chief Justice"
+    ]
+  },
+  {
+    "questionId": 41,
+    "options": [
+      "Elects members of Congress",
+      "Approves state constitutions",
+      "Runs local school districts"
+    ]
+  },
+  {
+    "questionId": 42,
+    "options": [
+      "The Secretary of Defense",
+      "The Speaker of the House",
+      "The Chief Justice"
+    ]
+  },
+  {
+    "questionId": 43,
+    "options": [
+      "The Chief Justice",
+      "The Speaker of the House",
+      "The Vice President"
+    ]
+  },
+  {
+    "questionId": 44,
+    "options": [
+      "The Supreme Court",
+      "The Senate",
+      "The Vice President"
+    ]
+  },
+  {
+    "questionId": 45,
+    "options": [
+      "The Senate",
+      "The Supreme Court",
+      "State governors"
+    ]
+  },
+  {
+    "questionId": 46,
+    "options": [
+      "The Supreme Court",
+      "State legislatures",
+      "Local governments"
+    ]
+  },
+  {
+    "questionId": 47,
+    "options": [
+      "Writes federal laws",
+      "Elects the President",
+      "Approves state budgets"
+    ]
+  },
+  {
+    "questionId": 48,
+    "options": [
+      "Governor and mayor",
+      "Chief Justice and Speaker of the House",
+      "Senator and representative"
+    ]
+  },
+  {
+    "questionId": 49,
+    "options": [
+      "It selects Supreme Court justices",
+      "It chooses members of Congress",
+      "It determines state governors"
+    ]
+  },
+  {
+    "questionId": 50,
+    "options": [
+      "The President's Cabinet",
+      "The U.S. Senate",
+      "State legislatures"
+    ]
+  },
+  {
+    "questionId": 51,
+    "options": [
+      "Writes federal laws",
+      "Commands the U.S. military",
+      "Collects federal taxes"
+    ]
+  },
+  {
+    "questionId": 52,
+    "options": [
+      "Court of Appeals",
+      "Federal District Court",
+      "State Supreme Court"
+    ]
+  },
+  {
+    "questionId": 53,
+    "options": [
+      "Seven (7)",
+      "Eleven (11)",
+      "Thirteen (13)"
+    ]
+  },
+  {
+    "questionId": 54,
+    "options": [
+      "Three (3)",
+      "Seven (7)",
+      "Nine (9)"
+    ]
+  },
+  {
+    "questionId": 55,
+    "options": [
+      "Four (4) years",
+      "Eight (8) years",
+      "Twelve (12) years"
+    ]
+  },
+  {
+    "questionId": 56,
+    "options": [
+      "To make them follow the President",
+      "To make elections more frequent",
+      "To give Congress control over court decisions"
+    ]
+  },
+  {
+    "questionId": 57,
+    "options": [
+      "The Speaker of the House",
+      "The Attorney General",
+      "The Secretary of State"
+    ]
+  },
+  {
+    "questionId": 58,
+    "options": [
+      "Issue driver's licenses",
+      "Provide public schooling",
+      "Approve local zoning"
+    ]
+  },
+  {
+    "questionId": 59,
+    "options": [
+      "Declare war",
+      "Print paper money",
+      "Make treaties"
+    ]
+  },
+  {
+    "questionId": 60,
+    "options": [
+      "It created the Supreme Court",
+      "It gave the President unlimited power",
+      "It created the Electoral College"
+    ]
+  },
+  {
+    "questionId": 61,
+    "options": [
+      "The President of the United States",
+      "The mayor of your city",
+      "The Speaker of the House"
+    ]
+  },
+  {
+    "questionId": 62,
+    "options": [
+      "Washington, D.C.",
+      "New York City",
+      "Philadelphia"
+    ]
+  },
+  {
+    "questionId": 63,
+    "options": [
+      "Only property owners can vote",
+      "Citizens must pay a federal fee to vote",
+      "Only people over age 25 can vote"
+    ]
+  },
+  {
+    "questionId": 64,
+    "options": [
+      "All permanent residents",
+      "Anyone living in the United States",
+      "Only elected officials"
+    ]
+  },
+  {
+    "questionId": 65,
+    "options": [
+      "The right to avoid paying taxes",
+      "The right to ignore federal laws",
+      "The right to hold federal office without citizenship"
+    ]
+  },
+  {
+    "questionId": 66,
+    "options": [
+      "The President only",
+      "The Supreme Court",
+      "Our state government only"
+    ]
+  },
+  {
+    "questionId": 67,
+    "options": [
+      "Keep loyalty to every foreign country",
+      "Refuse to obey U.S. laws",
+      "Never serve the nation"
+    ]
+  },
+  {
+    "questionId": 68,
+    "options": [
+      "By owning property in the United States",
+      "By paying federal taxes for five years",
+      "By getting a U.S. driver's license"
+    ]
+  },
+  {
+    "questionId": 69,
+    "options": [
+      "Ignore elections",
+      "Refuse to contact elected officials",
+      "Avoid all community organizations"
+    ]
+  },
+  {
+    "questionId": 70,
+    "options": [
+      "Ignore federal laws",
+      "Avoid paying taxes",
+      "Refuse all public service"
+    ]
+  },
+  {
+    "questionId": 71,
+    "options": [
+      "Taxes are optional donations",
+      "Only elected officials must pay them",
+      "Taxes are required only during wartime"
+    ]
+  },
+  {
+    "questionId": 72,
+    "options": [
+      "It is required only after age 30",
+      "It automatically makes someone a soldier",
+      "It is required only for elected officials"
+    ]
+  },
+  {
+    "questionId": 73,
+    "options": [
+      "To establish a monarchy",
+      "To avoid all economic opportunities",
+      "To give up religious freedom"
+    ]
+  },
+  {
+    "questionId": 74,
+    "options": [
+      "British soldiers",
+      "French settlers only",
+      "Spanish soldiers only"
+    ]
+  },
+  {
+    "questionId": 75,
+    "options": [
+      "Europeans",
+      "Australians",
+      "Canadians"
+    ]
+  },
+  {
+    "questionId": 76,
+    "options": [
+      "The Civil War",
+      "The War of 1812",
+      "The Spanish-American War"
+    ]
+  },
+  {
+    "questionId": 77,
+    "options": [
+      "Britain gave the colonies too much self-government",
+      "Americans wanted to establish a monarchy",
+      "Britain ended all colonial taxes"
+    ]
+  },
+  {
+    "questionId": 78,
+    "options": [
+      "George Washington",
+      "Benjamin Franklin",
+      "John Adams"
+    ]
+  },
+  {
+    "questionId": 79,
+    "options": [
+      "July 4, 1787",
+      "September 17, 1787",
+      "July 4, 1812"
+    ]
+  },
+  {
+    "questionId": 80,
+    "options": [
+      "Louisiana Purchase",
+      "Battle of Gettysburg",
+      "War of 1812"
+    ]
+  },
+  {
+    "questionId": 81,
+    "options": [
+      "Ohio",
+      "Kentucky",
+      "Tennessee"
+    ]
+  },
+  {
+    "questionId": 82,
+    "options": [
+      "Declaration of Independence",
+      "Articles of Confederation",
+      "Emancipation Proclamation"
+    ]
+  },
+  {
+    "questionId": 83,
+    "options": [
+      "Thomas Jefferson",
+      "George Washington",
+      "Benjamin Franklin"
+    ]
+  },
+  {
+    "questionId": 84,
+    "options": [
+      "They declared independence from Britain",
+      "They ended the Civil War",
+      "They created the Bill of Rights"
+    ]
+  },
+  {
+    "questionId": 85,
+    "options": [
+      "Commander of the Confederate Army",
+      "16th President of the United States",
+      "Chief Justice of the Supreme Court"
+    ]
+  },
+  {
+    "questionId": 86,
+    "options": [
+      "Wrote the Emancipation Proclamation",
+      "First Secretary of the Treasury",
+      "16th President of the United States"
+    ]
+  },
+  {
+    "questionId": 87,
+    "options": [
+      "First President of the United States",
+      "16th President of the United States",
+      "First Secretary of the Treasury"
+    ]
+  },
+  {
+    "questionId": 88,
+    "options": [
+      "First President of the United States",
+      "Writer of the Declaration of Independence",
+      "First Secretary of the Treasury"
+    ]
+  },
+  {
+    "questionId": 89,
+    "options": [
+      "16th President of the United States",
+      "Commander of the Confederate Army",
+      "Writer of the Emancipation Proclamation"
+    ]
+  },
+  {
+    "questionId": 90,
+    "options": [
+      "Alaska Territory",
+      "Florida Territory",
+      "Oregon Territory"
+    ]
+  },
+  {
+    "questionId": 91,
+    "options": [
+      "World War I",
+      "World War II",
+      "Korean War"
+    ]
+  },
+  {
+    "questionId": 92,
+    "options": [
+      "Revolutionary War",
+      "War of 1812",
+      "Spanish-American War"
+    ]
+  },
+  {
+    "questionId": 93,
+    "options": [
+      "Boston Tea Party",
+      "Battle of Yorktown",
+      "Louisiana Purchase"
+    ]
+  },
+  {
+    "questionId": 94,
+    "options": [
+      "First President of the United States",
+      "Writer of the Declaration of Independence",
+      "First Secretary of the Treasury"
+    ]
+  },
+  {
+    "questionId": 95,
+    "options": [
+      "Declared independence from Britain",
+      "Created the U.S. Constitution",
+      "Gave women the right to vote"
+    ]
+  },
+  {
+    "questionId": 96,
+    "options": [
+      "Revolutionary War",
+      "War of 1812",
+      "Spanish-American War"
+    ]
+  },
+  {
+    "questionId": 97,
+    "options": [
+      "10th Amendment",
+      "15th Amendment",
+      "19th Amendment"
+    ]
+  },
+  {
+    "questionId": 98,
+    "options": [
+      "Before the Civil War",
+      "After World War I",
+      "With the 19th Amendment"
+    ]
+  },
+  {
+    "questionId": 99,
+    "options": [
+      "George Washington",
+      "Alexander Hamilton",
+      "Thomas Jefferson"
+    ]
+  },
+  {
+    "questionId": 100,
+    "options": [
+      "American Revolutionary War",
+      "War of 1812",
+      "Civil War"
+    ]
+  },
+  {
+    "questionId": 101,
+    "options": [
+      "Because Japan attacked Pearl Harbor",
+      "To stop the spread of communism in Korea",
+      "To force the Iraqi military from Kuwait"
+    ]
+  },
+  {
+    "questionId": 102,
+    "options": [
+      "1870",
+      "1945",
+      "1965"
+    ]
+  },
+  {
+    "questionId": 103,
+    "options": [
+      "A war between the North and South",
+      "A period of rapid economic growth",
+      "A conflict between the United States and Soviet Union"
+    ]
+  },
+  {
+    "questionId": 104,
+    "options": [
+      "1914",
+      "1941",
+      "1950"
+    ]
+  },
+  {
+    "questionId": 105,
+    "options": [
+      "Abraham Lincoln",
+      "Woodrow Wilson",
+      "Dwight Eisenhower"
+    ]
+  },
+  {
+    "questionId": 106,
+    "options": [
+      "Germany attacked U.S. civilian ships",
+      "To stop communism in Korea",
+      "To force Iraqi forces out of Kuwait"
+    ]
+  },
+  {
+    "questionId": 107,
+    "options": [
+      "Writer of the Declaration of Independence",
+      "President during the Civil War",
+      "First Secretary of the Treasury"
+    ]
+  },
+  {
+    "questionId": 108,
+    "options": [
+      "Great Britain",
+      "Germany",
+      "Japan"
+    ]
+  },
+  {
+    "questionId": 109,
+    "options": [
+      "British taxation",
+      "Slavery in the colonies",
+      "Westward expansion"
+    ]
+  },
+  {
+    "questionId": 110,
+    "options": [
+      "To gain independence from Britain",
+      "To end slavery",
+      "To force Iraq out of Kuwait"
+    ]
+  },
+  {
+    "questionId": 111,
+    "options": [
+      "To gain independence from Britain",
+      "To end the Great Depression",
+      "To force Iraq out of Kuwait"
+    ]
+  },
+  {
+    "questionId": 112,
+    "options": [
+      "Fought to increase British control",
+      "Created the Electoral College",
+      "Ended the American Revolution"
+    ]
+  },
+  {
+    "questionId": 113,
+    "options": [
+      "Led the Continental Army",
+      "Wrote the Declaration of Independence",
+      "Created the Interstate Highway System"
+    ]
+  },
+  {
+    "questionId": 114,
+    "options": [
+      "To stop the spread of communism in Korea",
+      "To gain independence from Britain",
+      "To enter World War II"
+    ]
+  },
+  {
+    "questionId": 115,
+    "options": [
+      "The United States entered World War II",
+      "The Civil War began",
+      "The Soviet Union collapsed"
+    ]
+  },
+  {
+    "questionId": 116,
+    "options": [
+      "American Revolution",
+      "Civil War",
+      "Spanish-American War"
+    ]
+  },
+  {
+    "questionId": 117,
+    "options": [
+      "Romans",
+      "Vikings",
+      "Saxons"
+    ]
+  },
+  {
+    "questionId": 118,
+    "options": [
+      "Magna Carta",
+      "Roman Senate",
+      "Feudalism"
+    ]
+  },
+  {
+    "questionId": 119,
+    "options": [
+      "New York City",
+      "Philadelphia",
+      "Boston"
+    ]
+  },
+  {
+    "questionId": 120,
+    "options": [
+      "Washington, D.C.",
+      "Boston Harbor",
+      "Philadelphia"
+    ]
+  },
+  {
+    "questionId": 121,
+    "options": [
+      "Because there are 13 amendments",
+      "Because there are 13 branches of government",
+      "Because there were 13 presidents at independence"
+    ]
+  },
+  {
+    "questionId": 122,
+    "options": [
+      "Because there are 50 senators",
+      "Because there are 50 amendments",
+      "Because there are 50 federal courts"
+    ]
+  },
+  {
+    "questionId": 123,
+    "options": [
+      "America the Beautiful",
+      "God Bless America",
+      "My Country, 'Tis of Thee"
+    ]
+  },
+  {
+    "questionId": 124,
+    "options": [
+      "Liberty and justice for all",
+      "In God We Trust",
+      "Life, liberty, and happiness"
+    ]
+  },
+  {
+    "questionId": 125,
+    "options": [
+      "A holiday honoring military veterans",
+      "A holiday honoring soldiers who died in service",
+      "A holiday celebrating the Constitution"
+    ]
+  },
+  {
+    "questionId": 126,
+    "options": [
+      "Election Day",
+      "Super Bowl Sunday",
+      "Halloween"
+    ]
+  },
+  {
+    "questionId": 127,
+    "options": [
+      "A holiday honoring all current elected officials",
+      "A holiday celebrating U.S. independence",
+      "A holiday honoring people who served in the military"
+    ]
+  },
+  {
+    "questionId": 128,
+    "options": [
+      "A holiday celebrating U.S. independence",
+      "A holiday honoring only presidents",
+      "A holiday honoring soldiers who died in military service"
+    ]
+  }
+
+]

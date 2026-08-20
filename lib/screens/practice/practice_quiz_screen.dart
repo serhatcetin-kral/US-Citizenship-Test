@@ -7,7 +7,7 @@ import '../../services/question_service.dart';
 import '../../services/statistics_service.dart';
 import '../../widgets/banner_ad_widget.dart';
 import 'practice_result_screen.dart';
-
+import '../../services/question_answer_service.dart';
 class PracticeQuizScreen extends StatefulWidget {
   final int totalQuestions;
 
@@ -29,6 +29,7 @@ class _PracticeQuizScreenState
   Map<int, PracticeOption> optionMap = {};
 
   final Map<int, List<String>> shuffledOptionMap = {};
+  final Map<int, List<String>> resolvedAnswerMap = {};
 
   int currentIndex = 0;
   String? selectedOption;
@@ -85,15 +86,52 @@ class _PracticeQuizScreenState
           .toList();
 
       for (final question in selectedQuestions) {
-        final options = List<String>.from(
+        final baseOptions = List<String>.from(
           loadedOptions[question.id]?.options ?? [],
         );
 
-        options.shuffle();
+        final resolvedAnswers =
+        await QuestionAnswerService.getAnswers(
+          question,
+        );
 
-        shuffledOptionMap[question.id] = options;
+        resolvedAnswerMap[question.id] =
+            resolvedAnswers;
+
+        final List<String> finalOptions = [];
+
+        // Use one valid USCIS answer as the visible
+        // correct option for this multiple-choice question.
+        if (resolvedAnswers.isNotEmpty) {
+          finalOptions.add(
+            resolvedAnswers.first,
+          );
+        }
+
+        // Add distractors from options.json.
+        for (final option in baseOptions) {
+          if (finalOptions.length >= 4) {
+            break;
+          }
+
+          // Do not add another official correct answer
+          // as a distractor.
+          if (resolvedAnswers.contains(option)) {
+            continue;
+          }
+
+          if (!finalOptions.contains(option)) {
+            finalOptions.add(option);
+          }
+        }
+
+        // If the options file happens to contain fewer
+        // than 4 choices, keep what is available.
+        finalOptions.shuffle();
+
+        shuffledOptionMap[question.id] =
+            finalOptions;
       }
-
       if (!mounted) return;
 
       setState(() {
@@ -135,8 +173,14 @@ class _PracticeQuizScreenState
     final question =
     questions[currentIndex];
 
+    final correctAnswers =
+        resolvedAnswerMap[question.id] ??
+            question.answers;
+
     final isCorrect =
-    question.answers.contains(selectedOption);
+    correctAnswers.contains(
+      selectedOption,
+    );
 
     setState(() {
       answered = true;
@@ -226,10 +270,15 @@ class _PracticeQuizScreenState
     final percentage =
     (progress * 100).round();
 
+    final correctAnswers =
+        resolvedAnswerMap[question.id] ??
+            question.answers;
+
     final selectedIsCorrect =
         selectedOption != null &&
-            question.answers
-                .contains(selectedOption);
+            correctAnswers.contains(
+              selectedOption,
+            );
 
     return Scaffold(
       backgroundColor:
@@ -467,6 +516,51 @@ class _PracticeQuizScreenState
                               ),
                             ),
                           ),
+                          if (question.requiredAnswerCount > 1) ...[
+                            const SizedBox(height: 16),
+
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 11,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFFF7E6),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: const Color(0xFFFFD58A),
+                                ),
+                              ),
+                              child: Row(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                                children: [
+                                  const Icon(
+                                    Icons.info_outline_rounded,
+                                    color: Color(0xFFE58A00),
+                                    size: 20,
+                                  ),
+
+                                  const SizedBox(width: 9),
+
+                                  Expanded(
+                                    child: Text(
+                                      'On the USCIS test, you must give '
+                                          '${question.requiredAnswerCount} '
+                                          'answers for this question.',
+                                      style: const TextStyle(
+                                        fontSize: 13.5,
+                                        height: 1.35,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFF805600),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -508,7 +602,7 @@ class _PracticeQuizScreenState
                             65 + index,
                           ),
                           correctAnswers:
-                          question.answers,
+                          correctAnswers,
                         );
                       },
                     ),

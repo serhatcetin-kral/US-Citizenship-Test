@@ -62,6 +62,10 @@ flutter:
     - assets/data/practice/options.json
     - assets/images/citizenship_home_header.png
     - assets/images/
+    - assets/data/
+    - assets/data/official/
+    - assets/data/practice/
+    - assets/data/2025/
 
 
 
