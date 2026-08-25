@@ -8,6 +8,7 @@ import '../../services/statistics_service.dart';
 import '../../widgets/banner_ad_widget.dart';
 import 'practice_result_screen.dart';
 import '../../services/question_answer_service.dart';
+
 class PracticeQuizScreen extends StatefulWidget {
   final int totalQuestions;
 
@@ -24,6 +25,7 @@ class PracticeQuizScreen extends StatefulWidget {
 class _PracticeQuizScreenState
     extends State<PracticeQuizScreen> {
   bool loading = true;
+  bool preparingQuestion = false;
 
   List<Question> questions = [];
   Map<int, PracticeOption> optionMap = {};
@@ -43,6 +45,10 @@ class _PracticeQuizScreenState
     super.initState();
     loadPracticeData();
   }
+
+  // ==========================================
+  // LOAD PRACTICE DATA
+  // ==========================================
 
   Future<void> loadPracticeData() async {
     try {
@@ -85,58 +91,23 @@ class _PracticeQuizScreenState
           .take(actualQuestionCount)
           .toList();
 
-      for (final question in selectedQuestions) {
-        final baseOptions = List<String>.from(
-          loadedOptions[question.id]?.options ?? [],
-        );
-
-        final resolvedAnswers =
-        await QuestionAnswerService.getAnswers(
-          question,
-        );
-
-        resolvedAnswerMap[question.id] =
-            resolvedAnswers;
-
-        final List<String> finalOptions = [];
-
-        // Use one valid USCIS answer as the visible
-        // correct option for this multiple-choice question.
-        if (resolvedAnswers.isNotEmpty) {
-          finalOptions.add(
-            resolvedAnswers.first,
-          );
-        }
-
-        // Add distractors from options.json.
-        for (final option in baseOptions) {
-          if (finalOptions.length >= 4) {
-            break;
-          }
-
-          // Do not add another official correct answer
-          // as a distractor.
-          if (resolvedAnswers.contains(option)) {
-            continue;
-          }
-
-          if (!finalOptions.contains(option)) {
-            finalOptions.add(option);
-          }
-        }
-
-        // If the options file happens to contain fewer
-        // than 4 choices, keep what is available.
-        finalOptions.shuffle();
-
-        shuffledOptionMap[question.id] =
-            finalOptions;
-      }
       if (!mounted) return;
 
       setState(() {
         questions = selectedQuestions;
         optionMap = loadedOptions;
+      });
+
+      // Prepare only the first question.
+      if (selectedQuestions.isNotEmpty) {
+        await _prepareQuestion(
+          selectedQuestions.first,
+        );
+      }
+
+      if (!mounted) return;
+
+      setState(() {
         loading = false;
       });
 
@@ -164,6 +135,66 @@ class _PracticeQuizScreenState
       });
     }
   }
+
+  // ==========================================
+  // PREPARE ONE QUESTION
+  // ==========================================
+
+  Future<void> _prepareQuestion(
+      Question question,
+      ) async {
+    if (shuffledOptionMap.containsKey(question.id) &&
+        resolvedAnswerMap.containsKey(question.id)) {
+      return;
+    }
+
+    final baseOptions = List<String>.from(
+      optionMap[question.id]?.options ?? [],
+    );
+
+    final resolvedAnswers =
+    await QuestionAnswerService.getAnswers(
+      question,
+    );
+
+    resolvedAnswerMap[question.id] =
+        resolvedAnswers;
+
+    final List<String> finalOptions = [];
+
+    // Add one valid correct answer.
+    if (resolvedAnswers.isNotEmpty) {
+      finalOptions.add(
+        resolvedAnswers.first,
+      );
+    }
+
+    // Add distractors.
+    for (final option in baseOptions) {
+      if (finalOptions.length >= 4) {
+        break;
+      }
+
+      // Do not add another valid correct answer
+      // as an incorrect choice.
+      if (resolvedAnswers.contains(option)) {
+        continue;
+      }
+
+      if (!finalOptions.contains(option)) {
+        finalOptions.add(option);
+      }
+    }
+
+    finalOptions.shuffle();
+
+    shuffledOptionMap[question.id] =
+        finalOptions;
+  }
+
+  // ==========================================
+  // SUBMIT ANSWER
+  // ==========================================
 
   void submitAnswer() {
     if (selectedOption == null || answered) {
@@ -194,21 +225,72 @@ class _PracticeQuizScreenState
     });
   }
 
-  void nextQuestion() {
-    if (!answered) return;
+  // ==========================================
+  // NEXT QUESTION
+  // ==========================================
 
-    if (currentIndex ==
-        questions.length - 1) {
-      showResult();
+  Future<void> nextQuestion() async {
+    if (!answered ||
+        preparingQuestion) {
       return;
     }
 
+    if (currentIndex ==
+        questions.length - 1) {
+      await showResult();
+      return;
+    }
+
+    final nextIndex =
+        currentIndex + 1;
+
+    if (!mounted) return;
+
     setState(() {
-      currentIndex++;
-      selectedOption = null;
-      answered = false;
+      preparingQuestion = true;
     });
+
+    try {
+      await _prepareQuestion(
+        questions[nextIndex],
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        currentIndex = nextIndex;
+        selectedOption = null;
+        answered = false;
+        preparingQuestion = false;
+      });
+    } catch (error, stackTrace) {
+      debugPrint(
+        'Next question loading error: $error',
+      );
+
+      debugPrintStack(
+        stackTrace: stackTrace,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        preparingQuestion = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Could not load the next question.',
+          ),
+        ),
+      );
+    }
   }
+
+  // ==========================================
+  // SHOW RESULT
+  // ==========================================
 
   Future<void> showResult() async {
     await StatisticsService.saveQuizResult(
@@ -233,6 +315,10 @@ class _PracticeQuizScreenState
     );
   }
 
+  // ==========================================
+  // BUILD
+  // ==========================================
+
   @override
   Widget build(BuildContext context) {
     if (loading) {
@@ -240,8 +326,26 @@ class _PracticeQuizScreenState
         backgroundColor:
         Color(0xFFF7F9FC),
         body: Center(
-          child:
-          CircularProgressIndicator(),
+          child: Column(
+            mainAxisSize:
+            MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(),
+
+              SizedBox(height: 14),
+
+              Text(
+                'Preparing your practice test...',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight:
+                  FontWeight.w600,
+                  color:
+                  Color(0xFF657080),
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -516,44 +620,79 @@ class _PracticeQuizScreenState
                               ),
                             ),
                           ),
-                          if (question.requiredAnswerCount > 1) ...[
-                            const SizedBox(height: 16),
+
+                          if (question
+                              .requiredAnswerCount >
+                              1) ...[
+                            const SizedBox(
+                              height: 16,
+                            ),
 
                             Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
+                              width:
+                              double.infinity,
+                              padding:
+                              const EdgeInsets
+                                  .symmetric(
                                 horizontal: 14,
                                 vertical: 11,
                               ),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFFFF7E6),
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: const Color(0xFFFFD58A),
+                              decoration:
+                              BoxDecoration(
+                                color:
+                                const Color(
+                                  0xFFFFF7E6,
+                                ),
+                                borderRadius:
+                                BorderRadius
+                                    .circular(
+                                  14,
+                                ),
+                                border:
+                                Border.all(
+                                  color:
+                                  const Color(
+                                    0xFFFFD58A,
+                                  ),
                                 ),
                               ),
                               child: Row(
                                 crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                                CrossAxisAlignment
+                                    .start,
                                 children: [
                                   const Icon(
-                                    Icons.info_outline_rounded,
-                                    color: Color(0xFFE58A00),
+                                    Icons
+                                        .info_outline_rounded,
+                                    color:
+                                    Color(
+                                      0xFFE58A00,
+                                    ),
                                     size: 20,
                                   ),
 
-                                  const SizedBox(width: 9),
+                                  const SizedBox(
+                                    width: 9,
+                                  ),
 
                                   Expanded(
                                     child: Text(
                                       'On the USCIS test, you must give '
                                           '${question.requiredAnswerCount} '
                                           'answers for this question.',
-                                      style: const TextStyle(
-                                        fontSize: 13.5,
-                                        height: 1.35,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFF805600),
+                                      style:
+                                      const TextStyle(
+                                        fontSize:
+                                        13.5,
+                                        height:
+                                        1.35,
+                                        fontWeight:
+                                        FontWeight
+                                            .w600,
+                                        color:
+                                        Color(
+                                          0xFF805600,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -669,7 +808,8 @@ class _PracticeQuizScreenState
                                     : 'Not quite. The correct answer is highlighted above.',
                                 style:
                                 TextStyle(
-                                  fontSize: 13.5,
+                                  fontSize:
+                                  13.5,
                                   fontWeight:
                                   FontWeight
                                       .w700,
@@ -712,7 +852,9 @@ class _PracticeQuizScreenState
                 border: Border(
                   top: BorderSide(
                     color:
-                    Color(0xFFE9EDF2),
+                    Color(
+                      0xFFE9EDF2,
+                    ),
                   ),
                 ),
               ),
@@ -733,8 +875,9 @@ class _PracticeQuizScreenState
                     child:
                     FilledButton(
                       onPressed:
-                      selectedOption ==
-                          null
+                      preparingQuestion ||
+                          selectedOption ==
+                              null
                           ? null
                           : answered
                           ? nextQuestion
@@ -765,7 +908,44 @@ class _PracticeQuizScreenState
                           ),
                         ),
                       ),
-                      child: Row(
+                      child:
+                      preparingQuestion
+                          ? const Row(
+                        mainAxisAlignment:
+                        MainAxisAlignment
+                            .center,
+                        children: [
+                          SizedBox(
+                            width:
+                            20,
+                            height:
+                            20,
+                            child:
+                            CircularProgressIndicator(
+                              strokeWidth:
+                              2.5,
+                              color:
+                              Colors.white,
+                            ),
+                          ),
+                          SizedBox(
+                            width:
+                            12,
+                          ),
+                          Text(
+                            'Loading Next Question...',
+                            style:
+                            TextStyle(
+                              fontSize:
+                              16,
+                              fontWeight:
+                              FontWeight
+                                  .w700,
+                            ),
+                          ),
+                        ],
+                      )
+                          : Row(
                         mainAxisAlignment:
                         MainAxisAlignment
                             .center,
@@ -773,15 +953,15 @@ class _PracticeQuizScreenState
                           Text(
                             answered
                                 ? currentIndex ==
-                                questions
-                                    .length -
+                                questions.length -
                                     1
                                 ? 'See Results'
                                 : 'Next Question'
                                 : 'Submit Answer',
                             style:
                             const TextStyle(
-                              fontSize: 17,
+                              fontSize:
+                              17,
                               fontWeight:
                               FontWeight
                                   .w700,
@@ -789,14 +969,14 @@ class _PracticeQuizScreenState
                           ),
 
                           const SizedBox(
-                            width: 7,
+                            width:
+                            7,
                           ),
 
                           Icon(
                             answered
                                 ? currentIndex ==
-                                questions
-                                    .length -
+                                questions.length -
                                     1
                                 ? Icons
                                 .emoji_events_rounded
@@ -804,7 +984,8 @@ class _PracticeQuizScreenState
                                 .arrow_forward_rounded
                                 : Icons
                                 .check_rounded,
-                            size: 21,
+                            size:
+                            21,
                           ),
                         ],
                       ),
@@ -925,7 +1106,8 @@ class _PracticeQuizScreenState
           BorderRadius.circular(
             18,
           ),
-          onTap: answered
+          onTap: answered ||
+              preparingQuestion
               ? null
               : () {
             setState(() {
