@@ -8,7 +8,7 @@ class StateOfficialService {
       'assets/data/2025/state_officials.json';
 
   static const String _stateInfoPath =
-      'assets/data/state.json';
+      'assets/data/official/state.json';
 
   static const String _selectedStateKey =
       'selected_state';

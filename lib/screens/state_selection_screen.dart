@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'home_screen.dart';
 import '../widgets/banner_ad_widget.dart';
-
+import 'package:url_launcher/url_launcher.dart';
 class StateSelectionScreen extends StatefulWidget {
   final bool isChangingState;
 
@@ -76,6 +76,44 @@ class _StateSelectionScreenState
     'Wisconsin',
     'Wyoming',
   ];
+  Future<void> _findMyDistrict() async {
+    final Uri url = Uri.parse(
+      'https://www.house.gov/representatives/find-your-representative',
+    );
+
+    try {
+      final bool opened = await launchUrl(
+        url,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!opened && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Could not open the official U.S. House district finder.',
+            ),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    } catch (error) {
+      debugPrint(
+        'District finder error: $error',
+      );
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Could not open the district finder.',
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
 
   // ==========================================
   // CONGRESSIONAL DISTRICT COUNTS
@@ -346,12 +384,10 @@ class _StateSelectionScreenState
       Colors.transparent,
       builder: (context) {
         return _DistrictPickerSheet(
-          districtCount:
-          districtCount,
-          selectedDistrict:
-          selectedDistrict,
-          stateName:
-          selectedState!,
+          districtCount: districtCount,
+          selectedDistrict: selectedDistrict,
+          stateName: selectedState!,
+          onFindDistrict: _findMyDistrict,
         );
       },
     );
@@ -1132,11 +1168,13 @@ class _DistrictPickerSheet
   final int districtCount;
   final int? selectedDistrict;
   final String stateName;
+  final VoidCallback onFindDistrict;
 
   const _DistrictPickerSheet({
     required this.districtCount,
     required this.selectedDistrict,
     required this.stateName,
+    required this.onFindDistrict,
   });
 
   @override
@@ -1198,104 +1236,167 @@ class _DistrictPickerSheet
                 stateName,
                 style: const TextStyle(
                   fontSize: 14,
-                  fontWeight:
-                  FontWeight.w600,
-                  color:
-                  Color(0xFF657080),
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF657080),
                 ),
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 6),
 
-              Expanded(
-                child: ListView.builder(
-                  controller:
-                  scrollController,
-                  itemCount:
-                  districtCount,
-                  itemBuilder: (
-                      context,
-                      index,
-                      ) {
-                    final district =
-                        index + 1;
+              TextButton.icon(
+                onPressed: onFindDistrict,
+                icon: const Icon(
+                  Icons.location_searching_rounded,
+                  size: 19,
+                ),
+                label: const Text(
+                  'Not sure? Find My District',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFF1565C0),
+                ),
+              ),
 
-                    final isSelected =
-                        district ==
-                            selectedDistrict;
+              const SizedBox(height: 6),
 
-                    return ListTile(
-                      contentPadding:
-                      const EdgeInsets
-                          .symmetric(
-                        horizontal: 24,
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+            ),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEAF3FF),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                  color: const Color(0xFFC5DCF7),
+                ),
+              ),
+              child: Column(
+                children: [
+                  const Row(
+                    children: [
+                      Icon(
+                        Icons.location_searching_rounded,
+                        color: Color(0xFF1565C0),
+                        size: 24,
                       ),
-                      leading: CircleAvatar(
-                        backgroundColor:
-                        isSelected
-                            ? const Color(
-                          0xFF1565C0,
-                        )
-                            : const Color(
-                          0xFFEAF3FF,
-                        ),
-                        foregroundColor:
-                        isSelected
-                            ? Colors.white
-                            : const Color(
-                          0xFF1565C0,
-                        ),
+                      SizedBox(width: 10),
+                      Expanded(
                         child: Text(
-                          '$district',
-                          style:
-                          const TextStyle(
-                            fontWeight:
-                            FontWeight
-                                .w700,
+                          'Not sure which district you live in?',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                            color: Color(0xFF173A73),
                           ),
                         ),
                       ),
-                      title: Text(
-                        'District $district',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight:
-                          isSelected
-                              ? FontWeight
-                              .w700
-                              : FontWeight
-                              .w500,
-                          color:
-                          isSelected
-                              ? const Color(
-                            0xFF1565C0,
-                          )
-                              : const Color(
-                            0xFF202124,
-                          ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Use the official U.S. House lookup, then return here and select your district.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      height: 1.35,
+                      color: Color(0xFF536176),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: onFindDistrict,
+                      icon: const Icon(
+                        Icons.open_in_new_rounded,
+                      ),
+                      label: const Text(
+                        'Find My District',
+                      ),
+                      style: FilledButton.styleFrom(
+                        backgroundColor:
+                        const Color(0xFF1565C0),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                          BorderRadius.circular(14),
                         ),
                       ),
-                      trailing:
-                      isSelected
-                          ? const Icon(
-                        Icons
-                            .check_circle_rounded,
-                        color:
-                        Color(
-                          0xFF1565C0,
-                        ),
-                      )
-                          : null,
-                      onTap: () {
-                        Navigator.pop(
-                          context,
-                          district,
-                        );
-                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          Expanded(
+            child: ListView.builder(
+              controller: scrollController,
+              itemCount: districtCount,
+              itemBuilder: (
+                  context,
+                  index,
+                  ) {
+                final district = index + 1;
+
+                final isSelected =
+                    district == selectedDistrict;
+
+                return ListTile(
+                  contentPadding:
+                  const EdgeInsets.symmetric(
+                    horizontal: 24,
+                  ),
+                  leading: CircleAvatar(
+                    backgroundColor: isSelected
+                        ? const Color(0xFF1565C0)
+                        : const Color(0xFFEAF3FF),
+                    foregroundColor: isSelected
+                        ? Colors.white
+                        : const Color(0xFF1565C0),
+                    child: Text(
+                      '$district',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  title: Text(
+                    'District $district',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      color: isSelected
+                          ? const Color(0xFF1565C0)
+                          : const Color(0xFF202124),
+                    ),
+                  ),
+                  trailing: isSelected
+                      ? const Icon(
+                    Icons.check_circle_rounded,
+                    color: Color(0xFF1565C0),
+                  )
+                      : null,
+                  onTap: () {
+                    Navigator.pop(
+                      context,
+                      district,
                     );
                   },
-                ),
-              ),
+                );
+              },
+            ),
+          ),
             ],
           ),
         );

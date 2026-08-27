@@ -11,7 +11,7 @@ class RepresentativeService {
       'selected_state';
 
   static const String _selectedDistrictKey =
-      'selected_congressional_district';
+      'selected_district';
 
   // ==========================================
   // LOAD REPRESENTATIVES DATA
@@ -36,7 +36,9 @@ class RepresentativeService {
     return decoded
         .map(
           (item) =>
-      Map<String, dynamic>.from(item),
+      Map<String, dynamic>.from(
+        item,
+      ),
     )
         .toList();
   }
@@ -58,12 +60,11 @@ class RepresentativeService {
   // GET SELECTED DISTRICT
   // ==========================================
 
-  static Future<String?>
-  getSelectedDistrict() async {
+  static Future<int?> getSelectedDistrict() async {
     final prefs =
     await SharedPreferences.getInstance();
 
-    return prefs.getString(
+    return prefs.getInt(
       _selectedDistrictKey,
     );
   }
@@ -73,24 +74,22 @@ class RepresentativeService {
   // ==========================================
 
   static Future<void> saveSelectedDistrict(
-      String district,
+      int district,
       ) async {
     final prefs =
     await SharedPreferences.getInstance();
 
-    await prefs.setString(
+    await prefs.setInt(
       _selectedDistrictKey,
       district,
     );
   }
 
   // ==========================================
-  // CLEAR DISTRICT
-  // Useful when user changes state
+  // CLEAR SELECTED DISTRICT
   // ==========================================
 
-  static Future<void>
-  clearSelectedDistrict() async {
+  static Future<void> clearSelectedDistrict() async {
     final prefs =
     await SharedPreferences.getInstance();
 
@@ -129,7 +128,7 @@ class RepresentativeService {
   // GET AVAILABLE DISTRICTS
   // ==========================================
 
-  static Future<List<String>>
+  static Future<List<int>>
   getAvailableDistricts() async {
     final state =
     await _getStateRecord();
@@ -145,13 +144,28 @@ class RepresentativeService {
       return [];
     }
 
-    return districts.map((item) {
-      final district =
-      Map<String, dynamic>.from(item);
+    final List<int> result = [];
 
-      return district['district']
-          .toString();
-    }).toList();
+    for (final item in districts) {
+      final district =
+      Map<String, dynamic>.from(
+        item,
+      );
+
+      final districtNumber =
+      int.tryParse(
+        district['district']
+            .toString(),
+      );
+
+      if (districtNumber != null) {
+        result.add(
+          districtNumber,
+        );
+      }
+    }
+
+    return result;
   }
 
   // ==========================================
@@ -180,9 +194,17 @@ class RepresentativeService {
 
     for (final item in districts) {
       final district =
-      Map<String, dynamic>.from(item);
+      Map<String, dynamic>.from(
+        item,
+      );
 
-      if (district['district'].toString() ==
+      final districtNumber =
+      int.tryParse(
+        district['district']
+            .toString(),
+      );
+
+      if (districtNumber ==
           selectedDistrict) {
         final representative =
         district['representative'];
@@ -191,7 +213,7 @@ class RepresentativeService {
             representative
                 .trim()
                 .isNotEmpty) {
-          return representative;
+          return representative.trim();
         }
       }
     }
