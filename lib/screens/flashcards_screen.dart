@@ -620,71 +620,7 @@ class _FlashCardScreenState extends State<FlashCardScreen> {
                       height: 14,
                     ),
 
-                    // ==========================
-                    // FLIP TIP
-                    // ==========================
 
-                    Container(
-                      padding:
-                      const EdgeInsets
-                          .symmetric(
-                        horizontal: 14,
-                        vertical: 9,
-                      ),
-                      decoration:
-                      BoxDecoration(
-                        color: Colors.white,
-                        borderRadius:
-                        BorderRadius
-                            .circular(
-                          30,
-                        ),
-                        border: Border.all(
-                          color:
-                          const Color(
-                            0xFFE3E8EF,
-                          ),
-                        ),
-                      ),
-                      child: const Row(
-                        mainAxisSize:
-                        MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons
-                                .touch_app_rounded,
-                            size: 18,
-                            color:
-                            Color(
-                              0xFF7B8794,
-                            ),
-                          ),
-
-                          SizedBox(
-                            width: 6,
-                          ),
-
-                          Text(
-                            'Tap the card to flip',
-                            style:
-                            TextStyle(
-                              fontSize: 12.5,
-                              fontWeight:
-                              FontWeight
-                                  .w600,
-                              color:
-                              Color(
-                                0xFF657080,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(
-                      height: 14,
-                    ),
 
                     // ==========================
                     // SPEECH

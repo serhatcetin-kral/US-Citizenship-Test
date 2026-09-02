@@ -5,7 +5,7 @@ import '../services/study_progress_service.dart';
 import '../widgets/banner_ad_widget.dart';
 
 import 'favorites_screen.dart';
-import 'flashcard_category_screen.dart';
+import 'flash_card_category_screen.dart';
 import 'practice_test_screen.dart';
 import 'search_questions_screen.dart';
 import 'settings_screen.dart';

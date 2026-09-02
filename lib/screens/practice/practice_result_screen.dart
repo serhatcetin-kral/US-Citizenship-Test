@@ -4,6 +4,7 @@ import '../../services/app_prompt_service.dart';
 import '../../models/question.dart';
 import 'review_incorrect_screen.dart';
 import '../../services/question_answer_service.dart';
+
 class PracticeResultScreen extends StatefulWidget {
   final int score;
   final int totalQuestions;
@@ -27,9 +28,11 @@ class PracticeResultScreen extends StatefulWidget {
 class _PracticeResultScreenState
     extends State<PracticeResultScreen> {
   bool _testRecorded = false;
+
   final Map<int, List<String>> _resolvedAnswerMap = {};
 
   bool _answersLoaded = false;
+
   Future<void> _loadResolvedAnswers() async {
     try {
       for (final question in widget.questions) {
@@ -38,8 +41,7 @@ class _PracticeResultScreenState
           question,
         );
 
-        _resolvedAnswerMap[question.id] =
-            answers;
+        _resolvedAnswerMap[question.id] = answers;
       }
 
       if (!mounted) return;
@@ -65,6 +67,7 @@ class _PracticeResultScreenState
       });
     }
   }
+
   @override
   void initState() {
     super.initState();
@@ -231,9 +234,9 @@ class _PracticeResultScreenState
           padding:
           const EdgeInsets.fromLTRB(
             16,
-            12,
+            10,
             16,
-            24,
+            50,
           ),
           child: Column(
             children: [
@@ -244,7 +247,7 @@ class _PracticeResultScreenState
               Container(
                 width: double.infinity,
                 padding:
-                const EdgeInsets.all(22),
+                const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: _resultBackground,
                   borderRadius:
@@ -270,8 +273,8 @@ class _PracticeResultScreenState
                 child: Column(
                   children: [
                     Container(
-                      width: 88,
-                      height: 88,
+                      width: 76,
+                      height: 76,
                       decoration: BoxDecoration(
                         color: _resultColor
                             .withOpacity(0.12),
@@ -279,18 +282,18 @@ class _PracticeResultScreenState
                       ),
                       child: Icon(
                         _resultIcon,
-                        size: 48,
+                        size: 42,
                         color: _resultColor,
                       ),
                     ),
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
 
                     Text(
                       _resultTitle,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontSize: 27,
+                        fontSize: 25,
                         fontWeight:
                         FontWeight.w800,
                         color: Color(
@@ -299,14 +302,14 @@ class _PracticeResultScreenState
                       ),
                     ),
 
-                    const SizedBox(height: 9),
+                    const SizedBox(height: 7),
 
                     Text(
                       _resultMessage,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 14,
-                        height: 1.45,
+                        height: 1.4,
                         color: Color(
                           0xFF657080,
                         ),
@@ -316,7 +319,7 @@ class _PracticeResultScreenState
                 ),
               ),
 
-              const SizedBox(height: 18),
+              const SizedBox(height: 14),
 
               // =====================================
               // SCORE CARD
@@ -325,14 +328,16 @@ class _PracticeResultScreenState
               Container(
                 width: double.infinity,
                 padding:
-                const EdgeInsets.all(20),
+                const EdgeInsets.all(17),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius:
                   BorderRadius.circular(24),
                   border: Border.all(
                     color:
-                    const Color(0xFFE5EAF0),
+                    const Color(
+                      0xFFE5EAF0,
+                    ),
                   ),
                   boxShadow: [
                     BoxShadow(
@@ -358,12 +363,12 @@ class _PracticeResultScreenState
                       ),
                     ),
 
-                    const SizedBox(height: 7),
+                    const SizedBox(height: 5),
 
                     Text(
                       '$_percentageScore%',
                       style: TextStyle(
-                        fontSize: 44,
+                        fontSize: 40,
                         fontWeight:
                         FontWeight.w900,
                         color: _resultColor,
@@ -371,7 +376,7 @@ class _PracticeResultScreenState
                       ),
                     ),
 
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 7),
 
                     Text(
                       '${widget.score} out of ${widget.totalQuestions} correct',
@@ -385,7 +390,7 @@ class _PracticeResultScreenState
                       ),
                     ),
 
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 14),
 
                     ClipRRect(
                       borderRadius:
@@ -393,7 +398,7 @@ class _PracticeResultScreenState
                       child:
                       LinearProgressIndicator(
                         value: _percentage,
-                        minHeight: 11,
+                        minHeight: 10,
                         backgroundColor:
                         const Color(
                           0xFFE6EBF1,
@@ -409,7 +414,7 @@ class _PracticeResultScreenState
                 ),
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
 
               // =====================================
               // SUMMARY CARDS
@@ -459,15 +464,17 @@ class _PracticeResultScreenState
                 ],
               ),
 
-              const SizedBox(height: 26),
-// =====================================
-// CHECKING DYNAMIC ANSWERS
-// =====================================
+              const SizedBox(height: 18),
+
+              // =====================================
+              // CHECKING DYNAMIC ANSWERS
+              // =====================================
 
               if (!_answersLoaded) ...[
                 const Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 12,
+                  padding:
+                  EdgeInsets.symmetric(
+                    vertical: 10,
                   ),
                   child: Row(
                     mainAxisAlignment:
@@ -476,7 +483,8 @@ class _PracticeResultScreenState
                       SizedBox(
                         width: 18,
                         height: 18,
-                        child: CircularProgressIndicator(
+                        child:
+                        CircularProgressIndicator(
                           strokeWidth: 2,
                         ),
                       ),
@@ -486,25 +494,29 @@ class _PracticeResultScreenState
                       Text(
                         'Checking your answers...',
                         style: TextStyle(
-                          color: Color(0xFF657080),
-                          fontWeight: FontWeight.w600,
+                          color:
+                          Color(0xFF657080),
+                          fontWeight:
+                          FontWeight.w600,
                         ),
                       ),
                     ],
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 6),
               ],
+
               // =====================================
               // REVIEW INCORRECT
               // =====================================
 
               if (_answersLoaded &&
-                  _incorrectQuestions.isNotEmpty) ...[
+                  _incorrectQuestions
+                      .isNotEmpty) ...[
                 SizedBox(
                   width: double.infinity,
-                  height: 56,
+                  height: 54,
                   child:
                   FilledButton.tonalIcon(
                     onPressed: () {
@@ -522,8 +534,7 @@ class _PracticeResultScreenState
                       );
                     },
                     icon: const Icon(
-                      Icons
-                          .fact_check_rounded,
+                      Icons.fact_check_rounded,
                     ),
                     label: Text(
                       'Review Incorrect Answers (${_incorrectQuestions.length})',
@@ -547,8 +558,7 @@ class _PracticeResultScreenState
                       shape:
                       RoundedRectangleBorder(
                         borderRadius:
-                        BorderRadius
-                            .circular(
+                        BorderRadius.circular(
                           18,
                         ),
                       ),
@@ -556,7 +566,7 @@ class _PracticeResultScreenState
                   ),
                 ),
 
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
               ],
 
               // =====================================
@@ -590,8 +600,7 @@ class _PracticeResultScreenState
                     shape:
                     RoundedRectangleBorder(
                       borderRadius:
-                      BorderRadius
-                          .circular(
+                      BorderRadius.circular(
                         18,
                       ),
                     ),
@@ -599,7 +608,7 @@ class _PracticeResultScreenState
                 ),
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
 
               // =====================================
               // ANOTHER TEST
@@ -637,8 +646,7 @@ class _PracticeResultScreenState
                     shape:
                     RoundedRectangleBorder(
                       borderRadius:
-                      BorderRadius
-                          .circular(
+                      BorderRadius.circular(
                         18,
                       ),
                     ),
@@ -652,6 +660,10 @@ class _PracticeResultScreenState
     );
   }
 }
+
+// =====================================
+// RESULT SUMMARY CARD
+// =====================================
 
 class _ResultSummaryCard
     extends StatelessWidget {
@@ -675,7 +687,7 @@ class _ResultSummaryCard
       padding:
       const EdgeInsets.symmetric(
         horizontal: 12,
-        vertical: 18,
+        vertical: 14,
       ),
       decoration: BoxDecoration(
         color: backgroundColor,
@@ -688,32 +700,33 @@ class _ResultSummaryCard
       child: Column(
         children: [
           Container(
-            width: 46,
-            height: 46,
+            width: 42,
+            height: 42,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color:
+              color.withOpacity(0.12),
               shape: BoxShape.circle,
             ),
             child: Icon(
               icon,
-              size: 25,
+              size: 23,
               color: color,
             ),
           ),
 
-          const SizedBox(height: 9),
+          const SizedBox(height: 7),
 
           Text(
             value,
             style: TextStyle(
-              fontSize: 22,
+              fontSize: 21,
               fontWeight:
               FontWeight.w800,
               color: color,
             ),
           ),
 
-          const SizedBox(height: 3),
+          const SizedBox(height: 2),
 
           Text(
             title,

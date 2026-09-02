@@ -217,7 +217,7 @@ class PracticeTestScreen extends StatelessWidget {
                   _testCard(
                     icon: Icons.emoji_events_rounded,
                     title: 'Full USCIS Test',
-                    questions: 100,
+                    questions: 128,
                     description:
                     'Practice with the complete set of civics questions.',
                     accentColor:
@@ -227,7 +227,7 @@ class PracticeTestScreen extends StatelessWidget {
                     onTap: () {
                       _openPracticeTest(
                         context,
-                        100,
+                        128,
                       );
                     },
                   ),

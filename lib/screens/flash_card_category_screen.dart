@@ -21,35 +21,31 @@ class _FlashCardCategoryScreenState
       "id": 1,
       "name": "Principles of American Democracy",
       "icon": Icons.account_balance_rounded,
-      "count": 12,
     },
     {
       "id": 2,
       "name": "System of Government",
       "icon": Icons.gavel_rounded,
-      "count": 35,
     },
     {
       "id": 3,
       "name": "Rights and Responsibilities",
       "icon": Icons.groups_rounded,
-      "count": 10,
     },
     {
       "id": 4,
       "name": "American History",
       "icon": Icons.history_edu_rounded,
-      "count": 30,
     },
     {
       "id": 5,
       "name": "Integrated Civics",
       "icon": Icons.flag_rounded,
-      "count": 13,
     },
   ];
 
   Map<int, int> reviewedByCategory = {};
+  Map<int, int> totalByCategory = {};
   bool loading = true;
 
   @override
@@ -66,8 +62,14 @@ class _FlashCardCategoryScreenState
     await StudyProgressService.getStudiedQuestionIds();
 
     final Map<int, int> categoryCounts = {};
+    final Map<int, int> totalCounts = {};
 
     for (final question in questions) {
+      // Count ALL questions in each category.
+      totalCounts[question.category] =
+          (totalCounts[question.category] ?? 0) + 1;
+
+      // Count reviewed questions in each category.
       if (studiedIds.contains(question.id)) {
         categoryCounts[question.category] =
             (categoryCounts[question.category] ?? 0) + 1;
@@ -78,6 +80,7 @@ class _FlashCardCategoryScreenState
 
     setState(() {
       reviewedByCategory = categoryCounts;
+      totalByCategory = totalCounts;
       loading = false;
     });
   }
@@ -206,7 +209,7 @@ class _FlashCardCategoryScreenState
               category["id"] as int;
 
               final int totalQuestions =
-              category["count"] as int;
+                  totalByCategory[categoryId] ?? 0;
 
               final int reviewed =
                   reviewedByCategory[categoryId] ?? 0;
@@ -220,7 +223,7 @@ class _FlashCardCategoryScreenState
               (progress * 100).round();
 
               final bool completed =
-                  reviewed >= totalQuestions;
+                  totalQuestions > 0 && reviewed >= totalQuestions;
 
               return Padding(
                 padding:
