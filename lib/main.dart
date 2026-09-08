@@ -1,26 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:upgrader/upgrader.dart';
 
 import 'screens/state_selection_screen.dart';
+import 'services/ad_consent_service.dart';
 import 'services/app_prompt_service.dart';
-import 'package:flutter/foundation.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  await MobileAds.instance.initialize();
-
-  if (kDebugMode) {
-    await MobileAds.instance.updateRequestConfiguration(
-      RequestConfiguration(
-        testDeviceIds: [
-          '6d810b74ed1179c04e9a72a595dde1f4',
-        ],
-      ),
-    );
-  }
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -30,7 +17,9 @@ Future<void> main() async {
 }
 
 class AmericanCitizenshipTestApp extends StatefulWidget {
-  const AmericanCitizenshipTestApp({super.key});
+  const AmericanCitizenshipTestApp({
+    super.key,
+  });
 
   @override
   State<AmericanCitizenshipTestApp> createState() =>
@@ -43,13 +32,24 @@ class _AmericanCitizenshipTestAppState
   void initState() {
     super.initState();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await Future<void>.delayed(
-        const Duration(seconds: 6),
-      );
+    WidgetsBinding.instance.addPostFrameCallback(
+          (_) async {
+        // Start UMP consent + AdMob initialization.
+        AdConsentService.instance.initialize();
 
-      await AppPromptService.checkReviewPrompt();
-    });
+        // Wait before showing review/share prompts
+        // so they do not appear immediately at startup.
+        await Future<void>.delayed(
+          const Duration(seconds: 6),
+        );
+
+        if (!mounted) {
+          return;
+        }
+
+        await AppPromptService.checkReviewPrompt();
+      },
+    );
   }
 
   @override
@@ -63,7 +63,8 @@ class _AmericanCitizenshipTestAppState
       ),
       home: UpgradeAlert(
         upgrader: Upgrader(
-          durationUntilAlertAgain: const Duration(days: 3),
+          durationUntilAlertAgain:
+          const Duration(days: 3),
         ),
         showIgnore: false,
         showLater: true,

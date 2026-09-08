@@ -2,36 +2,69 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../services/ad_helper.dart';
+import '../services/ad_consent_service.dart';
 
 class BannerAdWidget extends StatefulWidget {
   const BannerAdWidget({super.key});
 
   @override
-  State<BannerAdWidget> createState() => _BannerAdWidgetState();
+  State<BannerAdWidget> createState() =>
+      _BannerAdWidgetState();
 }
 
-class _BannerAdWidgetState extends State<BannerAdWidget> {
+class _BannerAdWidgetState
+    extends State<BannerAdWidget> {
   BannerAd? _bannerAd;
+
   bool _failedToLoad = false;
+  bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
 
     debugPrint('BANNER WIDGET STARTED');
-    debugPrint('Ad Unit: ${AdHelper.bannerAdUnitId}');
+    debugPrint(
+      'Ad Unit: ${AdHelper.bannerAdUnitId}',
+    );
 
-    _loadBanner();
+    AdConsentService.instance.canRequestAds
+        .addListener(_onConsentChanged);
+
+    _onConsentChanged();
+  }
+
+  void _onConsentChanged() {
+    final allowed =
+        AdConsentService.instance.canRequestAds.value;
+
+    debugPrint(
+      'Banner consent changed: $allowed',
+    );
+
+    if (allowed) {
+      _loadBanner();
+    }
   }
 
   void _loadBanner() {
+    if (_isLoading || _bannerAd != null) {
+      return;
+    }
+
+    _isLoading = true;
+
     final bannerAd = BannerAd(
       adUnitId: AdHelper.bannerAdUnitId,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (ad) {
-          debugPrint('Banner advertisement loaded.');
+          debugPrint(
+            'Banner advertisement loaded.',
+          );
+
+          _isLoading = false;
 
           if (!mounted) {
             ad.dispose();
@@ -44,8 +77,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
           });
         },
         onAdFailedToLoad: (ad, error) {
+          _isLoading = false;
+
           debugPrint(
-            'REAL BANNER FAILED: '
+            'BANNER FAILED: '
                 'code=${error.code}, '
                 'domain=${error.domain}, '
                 'message=${error.message}',
@@ -53,11 +88,13 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
           ad.dispose();
 
-          if (mounted) {
-            setState(() {
-              _failedToLoad = true;
-            });
+          if (!mounted) {
+            return;
           }
+
+          setState(() {
+            _failedToLoad = true;
+          });
         },
       ),
     );
@@ -67,7 +104,11 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   void dispose() {
+    AdConsentService.instance.canRequestAds
+        .removeListener(_onConsentChanged);
+
     _bannerAd?.dispose();
+
     super.dispose();
   }
 
@@ -92,18 +133,8 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     }
 
     if (bannerAd == null) {
-      return SizedBox(
-        width: double.infinity,
-        height: AdSize.banner.height.toDouble(),
-        child: const Center(
-          child: SizedBox(
-            width: 18,
-            height: 18,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-            ),
-          ),
-        ),
+      return const SizedBox(
+        height: 50,
       );
     }
 
@@ -114,7 +145,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
         child: SizedBox(
           width: bannerAd.size.width.toDouble(),
           height: bannerAd.size.height.toDouble(),
-          child: AdWidget(ad: bannerAd),
+          child: AdWidget(
+            ad: bannerAd,
+          ),
         ),
       ),
     );

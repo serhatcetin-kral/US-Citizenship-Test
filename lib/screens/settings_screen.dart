@@ -12,7 +12,7 @@ import 'settings/speech_settings_screen.dart';
 import '../services/favorites_service.dart';
 import '../services/statistics_service.dart';
 import '../services/study_progress_service.dart';
-
+import '../services/ad_consent_service.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -646,6 +646,32 @@ My message:
 
             _settingsCard(
               children: [
+                ValueListenableBuilder<bool>(
+                  valueListenable:
+                  AdConsentService.instance.privacyOptionsRequired,
+                  builder: (context, required, child) {
+                if (!required) {
+                return const SizedBox.shrink();
+                }
+
+                return Column(
+                children: [
+                _settingsTile(
+                icon: Icons.shield_outlined,
+                iconColor: Colors.green,
+                title: 'Privacy Options',
+                subtitle: 'Manage your advertising privacy choices',
+                onTap: () async {
+                await AdConsentService.instance
+                    .showPrivacyOptions();
+                },
+                ),
+
+                _divider(),
+                ],
+                );
+                },
+                ),
                 _settingsTile(
                   icon: Icons.privacy_tip_outlined,
                   iconColor: Colors.blueGrey,
